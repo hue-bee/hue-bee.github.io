@@ -12,3 +12,4 @@
 | **01** | [Angles and Parallel Lines](https://hue-bee.github.io/artemiy/lessons/01) | [1 Homework](https://hue-bee.github.io/artemiy/lessons/01/homework) ||
 | **01.5** | [Make the mistake that teaches you something](https://hue-bee.github.io/artemiy/lessons/01.5) | ||
 | **02** | [Triangles and polygons](https://hue-bee.github.io/artemiy/lessons/02) | [2 Homework](https://hue-bee.github.io/artemiy/lessons/02/homework) ||
+| **03** | [Circles, area, composite figures](https://hue-bee.github.io/artemiy/lessons/03) | [3 Homework](https://hue-bee.github.io/artemiy/lessons/03/homework) ||
