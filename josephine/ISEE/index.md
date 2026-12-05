@@ -12,3 +12,4 @@
 | Session | Lesson | Homework | Notes |
 |:-----:|:----------|:---------------:|:----------|
 | **00** | [Intro to Digital ISEE](https://hue-bee.github.io/josephine/ISEE/lessons/00) | [0 Homework](https://hue-bee.github.io/josephine/ISEE/lessons/00/homework) ||
+| **01** | [Reading Process Reset](https://hue-bee.github.io/josephine/ISEE/lessons/01) | [1 Homework](https://hue-bee.github.io/josephine/ISEE/lessons/01/homework) ||
