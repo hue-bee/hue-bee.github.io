@@ -1,1 +1,1621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 Digital ISEE Reading Reset Homework — Upper Level</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@300..800&display=swap" rel="stylesheet">
+<style>
 
+  /* ── Reset & Base (homework.html color scheme + index.html fonts) ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --blue:      #2563EB;
+    --blue-lt:   #EFF6FF;
+    --blue-md:   #BFDBFE;
+    --coral:     #F97066;
+    --coral-lt:  #FFF1F0;
+    --sand:      #D4A574;
+    --sand-lt:   #FDF3E7;
+    --green:     #16a34a;
+    --green-lt:  #DCFCE7;
+    --purple:    #7c3aed;
+    --purple-lt: #EDE9FE;
+    --ink:       #0f172a;
+    --slate:     #334155;
+    --muted:     #64748b;
+    --border:    #CBD5E1;
+    --bg:        #F8FAFF;
+    --white:     #FFFFFF;
+    --ff-head:   'Baloo 2', 'Nunito', sans-serif;
+    --ff-body:   'Nunito', sans-serif;
+    --ff-math:   'Nunito', sans-serif;
+    --text-xs:   clamp(0.75rem, 0.72rem + 0.12vw, 0.8rem);
+    --text-sm:   clamp(0.8125rem, 0.79rem + 0.12vw, 0.875rem);
+    --text-base: clamp(0.875rem, 0.85rem + 0.12vw, 0.94rem);
+  }
+  html { background: #e2e8f0; }
+  body {
+    font-family: var(--ff-body);
+    color: var(--ink);
+    background: var(--bg);
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 0 2rem;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* ── Sheet Container ─────────────────────────── */
+  .sheet {
+    background: var(--white);
+    margin: 1.8rem auto;
+    padding: 2.1rem 2.3rem;
+    box-shadow: 0 4px 24px rgba(37,99,235,0.10);
+    border-radius: 16px;
+  }
+
+  /* ── Header (Page 1 Only) ────────────────────── */
+  .hw-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding-bottom: 0.95rem;
+    border-bottom: 3px solid var(--blue);
+    margin-bottom: 1.25rem;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .hw-header-left h1 {
+    font-family: var(--ff-head);
+    font-size: 1.82rem;
+    font-weight: 700;
+    color: var(--blue);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+  .hw-header-left .subtitle {
+    font-size: var(--text-xs);
+    color: var(--muted);
+    font-weight: 700;
+    margin-top: 0.22rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .hw-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.38rem;
+    min-width: 225px;
+  }
+  .hw-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--text-sm);
+    color: var(--slate);
+    font-weight: 600;
+  }
+  .hw-meta-row .label {
+    background: var(--blue-lt);
+    color: var(--blue);
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    min-width: 66px;
+    text-align: center;
+  }
+  .hw-meta-row input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    border-bottom: 1.5px solid var(--border);
+    font-family: var(--ff-body);
+    font-size: var(--text-sm);
+    color: var(--ink);
+    background: transparent;
+    outline: none;
+    padding: 2px 5px;
+  }
+
+  /* ── Score Banner ────────────────────────────── */
+  .score-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(135deg, var(--blue), #1d4ed8);
+    color: white;
+    border-radius: 10px;
+    padding: 0.72rem 1.2rem;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .score-banner .title {
+    font-family: var(--ff-head);
+    font-size: 1.14rem;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+  .score-banner .sub {
+    font-size: var(--text-xs);
+    opacity: 0.92;
+  }
+  .score-cells { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+  .score-cell {
+    background: rgba(255,255,255,0.16);
+    border-radius: 8px;
+    padding: 0.3rem 0.75rem;
+    text-align: center;
+    min-width: 88px;
+  }
+  .score-cell .sc-val {
+    font-family: var(--ff-head);
+    font-size: 1.12rem;
+    font-weight: 700;
+  }
+  .score-cell .sc-val input {
+    width: 2.3rem;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid rgba(255,255,255,0.68);
+    color: white;
+    font-family: var(--ff-head);
+    font-size: 1.12rem;
+    font-weight: 700;
+    text-align: center;
+    outline: none;
+    appearance: textfield;
+    -moz-appearance: textfield;
+  }
+  .score-cell .sc-val input::-webkit-outer-spin-button,
+  .score-cell .sc-val input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  .score-cell .sc-val input::placeholder { color: rgba(255,255,255,0.78); }
+  .score-cell .sc-lbl {
+    font-size: var(--text-xs);
+    opacity: 0.92;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  /* ── Section Header & Section Timer ──────────── */
+  .section-hd {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 0.2rem 0 0.7rem;
+    flex-wrap: wrap;
+  }
+  .section-hd h2 {
+    font-family: var(--ff-head);
+    font-size: 1.24rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+  .section-hd .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-left: auto;
+  }
+  .badge-blue   { background: var(--blue-lt);   color: var(--blue);   border: 1px solid var(--blue-md); }
+  .badge-coral  { background: var(--coral-lt);  color: #c2410c;       border: 1px solid #fca5a5; }
+  .badge-green  { background: var(--green-lt);  color: var(--green);  border: 1px solid #86efac; }
+  .badge-purple { background: var(--purple-lt); color: var(--purple); border: 1px solid #c4b5fd; }
+  .badge-sand   { background: var(--sand-lt);   color: #92400e;       border: 1px solid #fcd34d; }
+
+  .section-timer {
+    appearance: none;
+    border: 0;
+    border-radius: 12px;
+    padding: 2px 7px;
+    background: rgba(15,23,42,0.07);
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    white-space: nowrap;
+    min-width: 4.4em;
+    min-height: 24px;
+    text-align: center;
+    transition: background 0.15s, color 0.15s;
+  }
+  .section-timer:hover:not(:disabled) { background: rgba(15,23,42,0.14); }
+  .section-timer.running { background: #92400e; color: #ffffff; }
+  .section-timer.expired { background: #b91c1c; color: #ffffff; cursor: default; }
+
+  /* ── Instruction & Formula Strips ────────────── */
+  .instr {
+    font-size: var(--text-xs);
+    color: var(--slate);
+    line-height: 1.48;
+    margin-bottom: 0.8rem;
+    padding: 0.4rem 0.78rem;
+    background: var(--blue-lt);
+    border-left: 3px solid var(--blue);
+    border-radius: 0 6px 6px 0;
+  }
+  .formula-strip {
+    display: flex;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+    background: var(--blue-lt);
+    border: 1.5px solid var(--blue-md);
+    border-radius: 10px;
+    padding: 0.52rem 0.85rem;
+    margin-bottom: 0.85rem;
+    align-items: center;
+  }
+  .formula-strip .fs-label {
+    font-size: var(--text-xs);
+    font-weight: 800;
+    color: var(--blue);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-right: 0.25rem;
+  }
+  .fml {
+    background: var(--white);
+    border: 1.5px solid var(--blue-md);
+    border-radius: 7px;
+    padding: 0.18rem 0.58rem;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: #1e3a8a;
+    font-family: var(--ff-head);
+  }
+
+  /* ── Grayscale Level Pills (matching homework.html) ── */
+  .lvl {
+    display: inline-block;
+    font-size: var(--text-xs);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 1px 8px;
+    border-radius: 20px;
+    vertical-align: middle;
+    margin-left: 0.3rem;
+  }
+  .lvl-1 { background: #eceff3; color: #334155; }
+  .lvl-2 { background: #d9d9d9; color: #1f2937; }
+  .lvl-3 { background: #bdbdbd; color: #111827; }
+  .lvl-4 { background: #6b7280; color: #ffffff; }
+
+  /* ── Problem Cards & Quantitative Comparison Columns ── */
+  .prob-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.88rem;
+  }
+  .prob-grid.single { grid-template-columns: 1fr; }
+  .prob {
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 0.75rem 0.9rem;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  .prob-num {
+    font-family: var(--ff-head);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.28rem;
+  }
+  .prob-q {
+    font-size: var(--text-base);
+    color: var(--ink);
+    font-weight: 600;
+    line-height: 1.5;
+    margin-bottom: 0.42rem;
+  }
+  .prob-q strong { color: #374151; font-weight: 800; }
+
+  .qc-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.45rem;
+    margin: 0.2rem 0 0.42rem;
+  }
+  .qc-col {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 0.36rem 0.5rem;
+    text-align: center;
+  }
+  .qc-col-h {
+    font-size: var(--text-xs);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    margin-bottom: 0.14rem;
+  }
+  .qc-col-v {
+    font-family: var(--ff-math);
+    font-weight: 700;
+    font-size: var(--text-base);
+    color: var(--ink);
+    line-height: 1.35;
+  }
+
+  .fig { display: flex; justify-content: center; margin: 0.28rem 0 0.42rem; }
+  .fig svg { max-width: 100%; height: auto; overflow: visible; }
+  .fig text { font-family: var(--ff-body); }
+
+  .work-area {
+    width: 100%;
+    resize: vertical;
+    min-height: 54px;
+    border: 1.5px dashed var(--border);
+    border-radius: 6px;
+    background: var(--white);
+    padding: 0.36rem 0.55rem;
+    font-family: var(--ff-body);
+    font-size: var(--text-sm);
+    color: var(--ink);
+    outline: none;
+    margin-top: 0.3rem;
+    line-height: 1.42;
+  }
+  .work-area::placeholder { color: var(--muted); }
+
+  .answer-box {
+    margin-top: auto;
+    padding-top: 0.46rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--slate);
+  }
+  .answer-box input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    border-bottom: 1.5px solid var(--border);
+    font-family: var(--ff-body);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--ink);
+    background: transparent;
+    outline: none;
+    padding: 2px 6px;
+  }
+
+  /* ── Multiple-Choice Questions & Bubbles ─────── */
+  .mc-q {
+    margin-bottom: 0.72rem;
+    padding: 0.65rem 0.85rem;
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+  }
+  .mc-q:last-of-type { margin-bottom: 0.4rem; }
+  .mc-q-text {
+    font-size: var(--text-base);
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.42rem;
+    line-height: 1.46;
+  }
+  .mc-q-text .qnum {
+    font-family: var(--ff-head);
+    color: var(--blue);
+    margin-right: 0.3rem;
+  }
+  .pred-row {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 0.42rem;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .pred-row input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    border-bottom: 1.5px dashed var(--border);
+    background: var(--white);
+    border-radius: 4px 4px 0 0;
+    padding: 2px 6px;
+    font-family: var(--ff-body);
+    font-size: var(--text-xs);
+    color: var(--ink);
+    outline: none;
+  }
+  .mc-opts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.24rem 0.9rem;
+  }
+  .mc-opts.row4 {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.3rem;
+    margin-top: 0.4rem;
+  }
+  .mc-opt {
+    font-size: var(--text-sm);
+    color: var(--slate);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.34rem;
+    line-height: 1.4;
+    cursor: pointer;
+    padding: 0.24rem 0.42rem;
+    border-radius: 6px;
+    border: 1.5px solid transparent;
+    transition: background 0.15s, border-color 0.15s;
+    position: relative;
+    user-select: none;
+  }
+  .mc-opts.row4 .mc-opt {
+    justify-content: center;
+    align-items: center;
+    background: var(--white);
+    border-color: var(--border);
+    font-weight: 700;
+    padding: 0.26rem 0.3rem;
+  }
+  .mc-opt:hover { background: #f0f4f8; }
+  .mc-opt input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+  .mc-opt:has(input:focus-visible) {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+  }
+  .mc-opt.selected {
+    background: #e5e7eb;
+    border-color: #374151;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .mc-opt .bubble {
+    width: 15px;
+    height: 15px;
+    min-width: 15px;
+    border: 1.5px solid var(--border);
+    border-radius: 50%;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    font-weight: 800;
+    background: var(--white);
+  }
+  .mc-opts.row4 .mc-opt .bubble { margin-top: 0; }
+  .mc-opt.selected .bubble {
+    background: #374151;
+    border-color: #374151;
+    color: var(--white);
+  }
+
+  /* ── Passage Box ─────────────────────────────── */
+  .passage-box {
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 0.9rem 1.1rem;
+    margin-bottom: 0.8rem;
+  }
+  .passage-title {
+    font-family: var(--ff-head);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.45rem;
+  }
+  .passage-text {
+    font-size: var(--text-sm);
+    line-height: 1.62;
+    color: var(--slate);
+    column-count: 2;
+    column-gap: 1.35rem;
+  }
+  .passage-text p { margin-bottom: 0.52rem; break-inside: avoid; }
+  .para-lbl {
+    background: rgba(100,116,139,0.15);
+    border-radius: 3px;
+    padding: 0 4px;
+    font-weight: 800;
+    color: #374151;
+    font-size: var(--text-xs);
+  }
+  .sw {
+    background: #f0f0f0;
+    border-radius: 3px;
+    padding: 0 3px;
+    font-weight: 700;
+    color: #374151;
+  }
+  .map-strip {
+    margin-top: 0.55rem;
+    padding-top: 0.5rem;
+    border-top: 1px dashed var(--border);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.45rem;
+  }
+  .map-cell {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-width: 0;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--slate);
+  }
+  .map-cell input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    border-bottom: 1.5px solid var(--border);
+    background: var(--white);
+    padding: 2px 5px;
+    font-family: var(--ff-body);
+    font-size: var(--text-xs);
+    color: var(--ink);
+    outline: none;
+    border-radius: 3px 3px 0 0;
+  }
+
+  /* ── Divider ─────────────────────────────────── */
+  hr.divider {
+    border: none;
+    border-top: 2px dashed var(--border);
+    margin: 1.35rem 0;
+  }
+
+  /* ── Error Log (exact homework.html scheme & layout) ── */
+  .error-log {
+    border: 2px solid var(--coral);
+    border-radius: 10px;
+    padding: 0.88rem 1.05rem;
+    background: var(--coral-lt);
+    margin-top: 0.45rem;
+  }
+  .error-log h3 {
+    font-family: var(--ff-head);
+    font-size: 1.04rem;
+    font-weight: 700;
+    color: #c2410c;
+    margin-bottom: 0.45rem;
+  }
+  .error-type-pills {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    align-items: center;
+    font-size: var(--text-xs);
+    margin-bottom: 0.65rem;
+  }
+  .pill {
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-weight: 700;
+    border: 1.5px solid;
+    font-size: var(--text-xs);
+  }
+  .pill-cg { background: #fee2e2; color: #b91c1c; border-color: #fca5a5; }
+  .pill-ce { background: #fef9c3; color: #92400e; border-color: #fde68a; }
+  .pill-ru { background: var(--purple-lt); color: var(--purple); border-color: #c4b5fd; }
+
+  .error-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: var(--text-xs);
+  }
+  .error-table th {
+    background: var(--coral);
+    color: var(--white);
+    font-family: var(--ff-head);
+    font-weight: 600;
+    padding: 0.36rem 0.6rem;
+    text-align: left;
+    font-size: var(--text-xs);
+  }
+  .error-table th:nth-child(1) { width: 6%; border-radius: 6px 0 0 0; text-align: center; }
+  .error-table th:nth-child(2) { width: 17%; }
+  .error-table th:nth-child(3) { width: 57%; }
+  .error-table th:nth-child(4) { width: 20%; border-radius: 0 6px 0 0; }
+  .error-table td {
+    padding: 0.44rem 0.6rem;
+    border-bottom: 1px solid #fca5a5;
+    color: var(--slate);
+    background: var(--white);
+    font-weight: 500;
+    height: 36px;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+  }
+  .error-table td:first-child {
+    font-weight: 700;
+    color: var(--ink);
+    text-align: center;
+  }
+  .error-table tr:last-child td { border-bottom: none; }
+
+  /* ── Reflection Box ──────────────────────────── */
+  .reflect-box {
+    background: var(--green-lt);
+    border: 1.5px solid #86efac;
+    border-radius: 10px;
+    padding: 0.8rem 1rem;
+    margin-top: 0.95rem;
+  }
+  .reflect-box h3 {
+    font-family: var(--ff-head);
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--green);
+    margin-bottom: 0.35rem;
+  }
+  .reflect-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    margin-top: 0.3rem;
+  }
+  .reflect-line {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    font-size: var(--text-sm);
+    color: var(--slate);
+    font-weight: 600;
+  }
+  .reflect-line input[type="text"] {
+    flex: 1;
+    min-width: 160px;
+    border: none;
+    border-bottom: 1.5px solid var(--border);
+    font-family: var(--ff-body);
+    font-size: var(--text-sm);
+    color: var(--ink);
+    background: transparent;
+    outline: none;
+    padding: 2px 6px;
+  }
+
+  /* ── Top Buttons, Dialog, Print Mirror & Footer ── */
+  .top-actions {
+    display: flex;
+    gap: 0.8rem;
+    justify-content: center;
+    margin: 1rem 0 0;
+    flex-wrap: wrap;
+  }
+  .print-btn {
+    display: inline-block;
+    background: var(--blue);
+    color: var(--white);
+    font-family: var(--ff-head);
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 0.52rem 1.6rem;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(37,99,235,0.28);
+    transition: background 0.2s;
+  }
+  .print-btn:hover { background: #1d4ed8; }
+  .print-btn.secondary {
+    background: #64748b;
+    box-shadow: 0 3px 10px rgba(100,116,139,0.25);
+  }
+  .print-btn.secondary:hover { background: #475569; }
+
+  #printNotice {
+    max-width: 820px;
+    padding: 0.65rem 1rem;
+    margin: 0.65rem auto 0;
+    background: var(--blue-lt);
+    border: 1px solid var(--blue-md);
+    color: var(--slate);
+    font-size: var(--text-sm);
+    border-radius: 8px;
+    text-align: center;
+  }
+  #printNotice a { color: var(--blue); font-weight: 800; margin: 0 0.35rem; }
+
+  dialog {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.4rem 1.5rem;
+    max-width: 400px;
+    width: calc(100% - 32px);
+    margin: auto;
+    font-family: var(--ff-body);
+    color: var(--ink);
+  }
+  dialog::backdrop { background: rgba(15,23,42,0.42); }
+  dialog h2 { font-family: var(--ff-head); font-size: 1.35rem; color: var(--blue); }
+  dialog p { margin: 0.45rem 0 1rem; font-size: var(--text-base); line-height: 1.5; color: var(--slate); }
+  .dialog-actions { display: flex; justify-content: flex-end; gap: 0.6rem; }
+  .dialog-actions button {
+    border: 0;
+    border-radius: 20px;
+    padding: 0.48rem 1.05rem;
+    font: 700 var(--text-sm) var(--ff-body);
+    cursor: pointer;
+    background: #e2e8f0;
+    color: var(--ink);
+  }
+  .dialog-actions .danger { background: #b91c1c; color: var(--white); }
+
+  .page-foot {
+    margin-top: 1rem;
+    padding-top: 0.45rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: var(--text-xs);
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .sources-note {
+    font-size: var(--text-xs);
+    line-height: 1.45;
+    color: var(--muted);
+    margin-top: 0.75rem;
+  }
+  .sources-note a { color: var(--blue); }
+  .print-mirror { display: none; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+  button:focus-visible, input:focus-visible, textarea:focus-visible, [contenteditable]:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+  }
+
+  /* ── Responsive Mobile (375px+) ──────────────── */
+  @media (max-width: 640px) {
+    html { background: var(--bg); }
+    body { max-width: 100%; padding-bottom: 1.2rem; }
+    .sheet { margin: 0.9rem 0.55rem; padding: 1.15rem 0.95rem; border-radius: 12px; }
+    .prob-grid, .mc-opts, .passage-text { grid-template-columns: 1fr; column-count: 1; }
+    .map-strip { grid-template-columns: 1fr; }
+    .hw-meta { width: 100%; min-width: 0; }
+    .score-cells { width: 100%; gap: 0.4rem; }
+    .score-cell { flex: 1; min-width: 0; padding: 0.35rem 0.4rem; }
+    .section-hd .badge { margin-left: 0; }
+    .mc-opt { min-height: 40px; align-items: center; }
+    .section-timer { min-height: 34px; }
+    .reflect-line { display: block; }
+    .reflect-line input[type="text"] { display: block; width: 100%; min-width: 0; margin-top: 0.25rem; }
+  }
+
+  /* ── Print Styles (Clean Letter Pages) ───────── */
+  @page { size: letter; margin: 0.36in 0.46in; }
+  @media print {
+    html, body { background: white !important; max-width: none !important; padding: 0 !important; }
+    .no-print, dialog, #printNotice { display: none !important; }
+    .sheet {
+      box-shadow: none !important;
+      margin: 0 !important;
+      border-radius: 0 !important;
+      padding: 0 !important;
+      break-after: page;
+    }
+    .sheet:last-of-type { break-after: auto; }
+    .page-break { break-before: page; page-break-before: always; }
+    .prob, .mc-q, .passage-box, .error-log, .reflect-box, .section-hd { break-inside: avoid; }
+    .hw-header { margin-bottom: 0.55rem; padding-bottom: 0.45rem; }
+    .hw-header-left h1 { font-size: 18pt; }
+    .score-banner { margin-bottom: 0.6rem; padding: 0.42rem 0.75rem; }
+    .section-hd { margin: 0.25rem 0 0.38rem; }
+    .section-hd h2 { font-size: 12.5pt; }
+    .section-timer { min-height: 0; padding: 0 3px; background: transparent !important; color: inherit !important; }
+    .instr { margin-bottom: 0.45rem; padding: 0.26rem 0.55rem; font-size: 8.4pt; line-height: 1.35; }
+    .formula-strip { margin-bottom: 0.5rem; padding: 0.32rem 0.6rem; }
+    .prob-grid { gap: 0.52rem; grid-template-columns: 1fr 1fr; }
+    .prob { padding: 0.48rem 0.62rem; }
+    .prob-q, .mc-q-text { font-size: 9pt; line-height: 1.35; }
+    .mc-q-text { margin-bottom: 0.18rem; }
+    .qc-cols { margin: 0.14rem 0 0.26rem; }
+    .qc-col { padding: 0.22rem 0.38rem; }
+    .mc-q { padding: 0.22rem 0.5rem; margin-bottom: 0.2rem; }
+    .mc-opts { grid-template-columns: 1fr 1fr; gap: 0.06rem 0.65rem; }
+    .mc-opts.row4 { grid-template-columns: repeat(4, 1fr); margin-top: 0.22rem; }
+    .mc-opt { font-size: 8.1pt; line-height: 1.26; padding: 0.04rem 0.16rem; min-height: 0; }
+    .passage-box { padding: 0.4rem 0.62rem; margin-bottom: 0.28rem; }
+    .passage-title { font-size: 9.8pt; margin-bottom: 0.22rem; }
+    .passage-text { column-count: 2; font-size: 8pt; line-height: 1.33; }
+    .passage-text p { margin-bottom: 0.2rem; }
+    .map-strip { grid-template-columns: repeat(4, 1fr); margin-top: 0.22rem; padding-top: 0.18rem; }
+    hr.divider { margin: 0.6rem 0; }
+    .error-log { padding: 0.58rem 0.78rem; margin-top: 0.28rem; }
+    .error-type-pills { margin-bottom: 0.42rem; }
+    .error-table td { height: 29px; padding: 0.3rem 0.5rem; }
+    .reflect-box { padding: 0.55rem 0.78rem; margin-top: 0.52rem; }
+    .reflect-lines { gap: 0.36rem; }
+    .sources-note { margin-top: 0.42rem; font-size: 7.4pt; line-height: 1.32; }
+    textarea { display: none !important; }
+    .print-mirror {
+      display: block;
+      border: 1px dashed var(--border);
+      border-radius: 5px;
+      background: white;
+      min-height: 30px;
+      margin-top: 0.2rem;
+      padding: 0.2rem 0.42rem;
+      font-size: 8.4pt;
+      line-height: 1.32;
+      color: var(--ink);
+    }
+    input, [contenteditable] { border-color: #cbd5e1 !important; }
+    .score-cell .sc-val input { border-bottom: 2px solid rgba(255,255,255,0.85) !important; color: white !important; background: transparent !important; }
+    .page-foot { margin-top: 0.34rem; padding-top: 0.22rem; font-size: 7.6pt; }
+  }
+
+  /* ── Vocabulary routine log (blue, distinct from the coral error log) ── */
+  .word-log {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: var(--text-xs);
+    margin-top: 0.15rem;
+  }
+  .word-log th {
+    background: var(--blue);
+    color: var(--white);
+    font-family: var(--ff-head);
+    font-weight: 600;
+    padding: 0.36rem 0.6rem;
+    text-align: left;
+    font-size: var(--text-xs);
+  }
+  .word-log th:nth-child(1) { width: 17%; border-radius: 6px 0 0 0; }
+  .word-log th:nth-child(2) { width: 11%; text-align: center; }
+  .word-log th:nth-child(3) { width: 32%; }
+  .word-log th:nth-child(4) { width: 40%; border-radius: 0 6px 0 0; }
+  .word-log td {
+    padding: 0.28rem 0.45rem;
+    border-bottom: 1px solid var(--blue-md);
+    background: var(--white);
+    vertical-align: middle;
+  }
+  .word-log td.w { font-family: var(--ff-head); font-weight: 700; color: var(--ink); font-size: var(--text-sm); }
+  .word-log td input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    border-bottom: 1.5px dashed var(--border);
+    background: transparent;
+    font-family: var(--ff-body);
+    font-size: var(--text-xs);
+    color: var(--ink);
+    outline: none;
+    padding: 3px 4px;
+  }
+  .word-log td.c input { text-align: center; font-weight: 800; }
+  .word-log tr:last-child td { border-bottom: none; }
+  .word-wrap {
+    border: 1.5px solid var(--blue-md);
+    border-radius: 10px;
+    padding: 0.5rem 0.7rem 0.5rem;
+    background: var(--blue-lt);
+  }
+  .word-wrap .ww-h {
+    font-family: var(--ff-head);
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--blue);
+    margin-bottom: 0.3rem;
+  }
+  .exh-row { font-size: var(--text-xs); }
+  .exh-row .ex-k { color: var(--blue); font-weight: 800; }
+  @media (max-width: 640px) {
+    .word-log th:nth-child(1) { width: 22%; }
+    .word-log th:nth-child(2) { width: 14%; }
+  }
+  @media print {
+    .word-wrap { padding: 0.32rem 0.5rem 0.38rem; }
+    .word-wrap .ww-h { font-size: 10pt; margin-bottom: 0.18rem; }
+    .word-log td { padding: 0.16rem 0.36rem; }
+    .word-log td.w { font-size: 9pt; }
+    .word-log td input { font-size: 8pt; }
+    .pred-row { margin-bottom: 0.18rem; }
+    hr.divider { margin: 0.4rem 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="no-print top-actions">
+  <button id="printSave" class="print-btn" type="button">Print / Save as PDF</button>
+  <button id="clearAll" class="print-btn secondary" type="button">Clear All</button>
+</div>
+<div id="printNotice" class="no-print" hidden>
+  If your preview blocks the print dialog, open the <a id="standalonePrint" target="_blank" rel="noopener">printable worksheet tab</a> or <a id="saveWorksheet" download="isee-reading-reset-homework.html">download your filled sheet</a>.
+</div>
+
+<main>
+<!-- ══════════════════════════════════════════════
+     PAGE 1 — HEADER, SELF-SCORE & PART A (VERBAL SYNONYMS, Q1–6)
+══════════════════════════════════════════════ -->
+<section class="sheet" aria-label="Worksheet page 1">
+
+  <header class="hw-header">
+    <div class="hw-header-left">
+      <h1>2026 Digital ISEE Reading Reset Homework</h1>
+      <div class="subtitle">Upper Level (E3n Online Format) &nbsp;·&nbsp; Verbal &amp; Reading</div>
+    </div>
+    <div class="hw-meta">
+      <label class="hw-meta-row"><span class="label">Name</span><input type="text" aria-label="Name"></label>
+      <label class="hw-meta-row"><span class="label">Date</span><input type="text" aria-label="Date"></label>
+    </div>
+  </header>
+
+  <div class="score-banner">
+    <div>
+      <div class="title">Self-Score Before Session</div>
+      <div class="sub">Fill in after checking your work — bring to Zoom.</div>
+    </div>
+    <div class="score-cells">
+      <div class="score-cell">
+        <div class="sc-val"><input type="number" min="0" max="12" aria-label="Verbal self-score out of 12" placeholder="__"> / 12</div>
+        <div class="sc-lbl">Verbal Questions</div>
+      </div>
+      <div class="score-cell">
+        <div class="sc-val"><input type="number" min="0" max="12" aria-label="Reading self-score out of 12" placeholder="__"> / 12</div>
+        <div class="sc-lbl">Reading Questions</div>
+      </div>
+      <div class="score-cell">
+        <div class="sc-val"><input type="number" min="0" max="24" aria-label="Total self-score out of 24" placeholder="__"> / 24</div>
+        <div class="sc-lbl">Total</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PART A: VERBAL SYNONYMS -->
+  <div class="section-hd">
+    <h2>Part A — Section 1: Verbal Reasoning (Synonyms)</h2>
+    <span class="badge badge-purple">6 Questions · <button type="button" class="section-timer" data-seconds="180" aria-label="Part A timer, click to start or pause" aria-pressed="false">03:00</button></span>
+  </div>
+  <p class="instr">Real Section 1 pace is 40 questions in 20 minutes (30 seconds per item), so this set runs on a 3:00 clock. Click the timer to start or pause. Write your own prediction or a + / − / 0 charge before scanning the choices. Synonym choices on the digital test are listed alphabetically, so position tells you nothing.</p>
+
+  <div class="formula-strip">
+    <span class="fs-label">Verbal Engine</span>
+    <span class="fml">Charge first: + · − · 0</span>
+    <span class="fml">Slice: prefix · root · suffix</span>
+    <span class="fml">cred = believe · dict = say · ver = true · magn = great</span>
+  </div>
+
+  <article class="mc-q" id="v1">
+    <div class="mc-q-text"><span class="qnum">Q1.</span> <strong>ABATE</strong> most nearly means: <span class="lvl lvl-1">L1</span></div>
+    <label class="pred-row">Own prediction first: <input type="text" aria-label="Q1 prediction" placeholder="Write a definition and tag the charge + / − / 0 before looking…"></label>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="vq1" value="A"><span class="bubble"></span><span>A) diminish</span></label>
+      <label class="mc-opt"><input type="radio" name="vq1" value="B"><span class="bubble"></span><span>B) fortify</span></label>
+      <label class="mc-opt"><input type="radio" name="vq1" value="C"><span class="bubble"></span><span>C) restrain</span></label>
+      <label class="mc-opt"><input type="radio" name="vq1" value="D"><span class="bubble"></span><span>D) wander</span></label>
+    </div>
+  </article>
+  <article class="mc-q" id="v2">
+    <div class="mc-q-text"><span class="qnum">Q2.</span> <strong>PRAGMATIC</strong> most nearly means: <span class="lvl lvl-1">L1</span></div>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="vq2" value="A"><span class="bubble"></span><span>A) dramatic</span></label>
+      <label class="mc-opt"><input type="radio" name="vq2" value="B"><span class="bubble"></span><span>B) idealistic</span></label>
+      <label class="mc-opt"><input type="radio" name="vq2" value="C"><span class="bubble"></span><span>C) practical</span></label>
+      <label class="mc-opt"><input type="radio" name="vq2" value="D"><span class="bubble"></span><span>D) stubborn</span></label>
+    </div>
+  </article>
+  <article class="mc-q" id="v3">
+    <div class="mc-q-text"><span class="qnum">Q3.</span> <strong>EDICT</strong> most nearly means: <span class="lvl lvl-2">L2</span></div>
+    <label class="pred-row">Root check (e- + dict): <input type="text" aria-label="Q3 root prediction" placeholder="Slice prefix + root, then say the gloss in your own words…"></label>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="vq3" value="A"><span class="bubble"></span><span>A) accent</span></label>
+      <label class="mc-opt"><input type="radio" name="vq3" value="B"><span class="bubble"></span><span>B) argument</span></label>
+      <label class="mc-opt"><input type="radio" name="vq3" value="C"><span class="bubble"></span><span>C) bargain</span></label>
+      <label class="mc-opt"><input type="radio" name="vq3" value="D"><span class="bubble"></span><span>D) decree</span></label>
+    </div>
+  </article>
+  <article class="mc-q" id="v4">
+    <div class="mc-q-text"><span class="qnum">Q4.</span> <strong>CREDULOUS</strong> most nearly means: <span class="lvl lvl-2">L2</span></div>
+    <label class="pred-row">Root check (cred + -ulous): <input type="text" aria-label="Q4 root prediction" placeholder="cred = believe; what does “tending to” add?"></label>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="vq4" value="A"><span class="bubble"></span><span>A) careless</span></label>
+      <label class="mc-opt"><input type="radio" name="vq4" value="B"><span class="bubble"></span><span>B) gullible</span></label>
+      <label class="mc-opt"><input type="radio" name="vq4" value="C"><span class="bubble"></span><span>C) honest</span></label>
+      <label class="mc-opt"><input type="radio" name="vq4" value="D"><span class="bubble"></span><span>D) skeptical</span></label>
+    </div>
+  </article>
+  <article class="mc-q" id="v5">
+    <div class="mc-q-text"><span class="qnum">Q5.</span> <strong>MAGNANIMOUS</strong> most nearly means: <span class="lvl lvl-3">L3</span></div>
+    <label class="pred-row">Root check (magn + anim): <input type="text" aria-label="Q5 root prediction" placeholder="Beware the choice that only echoes magn…"></label>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="vq5" value="A"><span class="bubble"></span><span>A) boastful</span></label>
+      <label class="mc-opt"><input type="radio" name="vq5" value="B"><span class="bubble"></span><span>B) enormous</span></label>
+      <label class="mc-opt"><input type="radio" name="vq5" value="C"><span class="bubble"></span><span>C) generous</span></label>
+      <label class="mc-opt"><input type="radio" name="vq5" value="D"><span class="bubble"></span><span>D) shrewd</span></label>
+    </div>
+  </article>
+  <article class="mc-q" id="v6">
+    <div class="mc-q-text"><span class="qnum">Q6.</span> <strong>OBSEQUIOUS</strong> most nearly means: <span class="lvl lvl-4">L4</span></div>
+    <label class="pred-row">Charge check first: <input type="text" aria-label="Q6 charge prediction" placeholder="+ / − / 0 … and is the tone about too much or too little?"></label>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="vq6" value="A"><span class="bubble"></span><span>A) defiant</span></label>
+      <label class="mc-opt"><input type="radio" name="vq6" value="B"><span class="bubble"></span><span>B) dutiful</span></label>
+      <label class="mc-opt"><input type="radio" name="vq6" value="C"><span class="bubble"></span><span>C) easygoing</span></label>
+      <label class="mc-opt"><input type="radio" name="vq6" value="D"><span class="bubble"></span><span>D) fawning</span></label>
+    </div>
+  </article>
+
+  <div class="page-foot">
+    <span>2026 Digital ISEE · Upper Level Reading Reset Homework</span>
+    <span>Page 1 / 5</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     PAGE 2 — PART B (SENTENCE COMPLETIONS, Q7–12) & PART C (VOCABULARY ROUTINE)
+══════════════════════════════════════════════ -->
+<section class="sheet page-break" aria-label="Worksheet page 2">
+
+  <div class="section-hd">
+    <h2>Part B — Section 1 Continued: Sentence Completions</h2>
+    <span class="badge badge-purple">6 Questions · <button type="button" class="section-timer" data-seconds="180" aria-label="Part B timer, click to start or pause" aria-pressed="false">03:00</button></span>
+  </div>
+  <p class="instr">Q7–Q9 are single-word and Q10–Q12 are paired-word completions (Upper Level only). Circle the hinge word, predict before you scan, and on two-blank items test the blank you are surest of first, then strike out every choice that fails.</p>
+
+  <div class="formula-strip">
+    <span class="fs-label">Completion Moves</span>
+    <span class="fml">Flip: although · despite · yet · rather than</span>
+    <span class="fml">Match: because · so</span>
+    <span class="fml">One-Blank Guillotine</span>
+  </div>
+
+  <article class="mc-q" id="v7">
+    <div class="mc-q-text"><span class="qnum">Q7.</span> After three dry summers, the _____ of fresh produce drove prices sharply upward. <span class="lvl lvl-2">L2</span></div>
+    <label class="pred-row">Predict the blank: <input type="text" aria-label="Q7 blank prediction" placeholder="Charge (+ / −) and your own word before the choices…"></label>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="vq7" value="A"><span class="bubble"></span><span>A) abundance</span></label>
+      <label class="mc-opt"><input type="radio" name="vq7" value="B"><span class="bubble"></span><span>B) dearth</span></label>
+      <label class="mc-opt"><input type="radio" name="vq7" value="C"><span class="bubble"></span><span>C) quality</span></label>
+      <label class="mc-opt"><input type="radio" name="vq7" value="D"><span class="bubble"></span><span>D) variety</span></label>
+    </div>
+  </article>
+  <article class="mc-q" id="v8">
+    <div class="mc-q-text"><span class="qnum">Q8.</span> The prosecutor’s case was _____: it rested on a single blurry photograph and a witness who admitted she was not sure what she had seen. <span class="lvl lvl-3">L3</span></div>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="vq8" value="A"><span class="bubble"></span><span>A) conclusive</span></label>
+      <label class="mc-opt"><input type="radio" name="vq8" value="B"><span class="bubble"></span><span>B) elaborate</span></label>
+      <label class="mc-opt"><input type="radio" name="vq8" value="C"><span class="bubble"></span><span>C) tenuous</span></label>
+      <label class="mc-opt"><input type="radio" name="vq8" value="D"><span class="bubble"></span><span>D) unconventional</span></label>
+    </div>
+  </article>
+  <article class="mc-q" id="v9">
+    <div class="mc-q-text"><span class="qnum">Q9.</span> The old king was so _____ that courtiers never knew whether a request would earn a reward or a punishment, since his decisions seemed to shift with his mood. <span class="lvl lvl-4">L4</span></div>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="vq9" value="A"><span class="bubble"></span><span>A) capricious</span></label>
+      <label class="mc-opt"><input type="radio" name="vq9" value="B"><span class="bubble"></span><span>B) judicious</span></label>
+      <label class="mc-opt"><input type="radio" name="vq9" value="C"><span class="bubble"></span><span>C) magnanimous</span></label>
+      <label class="mc-opt"><input type="radio" name="vq9" value="D"><span class="bubble"></span><span>D) stoic</span></label>
+    </div>
+  </article>
+  <article class="mc-q" id="v10">
+    <div class="mc-q-text"><span class="qnum">Q10.</span> After weeks of tense negotiations, the diplomat’s patient, soothing manner helped to _____ the angry delegates and _____ the tension in the room. <span class="lvl lvl-2">L2</span></div>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="vq10" value="A"><span class="bubble"></span><span>A) agitate ... ease</span></label>
+      <label class="mc-opt"><input type="radio" name="vq10" value="B"><span class="bubble"></span><span>B) inflame ... heighten</span></label>
+      <label class="mc-opt"><input type="radio" name="vq10" value="C"><span class="bubble"></span><span>C) placate ... ease</span></label>
+      <label class="mc-opt"><input type="radio" name="vq10" value="D"><span class="bubble"></span><span>D) placate ... heighten</span></label>
+    </div>
+  </article>
+  <article class="mc-q" id="v11">
+    <div class="mc-q-text"><span class="qnum">Q11.</span> The banker’s _____ mansion, crowded with gold fountains and marble lions, was built to impress, yet its owner was surprisingly _____ in person, speaking quietly and never mentioning his wealth. <span class="lvl lvl-3">L3</span></div>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="vq11" value="A"><span class="bubble"></span><span>A) frugal ... boastful</span></label>
+      <label class="mc-opt"><input type="radio" name="vq11" value="B"><span class="bubble"></span><span>B) modest ... unassuming</span></label>
+      <label class="mc-opt"><input type="radio" name="vq11" value="C"><span class="bubble"></span><span>C) ostentatious ... boastful</span></label>
+      <label class="mc-opt"><input type="radio" name="vq11" value="D"><span class="bubble"></span><span>D) ostentatious ... unassuming</span></label>
+    </div>
+  </article>
+  <article class="mc-q" id="v12">
+    <div class="mc-q-text"><span class="qnum">Q12.</span> Critics who had once _____ the young pianist as merely technical were forced to _____ their judgment when she played the final movement with such unexpected emotional depth. <span class="lvl lvl-4">L4</span></div>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="vq12" value="A"><span class="bubble"></span><span>A) applauded ... reaffirm</span></label>
+      <label class="mc-opt"><input type="radio" name="vq12" value="B"><span class="bubble"></span><span>B) dismissed ... revise</span></label>
+      <label class="mc-opt"><input type="radio" name="vq12" value="C"><span class="bubble"></span><span>C) lauded ... retract</span></label>
+      <label class="mc-opt"><input type="radio" name="vq12" value="D"><span class="bubble"></span><span>D) praised ... defend</span></label>
+    </div>
+  </article>
+
+  <hr class="divider">
+
+  <!-- PART C: VOCABULARY ROUTINE (UNSCORED) -->
+  <div class="section-hd">
+    <h2>Part C — Vocabulary Routine Log</h2>
+    <span class="badge badge-sand">Unscored · <button type="button" class="section-timer" data-seconds="300" aria-label="Part C timer, click to start or pause" aria-pressed="false">05:00</button></span>
+  </div>
+  <p class="instr">Run the five moves on three words from your Session 1 lists plus one you missed today: <strong>Say</strong> it aloud, <strong>Define</strong> it (cover, then check your deck), tag the <strong>Charge</strong>, <strong>Use</strong> it in your own sentence, and <strong>Review</strong> it tomorrow. Does not count toward the 24-point self-score.</p>
+
+  <div class="word-wrap">
+    <div class="ww-h">My Word Log</div>
+    <table class="word-log">
+      <thead>
+        <tr><th>Word</th><th>Charge</th><th>My definition (cover, then check)</th><th>My own sentence</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="w">ephemeral</td><td class="c"><input type="text" aria-label="ephemeral charge" placeholder="+ − 0"></td><td><input type="text" aria-label="ephemeral definition"></td><td><input type="text" aria-label="ephemeral sentence"></td></tr>
+        <tr><td class="w">equivocate</td><td class="c"><input type="text" aria-label="equivocate charge" placeholder="+ − 0"></td><td><input type="text" aria-label="equivocate definition"></td><td><input type="text" aria-label="equivocate sentence"></td></tr>
+        <tr><td class="w">stoic</td><td class="c"><input type="text" aria-label="stoic charge" placeholder="+ − 0"></td><td><input type="text" aria-label="stoic definition"></td><td><input type="text" aria-label="stoic sentence"></td></tr>
+        <tr><td><input type="text" aria-label="My word 4" placeholder="my word…"></td><td class="c"><input type="text" aria-label="My word 4 charge" placeholder="+ − 0"></td><td><input type="text" aria-label="My word 4 definition"></td><td><input type="text" aria-label="My word 4 sentence"></td></tr>
+              </tbody>
+    </table>
+  </div>
+
+  <div class="page-foot">
+    <span>2026 Digital ISEE · Upper Level Reading Reset Homework</span>
+    <span>Page 2 / 5</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     PAGE 3 — PART D: READING COMPREHENSION SET 1 (Q13–18)
+══════════════════════════════════════════════ -->
+<section class="sheet page-break" aria-label="Worksheet page 3">
+
+  <div class="section-hd">
+    <h2>Part D — Section 3: Reading Comprehension, Set 1</h2>
+    <span class="badge badge-blue">6 Questions · <button type="button" class="section-timer" data-seconds="480" aria-label="Part D timer, click to start or pause" aria-pressed="false">08:00</button></span>
+  </div>
+  <p class="instr">Six passages, six questions each, 35 minutes (about 5:50 per set). Pace ladder: this set runs at 8:00, Set 2 at 7:00. Routine: Preview → Read + Map → Gist → Predict → Prove. Circle pivots (but, however, although, yet), zoom-test every choice, and remember: no exhibit, no verdict.</p>
+
+
+  <div class="passage-box">
+    <div class="passage-title">Passage 1 · Where Do Eels Come From?</div>
+    <div class="passage-text">
+      <p><span class="para-lbl">[¶1]</span> For more than two thousand years, Europeans caught eels in their rivers and ponds, <span class="sw">yet</span> no one had ever seen an eel egg or a baby eel. Each year, millions of tiny, transparent “glass eels” swarmed into river mouths, and each autumn the adults slipped away to sea and vanished. Aristotle, unable to find eggs or reproductive organs in any eel he examined, concluded that eels were not born at all but arose on their own from river mud.</p>
+      <p><span class="para-lbl">[¶2]</span> Later investigators fared little better. In 1876, a young medical student named Sigmund Freud spent weeks in Trieste dissecting more than four hundred eels, hoping to find male reproductive organs. He found none and moved on to other work. Each failure made the eel seem less like an animal and more like a riddle.</p>
+      <p><span class="para-lbl">[¶3]</span> The breakthrough came not from the riverbank but from the open ocean. Beginning in 1904, the Danish biologist Johannes Schmidt towed fine nets across the Atlantic, collecting the leaf-shaped larvae of eels. He noticed that the smaller the larvae, the farther west they turned up. By 1922 his charts converged on the Sargasso Sea, a warm, weedy region south of Bermuda, where he netted the smallest larvae anyone had yet found. He concluded that European eels are born there and drift toward Europe on ocean currents.</p>
+      <p><span class="para-lbl">[¶4]</span> Schmidt’s answer was a triumph, <span class="sw">yet</span> it did not close the case. A century later, no scientist has watched wild eels spawn or found a fertilized egg. In 2022, researchers fitted adult eels with satellite tags and, for the first time, followed some of them to the Sargasso Sea. That evidence strengthens Schmidt’s theory but cannot complete it. The gap matters, because European eels are now critically endangered, and the eel’s life cycle remains a map drawn in detail everywhere except at its center.</p>
+    </div>
+    <div class="map-strip" aria-label="Paragraph job map for Passage 1">
+      <label class="map-cell">¶1: <input type="text" placeholder="3–6 word job…" aria-label="Passage 1 paragraph 1 job"></label>
+      <label class="map-cell">¶2: <input type="text" placeholder="3–6 word job…" aria-label="Passage 1 paragraph 2 job"></label>
+      <label class="map-cell">¶3: <input type="text" placeholder="3–6 word job…" aria-label="Passage 1 paragraph 3 job"></label>
+      <label class="map-cell">¶4: <input type="text" placeholder="3–6 word job…" aria-label="Passage 1 paragraph 4 job"></label>
+    </div>
+  </div>
+
+  <article class="mc-q" id="r13">
+    <div class="mc-q-text"><span class="qnum">Q13.</span> According to [¶1], what did Aristotle conclude about eels? <span class="lvl lvl-1">L1</span></div>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="rq13" value="A"><span class="bubble"></span><span>A) They traveled to the sea to lay their eggs.</span></label>
+      <label class="mc-opt"><input type="radio" name="rq13" value="B"><span class="bubble"></span><span>B) They arose on their own from river mud.</span></label>
+      <label class="mc-opt"><input type="radio" name="rq13" value="C"><span class="bubble"></span><span>C) They were hatched from the eggs of other fish.</span></label>
+      <label class="mc-opt"><input type="radio" name="rq13" value="D"><span class="bubble"></span><span>D) They could not be caught in rivers.</span></label>
+    </div>
+  </article>
+  <article class="mc-q" id="r14">
+    <div class="mc-q-text"><span class="qnum">Q14.</span> In [¶3], the word “fine” most nearly means: <span class="lvl lvl-2">L2</span></div>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="rq14" value="A"><span class="bubble"></span><span>A) of excellent quality</span></label>
+      <label class="mc-opt"><input type="radio" name="rq14" value="B"><span class="bubble"></span><span>B) payable as a penalty</span></label>
+      <label class="mc-opt"><input type="radio" name="rq14" value="C"><span class="bubble"></span><span>C) with very small openings</span></label>
+      <label class="mc-opt"><input type="radio" name="rq14" value="D"><span class="bubble"></span><span>D) pleasant and satisfactory</span></label>
+    </div>
+  </article>
+  <article class="mc-q" id="r15">
+    <div class="mc-q-text"><span class="qnum">Q15.</span> Which statement best expresses the main idea of the passage? <span class="lvl lvl-2">L2</span></div>
+    <label class="pred-row">Gist first: <input type="text" aria-label="Q15 gist" placeholder="This passage is about ___; the author’s point is ___."></label>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="rq15" value="A"><span class="bubble"></span><span>A) Sigmund Freud’s eel experiments laid the foundation for modern marine biology</span></label>
+      <label class="mc-opt"><input type="radio" name="rq15" value="B"><span class="bubble"></span><span>B) Aristotle’s explanation of eels was more accurate than historians usually admit</span></label>
+      <label class="mc-opt"><input type="radio" name="rq15" value="C"><span class="bubble"></span><span>C) European eels have disappeared from Atlantic rivers because of overfishing</span></label>
+      <label class="mc-opt"><input type="radio" name="rq15" value="D"><span class="bubble"></span><span>D) Scientists have solved much of the eel’s life-cycle puzzle, yet a central stage has still never been observed</span></label>
+    </div>
+  </article>
+  <article class="mc-q" id="r16">
+    <div class="mc-q-text"><span class="qnum">Q16.</span> What is the primary function of [¶4] in relation to [¶3]? <span class="lvl lvl-3">L3</span></div>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="rq16" value="A"><span class="bubble"></span><span>A) It qualifies Schmidt’s success by pointing out what remains unknown</span></label>
+      <label class="mc-opt"><input type="radio" name="rq16" value="B"><span class="bubble"></span><span>B) It proves that Schmidt’s measurements were inaccurate</span></label>
+      <label class="mc-opt"><input type="radio" name="rq16" value="C"><span class="bubble"></span><span>C) It shifts from the eel to a different species of migratory fish</span></label>
+      <label class="mc-opt"><input type="radio" name="rq16" value="D"><span class="bubble"></span><span>D) It describes how Schmidt built the nets used on his voyages</span></label>
+    </div>
+  </article>
+  <article class="mc-q" id="r17">
+    <div class="mc-q-text"><span class="qnum">Q17.</span> The phrase “a map drawn in detail everywhere except at its center” ([¶4]) suggests that knowledge of the eel’s life cycle is: <span class="lvl lvl-3">L3</span></div>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="rq17" value="A"><span class="bubble"></span><span>A) complete but poorly organized</span></label>
+      <label class="mc-opt"><input type="radio" name="rq17" value="B"><span class="bubble"></span><span>B) extensive except for a crucial stage</span></label>
+      <label class="mc-opt"><input type="radio" name="rq17" value="C"><span class="bubble"></span><span>C) largely invented by early naturalists</span></label>
+      <label class="mc-opt"><input type="radio" name="rq17" value="D"><span class="bubble"></span><span>D) limited to the waters of the Sargasso Sea</span></label>
+    </div>
+  </article>
+  <article class="mc-q" id="r18">
+    <div class="mc-q-text"><span class="qnum">Q18.</span> Which statement is best supported by the passage? <span class="lvl lvl-4">L4</span></div>
+    <label class="pred-row">Exhibit (¶ + key phrase): <input type="text" aria-label="Q18 exhibit" placeholder="No exhibit, no verdict: which ¶ and phrase back your choice?"></label>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="rq18" value="A"><span class="bubble"></span><span>A) Schmidt’s conclusion about the Sargasso Sea is now known to be false.</span></label>
+      <label class="mc-opt"><input type="radio" name="rq18" value="B"><span class="bubble"></span><span>B) Freud’s dissections eventually revealed how eels reproduce.</span></label>
+      <label class="mc-opt"><input type="radio" name="rq18" value="C"><span class="bubble"></span><span>C) Scientists can be fairly confident where eels are born without having watched them spawn.</span></label>
+      <label class="mc-opt"><input type="radio" name="rq18" value="D"><span class="bubble"></span><span>D) Eel populations have recovered since satellite tags were introduced.</span></label>
+    </div>
+  </article>
+
+  <div class="page-foot">
+    <span>2026 Digital ISEE · Upper Level Reading Reset Homework</span>
+    <span>Page 3 / 5</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     PAGE 4 — PART D2: READING COMPREHENSION SET 2 (Q19–24)
+══════════════════════════════════════════════ -->
+<section class="sheet page-break" aria-label="Worksheet page 4">
+
+  <div class="section-hd">
+    <h2>Part D2 — Section 3: Reading Comprehension, Set 2</h2>
+    <span class="badge badge-blue">6 Questions · <button type="button" class="section-timer" data-seconds="420" aria-label="Part D2 timer, click to start or pause" aria-pressed="false">07:00</button></span>
+  </div>
+  <p class="instr">One rung faster on the pace ladder (7:00). Same routine: map every paragraph before you open the questions, and for an Inference item name the paragraph and phrase that back your choice before you commit.</p>
+
+  <div class="passage-box">
+    <div class="passage-title">Passage 2 · The Summer London Held Its Nose</div>
+    <div class="passage-text">
+      <p><span class="para-lbl">[¶1]</span> In the summer of 1858, temperatures in London climbed above ninety degrees, and the River Thames, which had long served as an open drain for the city’s waste, began to ferment. The stench was so powerful that Parliament, whose building stands on the riverbank, hung curtains soaked in chloride of lime across its windows, and Londoners pressed handkerchiefs to their faces as they crossed the bridges. Newspapers christened the crisis “the Great Stink.”</p>
+      <p><span class="para-lbl">[¶2]</span> Officials had ignored warnings about the river for years, <span class="sw">but</span> now the smell felt like a personal threat. Most doctors of the era believed that diseases such as cholera traveled on foul air, so Members of Parliament feared the odor itself might poison them. Alarmed, they approved funding for a vast new sewer system in just eighteen days, a pace almost unheard of for public works.</p>
+      <p><span class="para-lbl">[¶3]</span> The task fell to Joseph Bazalgette, chief engineer of the Metropolitan Board of Works. <span class="sw">Instead of</span> letting waste pour into the river, his plan intercepted it in great brick sewers and carried it east, far downstream from the city. Bazalgette built his tunnels larger than London’s population then required, expecting the city to keep growing. His foresight explains why much of the network still serves London today, more than 150 years later.</p>
+      <p><span class="para-lbl">[¶4]</span> <span class="sw">Ironically</span>, the belief that spurred Parliament into action was mistaken. The physician John Snow had argued that cholera spread through contaminated water, not air, <span class="sw">but</span> most of his contemporaries rejected the idea. The sewers <span class="sw">nevertheless</span> helped end London’s cholera epidemics, not because they removed the smell, but because they kept sewage away from drinking water. The episode suggests that a sound public project can succeed even when the reasoning behind it is flawed.</p>
+    </div>
+    <div class="map-strip" aria-label="Paragraph job map for Passage 2">
+      <label class="map-cell">¶1: <input type="text" placeholder="3–6 word job…" aria-label="Passage 2 paragraph 1 job"></label>
+      <label class="map-cell">¶2: <input type="text" placeholder="3–6 word job…" aria-label="Passage 2 paragraph 2 job"></label>
+      <label class="map-cell">¶3: <input type="text" placeholder="3–6 word job…" aria-label="Passage 2 paragraph 3 job"></label>
+      <label class="map-cell">¶4: <input type="text" placeholder="3–6 word job…" aria-label="Passage 2 paragraph 4 job"></label>
+    </div>
+  </div>
+
+  <article class="mc-q" id="r19">
+    <div class="mc-q-text"><span class="qnum">Q19.</span> According to [¶1], how did Parliament try to cope with the smell? <span class="lvl lvl-1">L1</span></div>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="rq19" value="A"><span class="bubble"></span><span>A) It moved its debates to a different city.</span></label>
+      <label class="mc-opt"><input type="radio" name="rq19" value="B"><span class="bubble"></span><span>B) It ordered the Thames to be drained.</span></label>
+      <label class="mc-opt"><input type="radio" name="rq19" value="C"><span class="bubble"></span><span>C) It hung chemically treated curtains over its windows.</span></label>
+      <label class="mc-opt"><input type="radio" name="rq19" value="D"><span class="bubble"></span><span>D) It canceled all meetings until autumn.</span></label>
+    </div>
+  </article>
+  <article class="mc-q" id="r20">
+    <div class="mc-q-text"><span class="qnum">Q20.</span> In [¶3], the word “intercepted” most nearly means: <span class="lvl lvl-2">L2</span></div>
+    <label class="pred-row">Cover the word and predict: <input type="text" aria-label="Q20 replacement word" placeholder="Your own replacement word before the choices…"></label>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="rq20" value="A"><span class="bubble"></span><span>A) caught and redirected before reaching its destination</span></label>
+      <label class="mc-opt"><input type="radio" name="rq20" value="B"><span class="bubble"></span><span>B) overheard without permission</span></label>
+      <label class="mc-opt"><input type="radio" name="rq20" value="C"><span class="bubble"></span><span>C) interrupted in the middle of a sentence</span></label>
+      <label class="mc-opt"><input type="radio" name="rq20" value="D"><span class="bubble"></span><span>D) delayed until a later date</span></label>
+    </div>
+  </article>
+  <article class="mc-q" id="r21">
+    <div class="mc-q-text"><span class="qnum">Q21.</span> Which statement best expresses the main idea of the passage? <span class="lvl lvl-2">L2</span></div>
+    <label class="pred-row">Gist first: <input type="text" aria-label="Q21 gist" placeholder="This passage is about ___; the author’s point is ___."></label>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="rq21" value="A"><span class="bubble"></span><span>A) Hot weather alone explains why London’s cholera epidemics ended</span></label>
+      <label class="mc-opt"><input type="radio" name="rq21" value="B"><span class="bubble"></span><span>B) A smell-driven crisis led to a sewer system that worked, even though the reasoning behind it was flawed</span></label>
+      <label class="mc-opt"><input type="radio" name="rq21" value="C"><span class="bubble"></span><span>C) Joseph Bazalgette’s tunnels were too large to be practical</span></label>
+      <label class="mc-opt"><input type="radio" name="rq21" value="D"><span class="bubble"></span><span>D) John Snow’s theory was quickly accepted once the Great Stink began</span></label>
+    </div>
+  </article>
+  <article class="mc-q" id="r22">
+    <div class="mc-q-text"><span class="qnum">Q22.</span> The author mentions that Bazalgette built his tunnels larger than London then required ([¶3]) mainly to: <span class="lvl lvl-3">L3</span></div>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="rq22" value="A"><span class="bubble"></span><span>A) criticize officials for wasting public money</span></label>
+      <label class="mc-opt"><input type="radio" name="rq22" value="B"><span class="bubble"></span><span>B) show that engineers disagreed about the sewer plan</span></label>
+      <label class="mc-opt"><input type="radio" name="rq22" value="C"><span class="bubble"></span><span>C) argue that sewers matter more than clean drinking water</span></label>
+      <label class="mc-opt"><input type="radio" name="rq22" value="D"><span class="bubble"></span><span>D) explain why the system outlasted the crisis that created it</span></label>
+    </div>
+  </article>
+  <article class="mc-q" id="r23">
+    <div class="mc-q-text"><span class="qnum">Q23.</span> The word “Ironically” in [¶4] signals that: <span class="lvl lvl-3">L3</span></div>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="rq23" value="A"><span class="bubble"></span><span>A) the engineers resented Parliament’s demands</span></label>
+      <label class="mc-opt"><input type="radio" name="rq23" value="B"><span class="bubble"></span><span>B) Parliament got a good result for a reason different from the one it assumed</span></label>
+      <label class="mc-opt"><input type="radio" name="rq23" value="C"><span class="bubble"></span><span>C) Snow’s water theory was proved wrong by the sewers</span></label>
+      <label class="mc-opt"><input type="radio" name="rq23" value="D"><span class="bubble"></span><span>D) Parliament deliberately ignored medical advice</span></label>
+    </div>
+  </article>
+  <article class="mc-q" id="r24">
+    <div class="mc-q-text"><span class="qnum">Q24.</span> Which conclusion is best supported by the passage? <span class="lvl lvl-4">L4</span></div>
+    <label class="pred-row">Exhibit (¶ + key phrase): <input type="text" aria-label="Q24 exhibit" placeholder="No exhibit, no verdict: which ¶ and phrase back your choice?"></label>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="rq24" value="A"><span class="bubble"></span><span>A) The sewers reduced cholera mainly by changing where waste went, whether or not Parliament understood why.</span></label>
+      <label class="mc-opt"><input type="radio" name="rq24" value="B"><span class="bubble"></span><span>B) Most physicians in 1858 already agreed with John Snow.</span></label>
+      <label class="mc-opt"><input type="radio" name="rq24" value="C"><span class="bubble"></span><span>C) Parliament would have funded the sewers even if the river had not smelled.</span></label>
+      <label class="mc-opt"><input type="radio" name="rq24" value="D"><span class="bubble"></span><span>D) Foul air has no connection to any disease.</span></label>
+    </div>
+  </article>
+
+  <div class="page-foot">
+    <span>2026 Digital ISEE · Upper Level Reading Reset Homework</span>
+    <span>Page 4 / 5</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     PAGE 5 — EXIT CHECK, ERROR LOG & REFLECTION
+══════════════════════════════════════════════ -->
+<section class="sheet page-break" aria-label="Worksheet page 5">
+
+  <!-- PART E: UNSCORED READ-MAP-GIST EXIT CHECK -->
+  <div class="section-hd">
+    <h2>Part E — Read-Map-Gist Exit Check</h2>
+    <span class="badge badge-sand">Unscored · <button type="button" class="section-timer" data-seconds="240" aria-label="Part E timer, click to start or pause" aria-pressed="false">04:00</button></span>
+  </div>
+  <p class="instr">Close the passages first and answer from memory, then look back to check. Does not count toward the 24-point self-score.</p>
+
+  <div class="prob-grid">
+    <article class="prob" id="exit1">
+      <div class="prob-num">Exit Check 1 <span class="lvl lvl-2">One-Sentence Gist</span></div>
+      <p class="prob-q">Without looking back at Passage 2, finish this sentence: “This passage is about ___; the author’s point is ___.”</p>
+      <textarea class="work-area" style="min-height:76px;" aria-label="Exit check 1 gist" placeholder="This passage is about … ; the author’s point is …"></textarea>
+    </article>
+    <article class="prob" id="exit2">
+      <div class="prob-num">Exit Check 2 <span class="lvl lvl-2">Pivot Words</span></div>
+      <p class="prob-q">Passage 1, [¶4] and Passage 2, [¶4] each turn on pivot words. Name one pivot in each paragraph and say what it admits or flips.</p>
+      <textarea class="work-area" style="min-height:76px;" aria-label="Exit check 2 pivot words" placeholder="Passage 1 ¶4 pivot: …  It flips …&#10;Passage 2 ¶4 pivot: …  It flips …"></textarea>
+    </article>
+  </div>
+
+  <hr class="divider">
+
+  <!-- PART F: ERROR LOG (identical layout and scheme to homework.html) -->
+  <div class="section-hd">
+    <h2>Part F — Error Log</h2>
+    <span class="badge badge-coral">Required · Every Missed Problem</span>
+  </div>
+  <p class="instr">For every problem you missed, fill in a row honestly so we can separate quick Digital ISEE format adjustments from genuine Upper-Level gaps in session. You may also add your Session 1 code beside the label: V vocabulary, M misread, T trap, I inference, S speed.</p>
+
+  <div class="error-log">
+    <h3>My Errors This Week</h3>
+    <div class="error-type-pills">
+      <span style="font-weight:700;color:#92400e;margin-right:0.25rem;">Label each error:</span>
+      <span class="pill pill-cg">Content Gap — I didn't know how to do this</span>
+      <span class="pill pill-ce">Careless Error — I knew it but made a mistake</span>
+      <span class="pill pill-ru">Rushing — I didn't read carefully enough</span>
+    </div>
+    <table class="error-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Problem</th>
+          <th>What I Did Wrong</th>
+          <th>Error Type</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td contenteditable="true" role="textbox" aria-label="Error row 1 problem" style="outline:none;">&nbsp;</td><td contenteditable="true" role="textbox" aria-label="Error row 1 what went wrong" style="outline:none;">&nbsp;</td><td contenteditable="true" role="textbox" aria-label="Error row 1 error type" style="outline:none;">&nbsp;</td></tr>
+        <tr><td>2</td><td contenteditable="true" role="textbox" aria-label="Error row 2 problem" style="outline:none;">&nbsp;</td><td contenteditable="true" role="textbox" aria-label="Error row 2 what went wrong" style="outline:none;">&nbsp;</td><td contenteditable="true" role="textbox" aria-label="Error row 2 error type" style="outline:none;">&nbsp;</td></tr>
+        <tr><td>3</td><td contenteditable="true" role="textbox" aria-label="Error row 3 problem" style="outline:none;">&nbsp;</td><td contenteditable="true" role="textbox" aria-label="Error row 3 what went wrong" style="outline:none;">&nbsp;</td><td contenteditable="true" role="textbox" aria-label="Error row 3 error type" style="outline:none;">&nbsp;</td></tr>
+        <tr><td>4</td><td contenteditable="true" role="textbox" aria-label="Error row 4 problem" style="outline:none;">&nbsp;</td><td contenteditable="true" role="textbox" aria-label="Error row 4 what went wrong" style="outline:none;">&nbsp;</td><td contenteditable="true" role="textbox" aria-label="Error row 4 error type" style="outline:none;">&nbsp;</td></tr>
+        <tr><td>5</td><td contenteditable="true" role="textbox" aria-label="Error row 5 problem" style="outline:none;">&nbsp;</td><td contenteditable="true" role="textbox" aria-label="Error row 5 what went wrong" style="outline:none;">&nbsp;</td><td contenteditable="true" role="textbox" aria-label="Error row 5 error type" style="outline:none;">&nbsp;</td></tr>
+        <tr><td>6</td><td contenteditable="true" role="textbox" aria-label="Error row 6 problem" style="outline:none;">&nbsp;</td><td contenteditable="true" role="textbox" aria-label="Error row 6 what went wrong" style="outline:none;">&nbsp;</td><td contenteditable="true" role="textbox" aria-label="Error row 6 error type" style="outline:none;">&nbsp;</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- WEEKLY REFLECTION -->
+  <div class="reflect-box">
+    <h3>Weekly Reflection (2–3 sentences)</h3>
+    <p style="font-size:var(--text-xs);color:var(--slate);font-weight:600;margin-bottom:0.42rem;">After reviewing your work, complete these sentences before our next session:</p>
+    <div class="reflect-lines">
+      <label class="reflect-line">My biggest Verbal or Reading Comprehension mistake this week was <input type="text" aria-label="Biggest verbal or reading mistake" placeholder="…"></label>
+      <label class="reflect-line">I made this error because it was a <input type="text" aria-label="Error category" placeholder="…"> (Content Gap / Careless / Rushing)</label>
+      <label class="reflect-line">On my home diagnostic, my skipping and flagging rule on the digital ISEE will be <input type="text" aria-label="Navigation commitment" placeholder="…"></label>
+      <label class="reflect-line">One Upper-Level format or content question to ask my tutor in session: <input type="text" aria-label="Question for tutor" placeholder="…"></label>
+    </div>
+  </div>
+
+  <p class="sources-note">
+    2026–2027 Upper Level Digital ISEE format (administered by E3n, formerly ERB): fixed-form sections with free skipping, flagging, and a Review Screen inside each active section; 4 choices (A–D) with zero wrong-answer penalty; no calculator; Verbal Reasoning (40 Q, 20 min), Reading Comprehension (36 Q, 35 min; six passages with six questions each), plus a 30-minute unscored typed essay. Verified against the <a href="https://cdn.erblearn.org/www/20260801_E3n_ISEE_QuickFacts_DIGITAL.pdf" target="_blank" rel="noopener noreferrer">E3n ISEE Quick Facts Guide 2026–2027</a> and the <a href="https://5232910.fs1.hubspotusercontent-na1.net/hubfs/5232910/ISEE/ISEE%20At%20Home%20Family%20Guide.pdf" target="_blank" rel="noopener noreferrer">E3n at-home Family Guide</a>. Alphabetized Verbal choices and paired-word completions at the Upper Level are described by <a href="https://testprepguides.com/isee/" target="_blank" rel="noopener noreferrer">Test Prep Guides</a> and <a href="https://test-ninjas.com/isee-upper-level" target="_blank" rel="noopener noreferrer">Test Ninjas</a>. Passages are original and draw on <a href="https://www.nature.com/articles/s41598-022-19248-8" target="_blank" rel="noopener noreferrer">Scientific Reports (2022)</a> for the eel tracking study and <a href="https://www.rmg.co.uk/stories/maritime-history/library-archive/dickens-great-stink-1858" target="_blank" rel="noopener noreferrer">Royal Museums Greenwich</a> for the Great Stink.
+  </p>
+
+  <div class="page-foot">
+    <span>2026 Digital ISEE · Upper Level Reading Reset Homework</span>
+    <span>Page 5 / 5</span>
+  </div>
+</section>
+
+</main>
+
+<dialog id="clearDialog" aria-labelledby="clearTitle">
+  <h2 id="clearTitle">Clear all work?</h2>
+  <p>This clears your answers, self-scores, passage notes, error log, and reflection, and resets all six timers.</p>
+  <div class="dialog-actions">
+    <button id="cancelClear" type="button">Cancel</button>
+    <button id="confirmClear" type="button" class="danger">Clear All</button>
+  </div>
+</dialog>
+
+<script>
+
+  // Radio button bubble selection
+  document.querySelectorAll('.mc-opt input[type="radio"]').forEach(input => {
+    input.addEventListener('change', () => {
+      document.querySelectorAll(`input[name="${input.name}"]`).forEach(r => {
+        const label = r.closest('.mc-opt');
+        label.classList.toggle('selected', r.checked);
+        label.querySelector('.bubble').textContent = r.checked ? '✓' : '';
+      });
+    });
+  });
+
+  // Auto-expanding textareas + live print mirrors
+  const syncMirror = ta => {
+    let mirror = ta.nextElementSibling;
+    if (!mirror || !mirror.classList.contains('print-mirror')) {
+      mirror = document.createElement('div');
+      mirror.className = 'print-mirror';
+      mirror.setAttribute('aria-hidden', 'true');
+      ta.insertAdjacentElement('afterend', mirror);
+    }
+    mirror.textContent = ta.value || ' ';
+  };
+  const resizeTextarea = ta => {
+    ta.style.height = 'auto';
+    ta.style.height = ta.scrollHeight + 'px';
+    syncMirror(ta);
+  };
+  document.querySelectorAll('textarea').forEach(ta => {
+    syncMirror(ta);
+    ta.addEventListener('input', () => resizeTextarea(ta));
+  });
+
+  // Independent section countdown timers
+  const resets = [];
+  document.querySelectorAll('.section-timer').forEach(timer => {
+    let remaining = Number(timer.dataset.seconds) * 1000;
+    let deadline = 0;
+    let interval = null;
+    const sectionName = timer.closest('.section-hd').querySelector('h2').textContent;
+
+    const render = () => {
+      const secs = Math.ceil(remaining / 1000);
+      const mm = String(Math.floor(secs / 60)).padStart(2, '0');
+      const ss = String(secs % 60).padStart(2, '0');
+      timer.textContent = `${mm}:${ss}`;
+      timer.setAttribute(
+        'aria-label',
+        `${sectionName} timer, ${timer.textContent} remaining; click to ${interval ? 'pause' : 'start'}`
+      );
+    };
+
+    const stop = () => {
+      clearInterval(interval);
+      interval = null;
+      timer.classList.remove('running');
+      timer.setAttribute('aria-pressed', 'false');
+    };
+
+    const tick = () => {
+      remaining = Math.max(0, deadline - Date.now());
+      render();
+      if (remaining === 0) {
+        stop();
+        timer.classList.add('expired');
+        timer.disabled = true;
+        timer.setAttribute('aria-label', `${sectionName} timer expired`);
+      }
+    };
+
+    timer.addEventListener('click', () => {
+      if (remaining <= 0) return;
+      if (interval !== null) {
+        tick();
+        stop();
+        render();
+      } else {
+        deadline = Date.now() + remaining;
+        interval = setInterval(tick, 100);
+        timer.classList.add('running');
+        timer.setAttribute('aria-pressed', 'true');
+        tick();
+      }
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && interval !== null) tick();
+    });
+
+    resets.push(() => {
+      stop();
+      remaining = Number(timer.dataset.seconds) * 1000;
+      timer.disabled = false;
+      timer.classList.remove('expired');
+      render();
+    });
+
+    render();
+  });
+
+  // Clear All modal dialog (avoids sandbox-blocked window.confirm)
+  const clearDialog = document.getElementById('clearDialog');
+  document.getElementById('clearAll').addEventListener('click', () => clearDialog.showModal());
+  document.getElementById('cancelClear').addEventListener('click', () => clearDialog.close());
+  document.getElementById('confirmClear').addEventListener('click', () => {
+    document.querySelectorAll('input[type="text"], input[type="number"], textarea').forEach(el => {
+      el.value = '';
+      if (el.tagName === 'TEXTAREA') {
+        el.style.height = '';
+        syncMirror(el);
+      }
+    });
+    document.querySelectorAll('input[type="radio"]').forEach(el => { el.checked = false; });
+    document.querySelectorAll('.mc-opt').forEach(el => {
+      el.classList.remove('selected');
+      el.querySelector('.bubble').textContent = '';
+    });
+    document.querySelectorAll('[contenteditable]').forEach(el => { el.textContent = '\u00a0'; });
+    resets.forEach(fn => fn());
+    clearDialog.close();
+  });
+
+  // Print mirror sync + sandbox print fallback
+  function preparePrint() {
+    document.querySelectorAll('textarea').forEach(ta => syncMirror(ta));
+  }
+  window.addEventListener('beforeprint', preparePrint);
+
+  document.getElementById('printSave').addEventListener('click', () => {
+    preparePrint();
+    window.print();
+    if (window.self !== window.top) {
+      const notice = document.getElementById('printNotice');
+      notice.hidden = false;
+      const clone = document.documentElement.cloneNode(true);
+      clone.querySelectorAll('input').forEach((el, i) => {
+        const orig = document.querySelectorAll('input')[i];
+        el.setAttribute('value', orig.value);
+        if (orig.checked) el.setAttribute('checked', '');
+        else el.removeAttribute('checked');
+      });
+      clone.querySelectorAll('textarea').forEach((el, i) => {
+        el.textContent = document.querySelectorAll('textarea')[i].value;
+      });
+      const cloneNotice = clone.querySelector('#printNotice');
+      if (cloneNotice) cloneNotice.remove();
+      const blob = new Blob(['<!DOCTYPE html>' + clone.outerHTML], { type: 'text/html' });
+      if (window.printViewURL) URL.revokeObjectURL(window.printViewURL);
+      window.printViewURL = URL.createObjectURL(blob);
+      document.getElementById('standalonePrint').href = window.printViewURL;
+      document.getElementById('saveWorksheet').href = window.printViewURL;
+    }
+  });
+</script>
+</body>
+</html>
