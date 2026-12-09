@@ -13,4 +13,4 @@
 |:-----:|:----------|:---------------:|:----------|
 | **00** | [Intro to Digital ISEE](https://hue-bee.github.io/josephine/ISEE/lessons/00) | [0 Homework](https://hue-bee.github.io/josephine/ISEE/lessons/00/homework) ||
 | **01** | [Reading Process Reset](https://hue-bee.github.io/josephine/ISEE/lessons/01) | [1 Homework](https://hue-bee.github.io/josephine/ISEE/lessons/01/homework) ||
-| **02** | [Main Idea and Supporting Ideas](https://hue-bee.github.io/josephine/ISEE/lessons/02) | [2 Homework](https://hue-bee.github.io/josephine/ISEE/lessons/02/homework) ||
+| **02** | [Main Idea and Supporting Ideas](https://hue-bee.github.io/josephine/ISEE/lessons/02) | [2 Homework](https://hue-bee.github.io/josephine/ISEE/lessons/02/homework) |[Vocab Set 1](https://hue-bee.github.io/josephine/ISEE/lessons/02/sets/01)|
