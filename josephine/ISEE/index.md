@@ -15,4 +15,4 @@
 | **01** | [Reading Process Reset](https://hue-bee.github.io/josephine/ISEE/lessons/01) | [1 Homework](https://hue-bee.github.io/josephine/ISEE/lessons/01/homework) ||
 | **02** | [Main Idea and Supporting Ideas](https://hue-bee.github.io/josephine/ISEE/lessons/02) | [2 Homework](https://hue-bee.github.io/josephine/ISEE/lessons/02/homework) |[Vocab Set 1](https://hue-bee.github.io/josephine/ISEE/lessons/02/sets/01)|
 | **03** | [Reading Between the Lines](https://hue-bee.github.io/josephine/ISEE/lessons/03) | [3 Homework](https://hue-bee.github.io/josephine/ISEE/lessons/03/homework) ||
-| **04** | [Read the Blueprint](https://hue-bee.github.io/josephine/ISEE/lessons/04) | [4 Homework](https://hue-bee.github.io/josephine/ISEE/lessons/04/homework) ||
+| **04** | [Read the Blueprint](https://hue-bee.github.io/josephine/ISEE/lessons/04) | [4 Homework](https://hue-bee.github.io/josephine/ISEE/lessons/04/homework) |[Vocab Set 2](https://hue-bee.github.io/josephine/ISEE/lessons/04/sets/01)|
