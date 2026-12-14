@@ -1,1 +1,1976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 Digital ISEE Session 4 Homework — Read the Blueprint (Upper Level)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@300..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<style>
+  /* ── Reset & Base (homework.html color scheme + index.html fonts) ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --blue:      #2563EB;
+    --blue-lt:   #EFF6FF;
+    --blue-md:   #BFDBFE;
+    --coral:     #F97066;
+    --coral-lt:  #FFF1F0;
+    --sand:      #D4A574;
+    --sand-lt:   #FDF3E7;
+    --green:     #16a34a;
+    --green-lt:  #DCFCE7;
+    --purple:    #7c3aed;
+    --purple-lt: #EDE9FE;
+    --ink:       #0f172a;
+    --slate:     #334155;
+    --muted:     #64748b;
+    --border:    #CBD5E1;
+    --bg:        #F8FAFF;
+    --white:     #FFFFFF;
+    --ff-head:   'Baloo 2', 'Nunito', sans-serif;
+    --ff-body:   'Nunito', sans-serif;
+    --ff-math:   'Nunito', sans-serif;
+    --text-xs:   clamp(0.75rem, 0.72rem + 0.12vw, 0.8rem);
+    --text-sm:   clamp(0.8125rem, 0.79rem + 0.12vw, 0.875rem);
+    --text-base: clamp(0.875rem, 0.85rem + 0.12vw, 0.94rem);
+  }
+  html { background: #e2e8f0; }
+  body {
+    font-family: var(--ff-body);
+    color: var(--ink);
+    background: var(--bg);
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 0 2rem;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
 
+  /* ── KaTeX & Fallback Math Typography (from index.html) ── */
+  .tex {
+    font-family: 'KaTeX_Main', 'Latin Modern Math', 'STIX Two Math', 'Cambria Math', 'Times New Roman', serif;
+    font-weight: 400;
+    font-size: 1.06em;
+    font-style: normal;
+    letter-spacing: 0;
+    background: transparent;
+  }
+  .tex i {
+    font-family: 'KaTeX_Math', 'Latin Modern Math', 'STIX Two Math', 'Cambria Math', 'Times New Roman', serif;
+    font-style: italic;
+  }
+  .tex sup { font-size: 0.72em; line-height: 0; }
+  .tex .katex { font-size: 1em; background: transparent; }
+
+  /* ── Sheet Container ─────────────────────────── */
+  .sheet {
+    background: var(--white);
+    margin: 1.8rem auto;
+    padding: 2.1rem 2.3rem;
+    box-shadow: 0 4px 24px rgba(37,99,235,0.10);
+    border-radius: 16px;
+  }
+
+  /* ── Header (Page 1 Only) ────────────────────── */
+  .hw-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding-bottom: 0.95rem;
+    border-bottom: 3px solid var(--blue);
+    margin-bottom: 1.25rem;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .hw-header-left h1 {
+    font-family: var(--ff-head);
+    font-size: 1.82rem;
+    font-weight: 700;
+    color: var(--blue);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+  .hw-header-left .subtitle {
+    font-size: var(--text-xs);
+    color: var(--muted);
+    font-weight: 700;
+    margin-top: 0.22rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .hw-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.38rem;
+    min-width: 225px;
+  }
+  .hw-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--text-sm);
+    color: var(--slate);
+    font-weight: 600;
+  }
+  .hw-meta-row .label {
+    background: var(--blue-lt);
+    color: var(--blue);
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    min-width: 66px;
+    text-align: center;
+  }
+  .hw-meta-row input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    border-bottom: 1.5px solid var(--border);
+    font-family: var(--ff-body);
+    font-size: var(--text-sm);
+    color: var(--ink);
+    background: transparent;
+    outline: none;
+    padding: 2px 5px;
+  }
+
+  /* ── Score Banner ────────────────────────────── */
+  .score-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(135deg, var(--blue), #1d4ed8);
+    color: white;
+    border-radius: 10px;
+    padding: 0.72rem 1.2rem;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .score-banner .title {
+    font-family: var(--ff-head);
+    font-size: 1.14rem;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+  .score-banner .sub {
+    font-size: var(--text-xs);
+    opacity: 0.92;
+  }
+  .score-cells { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+  .score-cell {
+    background: rgba(255,255,255,0.16);
+    border-radius: 8px;
+    padding: 0.3rem 0.75rem;
+    text-align: center;
+    min-width: 88px;
+  }
+  .score-cell .sc-val {
+    font-family: var(--ff-head);
+    font-size: 1.12rem;
+    font-weight: 700;
+  }
+  .score-cell .sc-val input {
+    width: 2.3rem;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid rgba(255,255,255,0.68);
+    color: white;
+    font-family: var(--ff-head);
+    font-size: 1.12rem;
+    font-weight: 700;
+    text-align: center;
+    outline: none;
+    appearance: textfield;
+    -moz-appearance: textfield;
+  }
+  .score-cell .sc-val input::-webkit-outer-spin-button,
+  .score-cell .sc-val input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  .score-cell .sc-val input::placeholder { color: rgba(255,255,255,0.78); }
+  .score-cell .sc-lbl {
+    font-size: var(--text-xs);
+    opacity: 0.92;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  /* ── Section Header & Section Timer ──────────── */
+  .section-hd {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 0.2rem 0 0.7rem;
+    flex-wrap: wrap;
+  }
+  .section-hd h2 {
+    font-family: var(--ff-head);
+    font-size: 1.24rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+  .section-hd .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-left: auto;
+  }
+  .badge-blue   { background: var(--blue-lt);   color: var(--blue);   border: 1px solid var(--blue-md); }
+  .badge-coral  { background: var(--coral-lt);  color: #c2410c;       border: 1px solid #fca5a5; }
+  .badge-green  { background: var(--green-lt);  color: var(--green);  border: 1px solid #86efac; }
+  .badge-purple { background: var(--purple-lt); color: var(--purple); border: 1px solid #c4b5fd; }
+  .badge-sand   { background: var(--sand-lt);   color: #92400e;       border: 1px solid #fcd34d; }
+
+  .section-timer {
+    appearance: none;
+    border: 0;
+    border-radius: 12px;
+    padding: 2px 7px;
+    background: rgba(15,23,42,0.07);
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    white-space: nowrap;
+    min-width: 4.4em;
+    min-height: 24px;
+    text-align: center;
+    transition: background 0.15s, color 0.15s;
+  }
+  .section-timer:hover:not(:disabled) { background: rgba(15,23,42,0.14); }
+  .section-timer.running { background: #92400e; color: #ffffff; }
+  .section-timer.expired { background: #b91c1c; color: #ffffff; cursor: default; }
+
+  /* ── Instruction & Formula Strips ────────────── */
+  .instr {
+    font-size: var(--text-xs);
+    color: var(--slate);
+    line-height: 1.48;
+    margin-bottom: 0.8rem;
+    padding: 0.4rem 0.78rem;
+    background: var(--blue-lt);
+    border-left: 3px solid var(--blue);
+    border-radius: 0 6px 6px 0;
+  }
+  .formula-strip {
+    display: flex;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+    background: var(--blue-lt);
+    border: 1.5px solid var(--blue-md);
+    border-radius: 10px;
+    padding: 0.52rem 0.85rem;
+    margin-bottom: 0.85rem;
+    align-items: center;
+  }
+  .formula-strip .fs-label {
+    font-size: var(--text-xs);
+    font-weight: 800;
+    color: var(--blue);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-right: 0.25rem;
+  }
+  .fml {
+    background: var(--white);
+    border: 1.5px solid var(--blue-md);
+    border-radius: 7px;
+    padding: 0.18rem 0.58rem;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: #1e3a8a;
+    font-family: var(--ff-head);
+  }
+
+  /* ── Grayscale Level Pills (matching homework.html) ── */
+  .lvl {
+    display: inline-block;
+    font-size: var(--text-xs);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 1px 8px;
+    border-radius: 20px;
+    vertical-align: middle;
+    margin-left: 0.3rem;
+  }
+  .lvl-1 { background: #eceff3; color: #334155; }
+  .lvl-2 { background: #d9d9d9; color: #1f2937; }
+  .lvl-3 { background: #bdbdbd; color: #111827; }
+  .lvl-4 { background: #6b7280; color: #ffffff; }
+  .lvl-5 { background: #111827; color: #ffffff; }
+
+  /* ── Problem Cards & Quantitative Comparison Columns ── */
+  .prob-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.88rem;
+  }
+  .prob-grid.single { grid-template-columns: 1fr; }
+  .prob {
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 0.75rem 0.9rem;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  .prob-num {
+    font-family: var(--ff-head);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.28rem;
+  }
+  .prob-q {
+    font-size: var(--text-base);
+    color: var(--ink);
+    font-weight: 600;
+    line-height: 1.5;
+    margin-bottom: 0.42rem;
+  }
+  .prob-q strong { color: #374151; font-weight: 800; }
+
+  .qc-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.45rem;
+    margin: 0.2rem 0 0.42rem;
+  }
+  .qc-col {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 0.36rem 0.5rem;
+    text-align: center;
+  }
+  .qc-col-h {
+    font-size: var(--text-xs);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    margin-bottom: 0.14rem;
+  }
+  .qc-col-v {
+    font-family: var(--ff-math);
+    font-weight: 700;
+    font-size: var(--text-base);
+    color: var(--ink);
+    line-height: 1.35;
+  }
+
+  .fig { display: flex; justify-content: center; margin: 0.28rem 0 0.42rem; }
+  .fig svg { max-width: 100%; height: auto; overflow: visible; }
+  .fig text { font-family: var(--ff-body); }
+
+  .work-area {
+    width: 100%;
+    resize: vertical;
+    min-height: 54px;
+    border: 1.5px dashed var(--border);
+    border-radius: 6px;
+    background: var(--white);
+    padding: 0.36rem 0.55rem;
+    font-family: var(--ff-body);
+    font-size: var(--text-sm);
+    color: var(--ink);
+    outline: none;
+    margin-top: 0.3rem;
+    line-height: 1.42;
+  }
+  .work-area::placeholder { color: var(--muted); }
+
+  .answer-box {
+    margin-top: auto;
+    padding-top: 0.46rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--slate);
+  }
+  .answer-box input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    border-bottom: 1.5px solid var(--border);
+    font-family: var(--ff-body);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--ink);
+    background: transparent;
+    outline: none;
+    padding: 2px 6px;
+  }
+
+  /* ── Multiple-Choice Questions & Bubbles ─────── */
+  .mc-q {
+    margin-bottom: 0.72rem;
+    padding: 0.65rem 0.85rem;
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+  }
+  .mc-q:last-of-type { margin-bottom: 0.4rem; }
+  .mc-q-text {
+    font-size: var(--text-base);
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.42rem;
+    line-height: 1.46;
+  }
+  .mc-q-text .qnum {
+    font-family: var(--ff-head);
+    color: var(--blue);
+    margin-right: 0.3rem;
+  }
+  .pred-row {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 0.42rem;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .pred-row input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    border-bottom: 1.5px dashed var(--border);
+    background: var(--white);
+    border-radius: 4px 4px 0 0;
+    padding: 2px 6px;
+    font-family: var(--ff-body);
+    font-size: var(--text-xs);
+    color: var(--ink);
+    outline: none;
+  }
+  .mc-opts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.24rem 0.9rem;
+  }
+  .mc-opts.row4 {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.3rem;
+    margin-top: 0.4rem;
+  }
+  .mc-opt {
+    font-size: var(--text-sm);
+    color: var(--slate);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.34rem;
+    line-height: 1.4;
+    cursor: pointer;
+    padding: 0.24rem 0.42rem;
+    border-radius: 6px;
+    border: 1.5px solid transparent;
+    transition: background 0.15s, border-color 0.15s;
+    position: relative;
+    user-select: none;
+  }
+  .mc-opts.row4 .mc-opt {
+    justify-content: center;
+    align-items: center;
+    background: var(--white);
+    border-color: var(--border);
+    font-weight: 700;
+    padding: 0.26rem 0.3rem;
+  }
+  .mc-opt:hover { background: #f0f4f8; }
+  .mc-opt input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+  .mc-opt:has(input:focus-visible) {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+  }
+  .mc-opt.selected {
+    background: #e5e7eb;
+    border-color: #374151;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .mc-opt .bubble {
+    width: 15px;
+    height: 15px;
+    min-width: 15px;
+    border: 1.5px solid var(--border);
+    border-radius: 50%;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    font-weight: 800;
+    background: var(--white);
+  }
+  .mc-opts.row4 .mc-opt .bubble { margin-top: 0; }
+  .mc-opt.selected .bubble {
+    background: #374151;
+    border-color: #374151;
+    color: var(--white);
+  }
+
+  /* ── Passage Box ─────────────────────────────── */
+  .passage-box {
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 0.9rem 1.1rem;
+    margin-bottom: 0.8rem;
+  }
+  .passage-title {
+    font-family: var(--ff-head);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.45rem;
+  }
+  .passage-text {
+    font-size: var(--text-sm);
+    line-height: 1.62;
+    color: var(--slate);
+    column-count: 2;
+    column-gap: 1.35rem;
+  }
+  .passage-text p { margin-bottom: 0.52rem; break-inside: avoid; }
+  .para-lbl {
+    background: rgba(100,116,139,0.15);
+    border-radius: 3px;
+    padding: 0 4px;
+    font-weight: 800;
+    color: #374151;
+    font-size: var(--text-xs);
+  }
+  .sw {
+    background: #f0f0f0;
+    border-radius: 3px;
+    padding: 0 3px;
+    font-weight: 700;
+    color: #374151;
+  }
+  .map-strip {
+    margin-top: 0.55rem;
+    padding-top: 0.5rem;
+    border-top: 1px dashed var(--border);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.45rem;
+  }
+  .map-cell {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-width: 0;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--slate);
+  }
+  .map-cell input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    border-bottom: 1.5px solid var(--border);
+    background: var(--white);
+    padding: 2px 5px;
+    font-family: var(--ff-body);
+    font-size: var(--text-xs);
+    color: var(--ink);
+    outline: none;
+    border-radius: 3px 3px 0 0;
+  }
+
+  /* ── Divider ─────────────────────────────────── */
+  hr.divider {
+    border: none;
+    border-top: 2px dashed var(--border);
+    margin: 1.35rem 0;
+  }
+
+  /* ── Error Log (exact homework.html scheme & layout) ── */
+  .error-log {
+    border: 2px solid var(--coral);
+    border-radius: 10px;
+    padding: 0.88rem 1.05rem;
+    background: var(--coral-lt);
+    margin-top: 0.45rem;
+  }
+  .error-log h3 {
+    font-family: var(--ff-head);
+    font-size: 1.04rem;
+    font-weight: 700;
+    color: #c2410c;
+    margin-bottom: 0.45rem;
+  }
+  .error-type-pills {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    align-items: center;
+    font-size: var(--text-xs);
+    margin-bottom: 0.65rem;
+  }
+  .pill {
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-weight: 700;
+    border: 1.5px solid;
+    font-size: var(--text-xs);
+  }
+  .pill-cg { background: #fee2e2; color: #b91c1c; border-color: #fca5a5; }
+  .pill-ce { background: #fef9c3; color: #92400e; border-color: #fde68a; }
+  .pill-ru { background: var(--purple-lt); color: var(--purple); border-color: #c4b5fd; }
+
+  .error-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: var(--text-xs);
+  }
+  .error-table th {
+    background: var(--coral);
+    color: var(--white);
+    font-family: var(--ff-head);
+    font-weight: 600;
+    padding: 0.36rem 0.6rem;
+    text-align: left;
+    font-size: var(--text-xs);
+  }
+  .error-table th:nth-child(1) { width: 6%; border-radius: 6px 0 0 0; text-align: center; }
+  .error-table th:nth-child(2) { width: 17%; }
+  .error-table th:nth-child(3) { width: 57%; }
+  .error-table th:nth-child(4) { width: 20%; border-radius: 0 6px 0 0; }
+  .error-table td {
+    padding: 0.44rem 0.6rem;
+    border-bottom: 1px solid #fca5a5;
+    color: var(--slate);
+    background: var(--white);
+    font-weight: 500;
+    height: 36px;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+  }
+  .error-table td:first-child {
+    font-weight: 700;
+    color: var(--ink);
+    text-align: center;
+  }
+  .error-table tr:last-child td { border-bottom: none; }
+
+  /* ── Reflection Box ──────────────────────────── */
+  .reflect-box {
+    background: var(--green-lt);
+    border: 1.5px solid #86efac;
+    border-radius: 10px;
+    padding: 0.8rem 1rem;
+    margin-top: 0.95rem;
+  }
+  .reflect-box h3 {
+    font-family: var(--ff-head);
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--green);
+    margin-bottom: 0.35rem;
+  }
+  .reflect-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    margin-top: 0.3rem;
+  }
+  .reflect-line {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    font-size: var(--text-sm);
+    color: var(--slate);
+    font-weight: 600;
+  }
+  .reflect-line input[type="text"] {
+    flex: 1;
+    min-width: 160px;
+    border: none;
+    border-bottom: 1.5px solid var(--border);
+    font-family: var(--ff-body);
+    font-size: var(--text-sm);
+    color: var(--ink);
+    background: transparent;
+    outline: none;
+    padding: 2px 6px;
+  }
+
+  /* ── Top Buttons, Dialog, Print Mirror & Footer ── */
+  .top-actions {
+    display: flex;
+    gap: 0.8rem;
+    justify-content: center;
+    margin: 1rem 0 0;
+    flex-wrap: wrap;
+  }
+  .print-btn {
+    display: inline-block;
+    background: var(--blue);
+    color: var(--white);
+    font-family: var(--ff-head);
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 0.52rem 1.6rem;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(37,99,235,0.28);
+    transition: background 0.2s;
+  }
+  .print-btn:hover { background: #1d4ed8; }
+  .print-btn.secondary {
+    background: #64748b;
+    box-shadow: 0 3px 10px rgba(100,116,139,0.25);
+  }
+  .print-btn.secondary:hover { background: #475569; }
+
+  #printNotice {
+    max-width: 820px;
+    padding: 0.65rem 1rem;
+    margin: 0.65rem auto 0;
+    background: var(--blue-lt);
+    border: 1px solid var(--blue-md);
+    color: var(--slate);
+    font-size: var(--text-sm);
+    border-radius: 8px;
+    text-align: center;
+  }
+  #printNotice a { color: var(--blue); font-weight: 800; margin: 0 0.35rem; }
+
+  dialog {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.4rem 1.5rem;
+    max-width: 400px;
+    width: calc(100% - 32px);
+    margin: auto;
+    font-family: var(--ff-body);
+    color: var(--ink);
+  }
+  dialog::backdrop { background: rgba(15,23,42,0.42); }
+  dialog h2 { font-family: var(--ff-head); font-size: 1.35rem; color: var(--blue); }
+  dialog p { margin: 0.45rem 0 1rem; font-size: var(--text-base); line-height: 1.5; color: var(--slate); }
+  .dialog-actions { display: flex; justify-content: flex-end; gap: 0.6rem; }
+  .dialog-actions button {
+    border: 0;
+    border-radius: 20px;
+    padding: 0.48rem 1.05rem;
+    font: 700 var(--text-sm) var(--ff-body);
+    cursor: pointer;
+    background: #e2e8f0;
+    color: var(--ink);
+  }
+  .dialog-actions .danger { background: #b91c1c; color: var(--white); }
+
+  .page-foot {
+    margin-top: 1rem;
+    padding-top: 0.45rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: var(--text-xs);
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .sources-note {
+    font-size: var(--text-xs);
+    line-height: 1.45;
+    color: var(--muted);
+    margin-top: 0.75rem;
+  }
+  .sources-note a { color: var(--blue); }
+  .print-mirror { display: none; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+  button:focus-visible, input:focus-visible, textarea:focus-visible, [contenteditable]:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+  }
+
+  /* ── Responsive Mobile (375px+) ──────────────── */
+  @media (max-width: 640px) {
+    html { background: var(--bg); }
+    body { max-width: 100%; padding-bottom: 1.2rem; }
+    .sheet { margin: 0.9rem 0.55rem; padding: 1.15rem 0.95rem; border-radius: 12px; }
+    .prob-grid, .mc-opts, .passage-text { grid-template-columns: 1fr; column-count: 1; }
+    .map-strip { grid-template-columns: 1fr; }
+    .hw-meta { width: 100%; min-width: 0; }
+    .score-cells { width: 100%; gap: 0.4rem; }
+    .score-cell { flex: 1; min-width: 0; padding: 0.35rem 0.4rem; }
+    .section-hd .badge { margin-left: 0; }
+    .mc-opt { min-height: 40px; align-items: center; }
+    .section-timer { min-height: 34px; }
+    .reflect-line { display: block; }
+    .reflect-line input[type="text"] { display: block; width: 100%; min-width: 0; margin-top: 0.25rem; }
+  }
+
+  /* ── Print Styles (Clean Letter Pages) ───────── */
+  @page { size: letter; margin: 0.36in 0.46in; }
+  @media print {
+    html, body { background: white !important; max-width: none !important; padding: 0 !important; }
+    .no-print, dialog, #printNotice { display: none !important; }
+    .sheet {
+      box-shadow: none !important;
+      margin: 0 !important;
+      border-radius: 0 !important;
+      padding: 0 !important;
+      break-after: page;
+    }
+    .sheet:last-of-type { break-after: auto; }
+    .page-break { break-before: page; page-break-before: always; }
+    .prob, .mc-q, .passage-box, .error-log, .reflect-box, .section-hd { break-inside: avoid; }
+    .hw-header { margin-bottom: 0.55rem; padding-bottom: 0.45rem; }
+    .hw-header-left h1 { font-size: 18pt; }
+    .score-banner { margin-bottom: 0.6rem; padding: 0.42rem 0.75rem; }
+    .section-hd { margin: 0.25rem 0 0.38rem; }
+    .section-hd h2 { font-size: 12.5pt; }
+    .section-timer { min-height: 0; padding: 0 3px; background: transparent !important; color: inherit !important; }
+    .instr { margin-bottom: 0.45rem; padding: 0.26rem 0.55rem; font-size: 8.4pt; line-height: 1.35; }
+    .formula-strip { margin-bottom: 0.5rem; padding: 0.32rem 0.6rem; }
+    .prob-grid { gap: 0.52rem; grid-template-columns: 1fr 1fr; }
+    .prob { padding: 0.48rem 0.62rem; }
+    .prob-q, .mc-q-text { font-size: 9pt; line-height: 1.35; }
+    .mc-q-text { margin-bottom: 0.18rem; }
+    .qc-cols { margin: 0.14rem 0 0.26rem; }
+    .qc-col { padding: 0.22rem 0.38rem; }
+    .mc-q { padding: 0.22rem 0.5rem; margin-bottom: 0.2rem; }
+    .mc-opts { grid-template-columns: 1fr 1fr; gap: 0.06rem 0.65rem; }
+    .mc-opts.row4 { grid-template-columns: repeat(4, 1fr); margin-top: 0.22rem; }
+    .mc-opt { font-size: 8.1pt; line-height: 1.26; padding: 0.04rem 0.16rem; min-height: 0; }
+    .passage-box { padding: 0.4rem 0.62rem; margin-bottom: 0.28rem; }
+    .passage-title { font-size: 9.8pt; margin-bottom: 0.22rem; }
+    .passage-text { column-count: 2; font-size: 8pt; line-height: 1.33; }
+    .passage-text p { margin-bottom: 0.2rem; }
+    .map-strip { grid-template-columns: repeat(4, 1fr); margin-top: 0.22rem; padding-top: 0.18rem; }
+    hr.divider { margin: 0.6rem 0; }
+    .error-log { padding: 0.58rem 0.78rem; margin-top: 0.28rem; }
+    .error-type-pills { margin-bottom: 0.42rem; }
+    .error-table td { height: 29px; padding: 0.3rem 0.5rem; }
+    .reflect-box { padding: 0.55rem 0.78rem; margin-top: 0.52rem; }
+    .reflect-lines { gap: 0.36rem; }
+    .sources-note { margin-top: 0.42rem; font-size: 7.4pt; line-height: 1.32; }
+    textarea { display: none !important; }
+    .print-mirror {
+      display: block;
+      border: 1px dashed var(--border);
+      border-radius: 5px;
+      background: white;
+      min-height: 30px;
+      margin-top: 0.2rem;
+      padding: 0.2rem 0.42rem;
+      font-size: 8.4pt;
+      line-height: 1.32;
+      color: var(--ink);
+    }
+    input, [contenteditable] { border-color: #cbd5e1 !important; }
+    .score-cell .sc-val input { border-bottom: 2px solid rgba(255,255,255,0.85) !important; color: white !important; background: transparent !important; }
+    .page-foot { margin-top: 0.34rem; padding-top: 0.22rem; font-size: 7.6pt; }
+  }
+
+  /* ── Session 4 additions (same palette) ─────── */
+  .excerpt {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-left: 4px solid #6b7280;
+    border-radius: 8px;
+    padding: 0.5rem 0.8rem;
+    margin-bottom: 0.5rem;
+    font-size: var(--text-sm);
+    line-height: 1.58;
+    color: var(--slate);
+  }
+  .excerpt .sn {
+    font-family: var(--ff-head);
+    font-weight: 700;
+    color: #374151;
+    font-size: var(--text-xs);
+    margin-right: 0.15rem;
+  }
+  .map-strip.extra { grid-template-columns: 1fr 2.6fr; }
+  .fs-note { font-size: var(--text-xs); color: var(--muted); font-weight: 700; }
+  @media (max-width: 640px) { .map-strip.extra { grid-template-columns: 1fr; } }
+  @media print {
+    .excerpt { padding: 0.28rem 0.55rem; margin-bottom: 0.26rem; font-size: 8.4pt; line-height: 1.36; }
+    .map-strip.extra { grid-template-columns: 1fr 2.6fr; }
+    .mc-q-text { margin-bottom: 0.22rem; }
+    .prob-grid .prob .print-mirror { min-height: 0.95in; }
+  }
+</style>
+<style>.annotation-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255,255,255,0.96);
+  border: 1.5px solid rgba(0,0,0,0.10);
+  border-radius: 12px;
+  padding: 5px 8px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 10;
+}
+.annot-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: 7px;
+  border: 1.5px solid rgba(0,0,0,0.10);
+  background: #f8f8f8;
+  color: #374151;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+  font-family: 'Nunito', sans-serif;
+  white-space: nowrap;
+  user-select: none;
+}
+.annot-btn:hover { background: #e5e7eb; border-color: #9ca3af; }
+.annot-btn.active { background: #374151; color: white; border-color: #374151; }
+.annot-btn.active:hover { background: #1f2937; }
+.annot-sep { width: 1px; height: 22px; background: rgba(0,0,0,0.10); margin: 0 2px; }
+.annot-color-row { display: flex; align-items: center; gap: 4px; }
+.annot-color-swatch {
+  width: 18px; height: 18px; border-radius: 50%; border: 2px solid rgba(0,0,0,0.10);
+  cursor: pointer; transition: transform 0.12s, border-color 0.12s;
+}
+.annot-color-swatch:hover { transform: scale(1.18); }
+.annot-color-swatch.active { border-color: #374151; transform: scale(1.18); box-shadow: 0 0 0 2px white, 0 0 0 4px #374151; }
+.annot-label { font-size: 0.68rem; font-weight: 700; color: #6b7280; text-transform: uppercase; letter-spacing: 0.06em; }
+.annotatable-passage { position: relative; cursor: text; user-select: text; }
+.passage-highlight { border-radius: 3px; padding: 0 1px; }
+.passage-underline { text-decoration: underline; text-decoration-thickness: 2px; }
+.passage-outline { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 3px; }
+.passage-note {
+  display: inline-block;
+  width: 14px; height: 14px;
+  background: #374151; color: white;
+  border-radius: 50%;
+  font-size: 0.6rem; font-weight: 800;
+  text-align: center; line-height: 14px;
+  cursor: pointer;
+  position: relative;
+  vertical-align: super;
+  margin-left: 2px;
+  font-style: normal;
+}
+.passage-note .note-tooltip {
+  display: none;
+  position: absolute;
+  bottom: 120%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1f2937;
+  color: white;
+  font-size: 0.72rem;
+  padding: 5px 9px;
+  border-radius: 8px;
+  z-index: 200;
+  pointer-events: none;
+  width: max-content;
+  max-width: 220px;
+  white-space: normal;
+}
+.passage-note:hover .note-tooltip { display: block; }
+.clear-annotations-btn {
+  margin-left: auto;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #fee2e2;
+  border: 1.5px solid #fca5a5;
+  color: #b91c1c;
+  font-size: 0.68rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: 'Nunito', sans-serif;
+  transition: background 0.15s;
+}
+.clear-annotations-btn:hover{background:#fecaca}@media print{.annotation-toolbar,.note-input-wrapper{display:none!important}.passage-highlight{print-color-adjust:exact;-webkit-print-color-adjust:exact}}</style>
+</head>
+<body>
+
+<div class="no-print top-actions">
+  <button id="printSave" class="print-btn" type="button">Print / Save as PDF</button>
+  <button id="clearAll" class="print-btn secondary" type="button">Clear All</button>
+</div>
+<div id="printNotice" class="no-print" hidden>
+  If your preview blocks the print dialog, open the <a id="standalonePrint" target="_blank" rel="noopener">printable worksheet tab</a> or <a id="saveWorksheet" download="isee-session-4-homework.html">download your filled sheet</a>.
+</div>
+
+<main>
+
+<section class="sheet" aria-label="Worksheet page 1">
+
+  <header class="hw-header">
+    <div class="hw-header-left">
+      <h1>2026 Digital ISEE Session 4 Homework</h1>
+      <div class="subtitle">Upper Level (E3n Online Format) &nbsp;·&nbsp; Read the Blueprint: Algebra &amp; Number Sense, Verbal Filters, Organization/Logic, Genre Lenses &amp; Reading</div>
+    </div>
+    <div class="hw-meta">
+      <label class="hw-meta-row"><span class="label">Name</span><input type="text" aria-label="Name"></label>
+      <label class="hw-meta-row"><span class="label">Date</span><input type="text" aria-label="Date"></label>
+    </div>
+  </header>
+
+  <div class="score-banner">
+    <div>
+      <div class="title">Self-Score Before Session</div>
+      <div class="sub">Fill in after checking your work — bring to Zoom.</div>
+    </div>
+    <div class="score-cells">
+      <div class="score-cell">
+        <div class="sc-val"><input type="number" min="0" max="6" aria-label="Math self-score out of 6" placeholder="__"> / 6</div>
+        <div class="sc-lbl">Math Problems</div>
+      </div>
+      <div class="score-cell">
+        <div class="sc-val"><input type="number" min="0" max="24" aria-label="ELA self-score out of 24" placeholder="__"> / 24</div>
+        <div class="sc-lbl">ELA Questions</div>
+      </div>
+      <div class="score-cell">
+        <div class="sc-val"><input type="number" min="0" max="30" aria-label="Total self-score out of 30" placeholder="__"> / 30</div>
+        <div class="sc-lbl">Total</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PART A: MATHEMATICS ACHIEVEMENT -->
+  <div class="section-hd">
+    <h2>Part A — Section 4: Mathematics Achievement</h2>
+    <span class="badge badge-sand">6 Problems · <button type="button" class="section-timer" data-seconds="300" aria-label="Part A timer, click to start or pause" aria-pressed="false">05:00</button></span>
+  </div>
+  <p class="instr">Digital Two-Pass Rule: bank sure wins first, strike what you can, flag any stall at 60 seconds, and leave zero blanks (no wrong-answer penalty). No calculator on the ISEE. Click the timer to start or pause. Levels run L1–L4, with an advanced <strong>L5</strong> stretch.</p>
+
+  <div class="formula-strip">
+    <span class="fs-label">Shortcut Toolkit</span>
+    <span class="fml">Copy, don’t solve</span>
+    <span class="fml"><span class="tex" data-tex="b^{n+k} - b^n = b^n(b^k - 1)">bⁿ⁺ᵏ − bⁿ = bⁿ(bᵏ − 1)</span></span>
+    <span class="fml">Overlap = LCM</span>
+    <span class="fml"><span class="tex" data-tex="|A \cup B| = |A| + |B| - |A \cap B|">|A ∪ B| = |A| + |B| − |A ∩ B|</span></span>
+  </div>
+
+  <div class="prob-grid">
+
+    <article class="prob" id="m1">
+      <div class="prob-num">Problem 1 <span class="lvl lvl-1">L1</span></div>
+      <p class="prob-q">If <span class="tex" data-tex="3a + 4 = 25">3<i>a</i> + 4 = 25</span>, what is the value of <span class="tex" data-tex="a"><i>a</i></span>?</p>
+      <textarea class="work-area" style="min-height:54px;" aria-label="Problem 1 work" placeholder="Undo the +4 first: 3a = … → a = …"></textarea>
+      <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="mq1" value="A"><span class="bubble"></span><span>A) 6</span></label>
+      <label class="mc-opt"><input type="radio" name="mq1" value="B"><span class="bubble"></span><span>B) 7</span></label>
+      <label class="mc-opt"><input type="radio" name="mq1" value="C"><span class="bubble"></span><span>C) 9</span></label>
+      <label class="mc-opt"><input type="radio" name="mq1" value="D"><span class="bubble"></span><span>D) 21</span></label>
+      </div>
+    </article>
+
+    <article class="prob" id="m2">
+      <div class="prob-num">Problem 2 <span class="lvl lvl-2">L2</span></div>
+      <p class="prob-q">If <span class="tex" data-tex="6(k - 3) = 42">6(<i>k</i> − 3) = 42</span>, what is the value of <span class="tex" data-tex="k"><i>k</i></span>?</p>
+      <textarea class="work-area" style="min-height:54px;" aria-label="Problem 2 work" placeholder="Divide both sides by 6 first: k − 3 = … → k = …"></textarea>
+      <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="mq2" value="A"><span class="bubble"></span><span>A) 4</span></label>
+      <label class="mc-opt"><input type="radio" name="mq2" value="B"><span class="bubble"></span><span>B) 7</span></label>
+      <label class="mc-opt"><input type="radio" name="mq2" value="C"><span class="bubble"></span><span>C) 10</span></label>
+      <label class="mc-opt"><input type="radio" name="mq2" value="D"><span class="bubble"></span><span>D) 18</span></label>
+      </div>
+    </article>
+
+    <article class="prob" id="m3">
+      <div class="prob-num">Problem 3 <span class="lvl lvl-3">L3</span></div>
+      <p class="prob-q">If <span class="tex" data-tex="5x + 2 = 17">5<i>x</i> + 2 = 17</span>, what is the value of <span class="tex" data-tex="15x + 6">15<i>x</i> + 6</span>? <strong>Do you need <span class="tex"><i>x</i></span> at all?</strong></p>
+      <textarea class="work-area" style="min-height:54px;" aria-label="Problem 3 work" placeholder="Copy, don’t solve: 15x + 6 = ( … ) × (5x + 2) = …"></textarea>
+      <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="mq3" value="A"><span class="bubble"></span><span>A) 17</span></label>
+      <label class="mc-opt"><input type="radio" name="mq3" value="B"><span class="bubble"></span><span>B) 45</span></label>
+      <label class="mc-opt"><input type="radio" name="mq3" value="C"><span class="bubble"></span><span>C) 47</span></label>
+      <label class="mc-opt"><input type="radio" name="mq3" value="D"><span class="bubble"></span><span>D) 51</span></label>
+      </div>
+    </article>
+
+    <article class="prob" id="m4">
+      <div class="prob-num">Problem 4 <span class="lvl lvl-4">L4</span></div>
+      <p class="prob-q">What is the greatest prime factor of <span class="tex" data-tex="6^4 - 6^2">6<sup>4</sup> − 6<sup>2</sup></span>? Factor before you multiply.</p>
+      <textarea class="work-area" style="min-height:54px;" aria-label="Problem 4 work" placeholder="6²( … − 1) = 36 × … → prime factors: …"></textarea>
+      <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="mq4" value="A"><span class="bubble"></span><span>A) 3</span></label>
+      <label class="mc-opt"><input type="radio" name="mq4" value="B"><span class="bubble"></span><span>B) 5</span></label>
+      <label class="mc-opt"><input type="radio" name="mq4" value="C"><span class="bubble"></span><span>C) 7</span></label>
+      <label class="mc-opt"><input type="radio" name="mq4" value="D"><span class="bubble"></span><span>D) 35</span></label>
+      </div>
+    </article>
+  </div>
+
+  <div class="page-foot">
+    <span>2026 Digital ISEE · Session 4 Homework</span>
+    <span>Page 1 / 7</span>
+  </div>
+</section>
+<section class="sheet page-break" aria-label="Worksheet page 2">
+
+  <div class="prob-grid">
+
+    <article class="prob" id="m5">
+      <div class="prob-num">Problem 5 <span class="lvl lvl-4">L4</span></div>
+      <p class="prob-q">How many positive integers less than <strong>60</strong> are multiples of <strong>4</strong> but <strong>not</strong> multiples of <strong>10</strong>?</p>
+      <textarea class="work-area" style="min-height:66px;" aria-label="Problem 5 work" placeholder="Multiples of 4: …   Overlap = multiples of the LCM (not the product): …   4-only = …"></textarea>
+      <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="mq5" value="A"><span class="bubble"></span><span>A) 2</span></label>
+      <label class="mc-opt"><input type="radio" name="mq5" value="B"><span class="bubble"></span><span>B) 12</span></label>
+      <label class="mc-opt"><input type="radio" name="mq5" value="C"><span class="bubble"></span><span>C) 13</span></label>
+      <label class="mc-opt"><input type="radio" name="mq5" value="D"><span class="bubble"></span><span>D) 14</span></label>
+      </div>
+    </article>
+
+    <article class="prob" id="m6">
+      <div class="prob-num">Problem 6 <span class="lvl lvl-5">L5</span></div>
+      <p class="prob-q">How many positive integers less than <strong>100</strong> are divisible by <strong>6</strong> but divisible by <strong>neither 4 nor 9</strong>?</p>
+      <textarea class="work-area" style="min-height:66px;" aria-label="Problem 6 work" placeholder="Multiples of 6: …   ÷4 as well: …   ÷9 as well: …   both: …   Count with overlap, then subtract."></textarea>
+      <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="mq6" value="A"><span class="bubble"></span><span>A) 5</span></label>
+      <label class="mc-opt"><input type="radio" name="mq6" value="B"><span class="bubble"></span><span>B) 8</span></label>
+      <label class="mc-opt"><input type="radio" name="mq6" value="C"><span class="bubble"></span><span>C) 11</span></label>
+      <label class="mc-opt"><input type="radio" name="mq6" value="D"><span class="bubble"></span><span>D) 16</span></label>
+      </div>
+    </article>
+  </div>
+
+  <hr class="divider">
+
+  <!-- PART B: VERBAL REASONING -->
+  <div class="section-hd">
+    <h2>Part B — Section 1: Verbal Reasoning (Synonyms &amp; Completions)</h2>
+    <span class="badge badge-purple">8 Questions · <button type="button" class="section-timer" data-seconds="240" aria-label="Part B timer, click to start or pause" aria-pressed="false">04:00</button></span>
+  </div>
+  <p class="instr">Real Section 1 pace is 40 questions in 20 minutes (30 seconds per item), so 8 questions = 4:00. Commit to your own prediction before scanning the choices, tag the charge (+ / − / neutral), and watch for the exact-opposite trap. On two-blank items, one wrong word eliminates the whole pair.</p>
+
+  <div class="formula-strip">
+    <span class="fs-label">Four Filters</span>
+    <span class="fml">Root → Context → Charge → Eliminate</span>
+    <span class="fml">Opposite = probable trap</span>
+    <span class="fml">Two blanks: surest blank first</span>
+    <span class="fml">Stuck at 15 s: guess, flag, move on</span>
+  </div>
+
+  <article class="mc-q" id="v1">
+    <div class="mc-q-text"><span class="qnum">Q1.</span> <strong>TRANQUIL</strong> most nearly means: <span class="lvl lvl-1">L1</span></div>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="q1" value="A"><span class="bubble"></span><span>A) calm</span></label>
+      <label class="mc-opt"><input type="radio" name="q1" value="B"><span class="bubble"></span><span>B) noisy</span></label>
+      <label class="mc-opt"><input type="radio" name="q1" value="C"><span class="bubble"></span><span>C) hidden</span></label>
+      <label class="mc-opt"><input type="radio" name="q1" value="D"><span class="bubble"></span><span>D) rapid</span></label>
+      </div>
+  </article>
+
+  <article class="mc-q" id="v2">
+    <div class="mc-q-text"><span class="qnum">Q2.</span> Although the hikers were _____ after the long climb, they still stopped to admire the view from the ridge. <span class="lvl lvl-2">L2</span></div>
+    <label class="pred-row">Own prediction first: <input type="text" aria-label="Q2 prediction" placeholder="Write the missing word (+ / − tone) before looking…"></label>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="q2" value="A"><span class="bubble"></span><span>A) invigorated</span></label>
+      <label class="mc-opt"><input type="radio" name="q2" value="B"><span class="bubble"></span><span>B) exhausted</span></label>
+      <label class="mc-opt"><input type="radio" name="q2" value="C"><span class="bubble"></span><span>C) delighted</span></label>
+      <label class="mc-opt"><input type="radio" name="q2" value="D"><span class="bubble"></span><span>D) curious</span></label>
+      </div>
+  </article>
+
+  <article class="mc-q" id="v3">
+    <div class="mc-q-text"><span class="qnum">Q3.</span> <strong>MEAGER</strong> most nearly means: <span class="lvl lvl-2">L2</span></div>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="q3" value="A"><span class="bubble"></span><span>A) abundant</span></label>
+      <label class="mc-opt"><input type="radio" name="q3" value="B"><span class="bubble"></span><span>B) cheerful</span></label>
+      <label class="mc-opt"><input type="radio" name="q3" value="C"><span class="bubble"></span><span>C) ancient</span></label>
+      <label class="mc-opt"><input type="radio" name="q3" value="D"><span class="bubble"></span><span>D) insufficient</span></label>
+      </div>
+  </article>
+
+  <article class="mc-q" id="v4">
+    <div class="mc-q-text"><span class="qnum">Q4.</span> The candidate’s speech was so _____ that listeners left unable to say what, exactly, she had promised, and reporters struggled to _____ her position. <span class="lvl lvl-3">L3</span></div>
+    <label class="pred-row">Predict both blanks: <input type="text" aria-label="Q4 prediction" placeholder="Blank 1 = … / Blank 2 = … (solve the surer blank first)"></label>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="q4" value="A"><span class="bubble"></span><span>A) precise ... question</span></label>
+      <label class="mc-opt"><input type="radio" name="q4" value="B"><span class="bubble"></span><span>B) lengthy ... shorten</span></label>
+      <label class="mc-opt"><input type="radio" name="q4" value="C"><span class="bubble"></span><span>C) vague ... define</span></label>
+      <label class="mc-opt"><input type="radio" name="q4" value="D"><span class="bubble"></span><span>D) fiery ... ignore</span></label>
+      </div>
+  </article>
+
+  <article class="mc-q" id="v5">
+    <div class="mc-q-text"><span class="qnum">Q5.</span> <strong>MALEVOLENT</strong> most nearly means: <span class="lvl lvl-3">L3</span></div>
+    <label class="pred-row">Root check (<span class="tex" data-tex="\text{mal-} + \text{vol}">mal- + vol</span>): <input type="text" aria-label="Q5 root prediction" placeholder="Slice prefix + root, assign + / − charge, then name the opposite trap…"></label>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="q5" value="A"><span class="bubble"></span><span>A) hostile</span></label>
+      <label class="mc-opt"><input type="radio" name="q5" value="B"><span class="bubble"></span><span>B) sickly</span></label>
+      <label class="mc-opt"><input type="radio" name="q5" value="C"><span class="bubble"></span><span>C) generous</span></label>
+      <label class="mc-opt"><input type="radio" name="q5" value="D"><span class="bubble"></span><span>D) mistaken</span></label>
+      </div>
+  </article>
+
+  <div class="page-foot">
+    <span>2026 Digital ISEE · Session 4 Homework</span>
+    <span>Page 2 / 7</span>
+  </div>
+</section>
+<section class="sheet page-break" aria-label="Worksheet page 3">
+
+  <article class="mc-q" id="v6">
+    <div class="mc-q-text"><span class="qnum">Q6.</span> The senator’s _____ refusal to compromise, even when her closest allies pleaded with her to bend, convinced observers that principle had hardened into pride. <span class="lvl lvl-4">L4</span></div>
+    <label class="pred-row">Own prediction first: <input type="text" aria-label="Q6 prediction" placeholder="Write the missing word (+ / − tone) before looking…"></label>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="q6" value="A"><span class="bubble"></span><span>A) amiable</span></label>
+      <label class="mc-opt"><input type="radio" name="q6" value="B"><span class="bubble"></span><span>B) diffident</span></label>
+      <label class="mc-opt"><input type="radio" name="q6" value="C"><span class="bubble"></span><span>C) obdurate</span></label>
+      <label class="mc-opt"><input type="radio" name="q6" value="D"><span class="bubble"></span><span>D) magnanimous</span></label>
+      </div>
+  </article>
+
+  <article class="mc-q" id="v7">
+    <div class="mc-q-text"><span class="qnum">Q7.</span> <strong>PERFUNCTORY</strong> most nearly means: <span class="lvl lvl-4">L4</span></div>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="q7" value="A"><span class="bubble"></span><span>A) thorough</span></label>
+      <label class="mc-opt"><input type="radio" name="q7" value="B"><span class="bubble"></span><span>B) superficial</span></label>
+      <label class="mc-opt"><input type="radio" name="q7" value="C"><span class="bubble"></span><span>C) ceremonial</span></label>
+      <label class="mc-opt"><input type="radio" name="q7" value="D"><span class="bubble"></span><span>D) practical</span></label>
+      </div>
+  </article>
+
+  <article class="mc-q" id="v8">
+    <div class="mc-q-text"><span class="qnum">Q8.</span> The historian’s tone, _____ on the surface, concealed a _____ judgment: though she praised the general’s courage, every example she chose exposed his recklessness. <span class="lvl lvl-5">L5</span></div>
+    <label class="pred-row">Predict both blanks: <input type="text" aria-label="Q8 prediction" placeholder="Blank 1 = … / Blank 2 = … (which pair survives the word “concealed”?)"></label>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="q8" value="A"><span class="bubble"></span><span>A) laudatory ... sincere</span></label>
+      <label class="mc-opt"><input type="radio" name="q8" value="B"><span class="bubble"></span><span>B) belligerent ... gracious</span></label>
+      <label class="mc-opt"><input type="radio" name="q8" value="C"><span class="bubble"></span><span>C) detached ... tentative</span></label>
+      <label class="mc-opt"><input type="radio" name="q8" value="D"><span class="bubble"></span><span>D) measured ... damning</span></label>
+      </div>
+  </article>
+
+  <hr class="divider">
+
+  <!-- PART C: ORGANIZATION / LOGIC & GENRE LENSES -->
+  <div class="section-hd">
+    <h2>Part C — Section 3 Warm-Up: Organization/Logic &amp; Genre Lenses</h2>
+    <span class="badge badge-green">6 Questions · <button type="button" class="section-timer" data-seconds="240" aria-label="Part C timer, click to start or pause" aria-pressed="false">04:00</button></span>
+  </div>
+  <p class="instr">Name the job, not the topic: topics are nouns, jobs are verbs (tells, claims, shows, flips, admits, wraps up). Then name the shape or the genre lens before you read the choices. About 40 seconds each.</p>
+
+  <div class="formula-strip">
+    <span class="fs-label">Blueprint Kit</span>
+    <span class="fml">Jobs: Anecdote · Claim · Example · Contrast · Concession · Conclusion</span>
+    <span class="fml">Shapes: Sequence · Compare · Cause/Effect · Problem/Solution · Claim/Evidence · Classification</span>
+    <span class="fml">Lenses: Narrative · Expository · Persuasive · Descriptive</span>
+  </div>
+
+  <article class="mc-q" id="o9">
+    <div class="excerpt">Frogs and toads look alike, but they are not the same animal. Frogs have smooth, moist skin and long legs built for leaping, whereas toads have dry, bumpy skin and shorter legs suited to hopping. Frogs usually stay near water; toads spend far more time on land.</div>
+    <div class="mc-q-text"><span class="qnum">Q9.</span> The organization of this excerpt is best described as <span class="lvl lvl-1">L1</span></div>
+    <label class="pred-row">Shape first: <input type="text" aria-label="Q9 shape" placeholder="Draw the shape in three words (sequence, compare, cause…)"></label>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="q9" value="A"><span class="bubble"></span><span>A) a sequence of events in time</span></label>
+      <label class="mc-opt"><input type="radio" name="q9" value="B"><span class="bubble"></span><span>B) a comparison of two animals</span></label>
+      <label class="mc-opt"><input type="radio" name="q9" value="C"><span class="bubble"></span><span>C) a problem followed by a solution</span></label>
+      <label class="mc-opt"><input type="radio" name="q9" value="D"><span class="bubble"></span><span>D) an argument supported by statistics</span></label>
+      </div>
+  </article>
+
+  <article class="mc-q" id="o10">
+    <div class="excerpt">The kettle shrieked, and Dev dropped the letter. By the time he bent to pick it up, his sister had already read the first line aloud, and the whole kitchen had gone quiet.</div>
+    <div class="mc-q-text"><span class="qnum">Q10.</span> Which genre is this, and what should you track? <span class="lvl lvl-2">L2</span></div>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="q10" value="A"><span class="bubble"></span><span>A) Descriptive: senses and mood</span></label>
+      <label class="mc-opt"><input type="radio" name="q10" value="B"><span class="bubble"></span><span>B) Persuasive: claim, reasons, counterpoint</span></label>
+      <label class="mc-opt"><input type="radio" name="q10" value="C"><span class="bubble"></span><span>C) Narrative: who wants what, and the turning point</span></label>
+      <label class="mc-opt"><input type="radio" name="q10" value="D"><span class="bubble"></span><span>D) Expository: categories and evidence</span></label>
+      </div>
+  </article>
+
+  <div class="page-foot">
+    <span>2026 Digital ISEE · Session 4 Homework</span>
+    <span>Page 3 / 7</span>
+  </div>
+</section>
+<section class="sheet page-break" aria-label="Worksheet page 4">
+
+  <article class="mc-q" id="o11">
+    <div class="excerpt"><span class="sn">¶1</span> Last winter my grandmother knitted forty scarves and left them on bus-stop benches, each with a note that read, “If you are cold, take me.”<br><span class="sn">¶2</span> Small acts like hers matter more than we admit. A single scarf warms one neck, but it also tells a stranger that someone noticed.</div>
+    <div class="mc-q-text"><span class="qnum">Q11.</span> Paragraph 1 mainly serves to <span class="lvl lvl-3">L3</span></div>
+    <label class="pred-row">Job verb for ¶1: <input type="text" aria-label="Q11 job verb" placeholder="One verb (tells · claims · shows · flips · admits · wraps up)…"></label>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="q11" value="A"><span class="bubble"></span><span>A) summarize the author’s conclusion</span></label>
+      <label class="mc-opt"><input type="radio" name="q11" value="B"><span class="bubble"></span><span>B) provide statistics about cold weather</span></label>
+      <label class="mc-opt"><input type="radio" name="q11" value="C"><span class="bubble"></span><span>C) concede that small acts rarely matter</span></label>
+      <label class="mc-opt"><input type="radio" name="q11" value="D"><span class="bubble"></span><span>D) open with a short story that illustrates the claim made next</span></label>
+      </div>
+  </article>
+
+  <article class="mc-q" id="o12">
+    <div class="excerpt">Octopuses have three hearts. Two pump blood through the gills, while the third circulates it to the rest of the body. When an octopus swims, the heart serving the body actually stops beating, which may help explain why these animals prefer to crawl.</div>
+    <div class="mc-q-text"><span class="qnum">Q12.</span> Which genre is this, and what should you track? <span class="lvl lvl-3">L3</span></div>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="q12" value="A"><span class="bubble"></span><span>A) Expository: topic, categories, and evidence</span></label>
+      <label class="mc-opt"><input type="radio" name="q12" value="B"><span class="bubble"></span><span>B) Narrative: events and the turning point</span></label>
+      <label class="mc-opt"><input type="radio" name="q12" value="C"><span class="bubble"></span><span>C) Persuasive: claim, reasons, counterpoint</span></label>
+      <label class="mc-opt"><input type="radio" name="q12" value="D"><span class="bubble"></span><span>D) Descriptive: senses and mood</span></label>
+      </div>
+  </article>
+
+  <article class="mc-q" id="o13">
+    <div class="excerpt">Some people say fifth graders are too young to run their own recycling program. That is partly fair: they will need adults to haul the bins. But these students tracked every can for a month, wrote the schedule, and trained the younger classes, and no adult did that work for them. The school should hand them the keys.</div>
+    <div class="mc-q-text"><span class="qnum">Q13.</span> Which choice best identifies the genre and the way the author treats the opposing view? <span class="lvl lvl-4">L4</span></div>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="q13" value="A"><span class="bubble"></span><span>A) Expository; the author lists facts about recycling bins</span></label>
+      <label class="mc-opt"><input type="radio" name="q13" value="B"><span class="bubble"></span><span>B) Persuasive; the author grants part of the objection, then answers it with evidence</span></label>
+      <label class="mc-opt"><input type="radio" name="q13" value="C"><span class="bubble"></span><span>C) Narrative; the author tells the story of one month of recycling</span></label>
+      <label class="mc-opt"><input type="radio" name="q13" value="D"><span class="bubble"></span><span>D) Descriptive; the author paints the mood of a school hallway</span></label>
+      </div>
+  </article>
+
+  <article class="mc-q" id="o14">
+    <div class="excerpt">For decades, coaches believed the best way to learn a skill was to repeat it again and again in a single sitting. Practicing the same free throw fifty times in a row certainly feels productive. <span class="sw">But</span> studies of learners in music, sports, and math suggest otherwise: students who mix several skills within one session, a method called interleaving, remember more a week later. In one experiment, volleyball players who rotated among three serves outperformed those who drilled one serve at a time, even though the drilling group looked better during practice.</div>
+    <div class="mc-q-text"><span class="qnum">Q14.</span> The final sentence (“In one experiment…”) functions mainly to <span class="lvl lvl-5">L5</span></div>
+    <label class="pred-row">Refutes or illustrates? <input type="text" aria-label="Q14 prediction" placeholder="Which claim is the last sentence leaning on, the old one or the new one?"></label>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="q14" value="A"><span class="bubble"></span><span>A) cast doubt on the studies mentioned in the previous sentence</span></label>
+      <label class="mc-opt"><input type="radio" name="q14" value="B"><span class="bubble"></span><span>B) restate the coaches’ original belief in new words</span></label>
+      <label class="mc-opt"><input type="radio" name="q14" value="C"><span class="bubble"></span><span>C) support the newer claim with a case while explaining why the older habit feels right</span></label>
+      <label class="mc-opt"><input type="radio" name="q14" value="D"><span class="bubble"></span><span>D) concede that the newer method fails in sports</span></label>
+      </div>
+  </article>
+
+  <div class="page-foot">
+    <span>2026 Digital ISEE · Session 4 Homework</span>
+    <span>Page 4 / 7</span>
+  </div>
+</section>
+<section class="sheet page-break" aria-label="Worksheet page 5">
+
+  <div class="section-hd">
+    <h2>Part D — Section 3: Reading Comprehension, Passage Set 1</h2>
+    <span class="badge badge-blue">5 Questions · <button type="button" class="section-timer" data-seconds="360" aria-label="Part D Set 1 timer, click to start or pause" aria-pressed="false">06:00</button></span>
+  </div>
+  <p class="instr">Real Section 3 is 36 questions on six passages in 35 minutes (about 5:50 per set); today’s sets get 6:00 so accuracy comes first. On the online test you cannot write on the passage, so jobs and gist go on scratch paper. Contrast words are shaded here as a scaffold; on test day you highlight them yourself. Write a <strong>verb</strong> for each paragraph, then a one-word genre and a gist line.</p>
+
+  <div class="passage-box">
+    <div class="passage-title">The Bell at the End of the Pier</div>
+    <div class="passage-text">
+      <p><span class="para-lbl">[¶1]</span> Every evening at six, Mr. Salazar walked to the end of the pier and rang the ferry bell, <span class="sw">though</span> no one had ridden the boat to the island in years. The new bridge had made the crossing unnecessary, and the town had long ago stopped hearing the bell, the way it had stopped noticing the gulls. <span class="sw">Only</span> Pilar, who was eleven and lived above the bait shop, still looked up when it rang.</p>
+      <p><span class="para-lbl">[¶2]</span> One October afternoon she asked him why he bothered. He kept coiling a rope, slowly, as if the answer were hidden somewhere in its loops. “Somebody might need it,” he said at last. Pilar thought this was a foolish reason, and she told him so, plainly. <span class="sw">To her surprise,</span> he laughed.</p>
+      <p><span class="para-lbl">[¶3]</span> The following week a fog rolled in so thick that the bridge lights vanished entirely. Pilar heard the bell, thin and steady, through her bedroom wall, and she hurried down to the pier. Mr. Salazar was ringing it with both hands. Out on the water, a fishing boat answered with its horn, then another, each one edging toward the only fixed point in the gray.</p>
+      <p><span class="para-lbl">[¶4]</span> Nobody thanked him that night; the boats simply tied up and the crews went home. <span class="sw">But</span> the next evening at six, when the bell rang again, Pilar noticed that several windows along the street had opened.</p>
+    </div>
+    <div class="map-strip" aria-label="Paragraph job blueprint">
+      <label class="map-cell">¶1: <input type="text" placeholder="job verb…" aria-label="Set 1 paragraph 1 job"></label>
+      <label class="map-cell">¶2: <input type="text" placeholder="job verb…" aria-label="Set 1 paragraph 2 job"></label>
+      <label class="map-cell">¶3: <input type="text" placeholder="job verb…" aria-label="Set 1 paragraph 3 job"></label>
+      <label class="map-cell">¶4: <input type="text" placeholder="job verb…" aria-label="Set 1 paragraph 4 job"></label>
+    </div>
+    <div class="map-strip extra" style="border-top:none;margin-top:0.3rem;padding-top:0;">
+      <label class="map-cell">Genre: <input type="text" placeholder="1 word…" aria-label="Set 1 genre"></label>
+      <label class="map-cell">Gist line: <input type="text" placeholder="One line: what does the author do, and why?" aria-label="Set 1 gist line"></label>
+    </div>
+  </div>
+
+  <article class="mc-q" id="r15">
+    <div class="mc-q-text"><span class="qnum">Q15.</span> According to the passage, why had the town stopped using the ferry? <span class="lvl lvl-1">L1</span></div>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="q15" value="A"><span class="bubble"></span><span>A) A storm damaged the ferry beyond repair</span></label>
+      <label class="mc-opt"><input type="radio" name="q15" value="B"><span class="bubble"></span><span>B) Mr. Salazar became too old to steer it</span></label>
+      <label class="mc-opt"><input type="radio" name="q15" value="C"><span class="bubble"></span><span>C) The island was abandoned</span></label>
+      <label class="mc-opt"><input type="radio" name="q15" value="D"><span class="bubble"></span><span>D) A bridge made the crossing unnecessary</span></label>
+      </div>
+  </article>
+
+  <article class="mc-q" id="r16">
+    <div class="mc-q-text"><span class="qnum">Q16.</span> Mr. Salazar’s laughter at the end of [¶2] most likely shows that he <span class="lvl lvl-2">L2</span></div>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="q16" value="A"><span class="bubble"></span><span>A) planned to stop ringing the bell</span></label>
+      <label class="mc-opt"><input type="radio" name="q16" value="B"><span class="bubble"></span><span>B) found Pilar’s honesty more refreshing than insulting</span></label>
+      <label class="mc-opt"><input type="radio" name="q16" value="C"><span class="bubble"></span><span>C) believed the ferry would soon return</span></label>
+      <label class="mc-opt"><input type="radio" name="q16" value="D"><span class="bubble"></span><span>D) felt embarrassed to have been watched</span></label>
+      </div>
+  </article>
+
+  <article class="mc-q" id="r17">
+    <div class="mc-q-text"><span class="qnum">Q17.</span> As used in [¶3], “fixed” most nearly means: <span class="lvl lvl-3">L3</span></div>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="q17" value="A"><span class="bubble"></span><span>A) unmoving</span></label>
+      <label class="mc-opt"><input type="radio" name="q17" value="B"><span class="bubble"></span><span>B) repaired</span></label>
+      <label class="mc-opt"><input type="radio" name="q17" value="C"><span class="bubble"></span><span>C) attached</span></label>
+      <label class="mc-opt"><input type="radio" name="q17" value="D"><span class="bubble"></span><span>D) prearranged</span></label>
+      </div>
+  </article>
+
+  <article class="mc-q" id="r18">
+    <div class="mc-q-text"><span class="qnum">Q18.</span> Within the passage as a whole, [¶3] functions mainly as <span class="lvl lvl-3">L3</span></div>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="q18" value="A"><span class="bubble"></span><span>A) a flashback to the ferry’s busier years</span></label>
+      <label class="mc-opt"><input type="radio" name="q18" value="B"><span class="bubble"></span><span>B) a quiet explanation of why the bridge was built</span></label>
+      <label class="mc-opt"><input type="radio" name="q18" value="C"><span class="bubble"></span><span>C) a turning point that shows the bell’s purpose</span></label>
+      <label class="mc-opt"><input type="radio" name="q18" value="D"><span class="bubble"></span><span>D) a conclusion that ends the story</span></label>
+      </div>
+  </article>
+
+  <article class="mc-q" id="r19">
+    <div class="mc-q-text"><span class="qnum">Q19.</span> The detail in [¶4] that “several windows along the street had opened” suggests that <span class="lvl lvl-4">L4</span></div>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="q19" value="A"><span class="bubble"></span><span>A) the townspeople have begun to listen to what they once ignored</span></label>
+      <label class="mc-opt"><input type="radio" name="q19" value="B"><span class="bubble"></span><span>B) the bell has become too loud for the neighborhood</span></label>
+      <label class="mc-opt"><input type="radio" name="q19" value="C"><span class="bubble"></span><span>C) Pilar is planning to leave the town</span></label>
+      <label class="mc-opt"><input type="radio" name="q19" value="D"><span class="bubble"></span><span>D) the fog will return every evening</span></label>
+      </div>
+  </article>
+
+  <div class="page-foot">
+    <span>2026 Digital ISEE · Session 4 Homework</span>
+    <span>Page 5 / 7</span>
+  </div>
+</section>
+<section class="sheet page-break" aria-label="Worksheet page 6">
+
+  <div class="section-hd">
+    <h2>Part D — Section 3: Reading Comprehension, Passage Set 2</h2>
+    <span class="badge badge-blue">5 Questions · <button type="button" class="section-timer" data-seconds="360" aria-label="Part D Set 2 timer, click to start or pause" aria-pressed="false">06:00</button></span>
+  </div>
+  <p class="instr">Same routine: preview the title, read and label each paragraph’s job, write the gist, then answer. Hard stop at 60 seconds on any question: strike what you can, guess, flag, and move on.</p>
+
+  <div class="passage-box">
+    <div class="passage-title">Rebuilding the Shore with Shellfish</div>
+    <div class="passage-text">
+      <p><span class="para-lbl">[¶1]</span> Early colonial sailors reported oyster reefs in some bays so large that they endangered passing ships. Today most of those reefs are gone, victims of overharvesting and disease. Their loss has had quiet consequences, for an oyster reef is far more than a heap of shells.</p>
+      <p><span class="para-lbl">[¶2]</span> Each adult oyster can filter up to fifty gallons of water a day, trapping algae and sediment and leaving the water clearer. Clearer water lets sunlight reach underwater grasses, which shelter young fish and crabs. Reefs also work as natural breakwaters: their rough, layered surface slows waves before they strike the shore.</p>
+      <p><span class="para-lbl">[¶3]</span> Engineers once answered erosion with concrete seawalls. <span class="sw">Yet</span> a wall reflects wave energy back toward the water, scouring the sand at its base, while a reef absorbs that energy. Several cities have <span class="sw">therefore</span> begun building “living shorelines,” seeding mounds of old shell with young oysters. In pilot sites, these mounds have reduced erosion behind them, <span class="sw">although</span> a mound may need several years to grow strong enough to matter.</p>
+      <p><span class="para-lbl">[¶4]</span> None of this makes seawalls obsolete. In places where storms are fiercest, a reef alone cannot hold back flooding. <span class="sw">Still,</span> the evidence suggests that the best protection may come from pairing hard barriers with living ones, rather than choosing between them.</p>
+    </div>
+    <div class="map-strip" aria-label="Paragraph job blueprint">
+      <label class="map-cell">¶1: <input type="text" placeholder="job verb…" aria-label="Set 2 paragraph 1 job"></label>
+      <label class="map-cell">¶2: <input type="text" placeholder="job verb…" aria-label="Set 2 paragraph 2 job"></label>
+      <label class="map-cell">¶3: <input type="text" placeholder="job verb…" aria-label="Set 2 paragraph 3 job"></label>
+      <label class="map-cell">¶4: <input type="text" placeholder="job verb…" aria-label="Set 2 paragraph 4 job"></label>
+    </div>
+    <div class="map-strip extra" style="border-top:none;margin-top:0.3rem;padding-top:0;">
+      <label class="map-cell">Genre: <input type="text" placeholder="1 word…" aria-label="Set 2 genre"></label>
+      <label class="map-cell">Gist line: <input type="text" placeholder="One line: what does the author do, and why?" aria-label="Set 2 gist line"></label>
+    </div>
+  </div>
+
+  <article class="mc-q" id="r20">
+    <div class="mc-q-text"><span class="qnum">Q20.</span> The passage is primarily concerned with <span class="lvl lvl-2">L2</span></div>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="q20" value="A"><span class="bubble"></span><span>A) arguing that seawalls should be removed from every coast</span></label>
+      <label class="mc-opt"><input type="radio" name="q20" value="B"><span class="bubble"></span><span>B) tracing the history of the oyster-fishing industry</span></label>
+      <label class="mc-opt"><input type="radio" name="q20" value="C"><span class="bubble"></span><span>C) explaining how rebuilt oyster reefs can help protect shorelines, and where they fall short</span></label>
+      <label class="mc-opt"><input type="radio" name="q20" value="D"><span class="bubble"></span><span>D) proving that oyster mounds can stop storm flooding</span></label>
+      </div>
+  </article>
+
+  <article class="mc-q" id="r21">
+    <div class="mc-q-text"><span class="qnum">Q21.</span> Which best describes the organization of the passage? <span class="lvl lvl-3">L3</span></div>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="q21" value="A"><span class="bubble"></span><span>A) A loss is described, the value of what was lost is explained, a solution is presented, and a limit is acknowledged.</span></label>
+      <label class="mc-opt"><input type="radio" name="q21" value="B"><span class="bubble"></span><span>B) Two competing theories are compared point by point.</span></label>
+      <label class="mc-opt"><input type="radio" name="q21" value="C"><span class="bubble"></span><span>C) Events are listed in order of date without any judgment about them.</span></label>
+      <label class="mc-opt"><input type="radio" name="q21" value="D"><span class="bubble"></span><span>D) A claim is stated and then supported by several personal stories.</span></label>
+      </div>
+  </article>
+
+  <article class="mc-q" id="r22">
+    <div class="mc-q-text"><span class="qnum">Q22.</span> As used in [¶3], “scouring” most nearly means: <span class="lvl lvl-3">L3</span></div>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="q22" value="A"><span class="bubble"></span><span>A) cleaning</span></label>
+      <label class="mc-opt"><input type="radio" name="q22" value="B"><span class="bubble"></span><span>B) wearing away</span></label>
+      <label class="mc-opt"><input type="radio" name="q22" value="C"><span class="bubble"></span><span>C) searching</span></label>
+      <label class="mc-opt"><input type="radio" name="q22" value="D"><span class="bubble"></span><span>D) polishing</span></label>
+      </div>
+  </article>
+
+  <article class="mc-q" id="r23">
+    <div class="mc-q-text"><span class="qnum">Q23.</span> Which statement is best supported by [¶3] and [¶4] together? <span class="lvl lvl-4">L4</span></div>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="q23" value="A"><span class="bubble"></span><span>A) Seawalls cause more flooding than they prevent.</span></label>
+      <label class="mc-opt"><input type="radio" name="q23" value="B"><span class="bubble"></span><span>B) Living shorelines work best in the places with the fiercest storms.</span></label>
+      <label class="mc-opt"><input type="radio" name="q23" value="C"><span class="bubble"></span><span>C) Oyster mounds grow fastest where wave energy is greatest.</span></label>
+      <label class="mc-opt"><input type="radio" name="q23" value="D"><span class="bubble"></span><span>D) A young oyster mound may protect less than a mature one, so a city may need other protection while it grows.</span></label>
+      </div>
+  </article>
+
+  <article class="mc-q" id="r24">
+    <div class="mc-q-text"><span class="qnum">Q24.</span> In [¶4], the first two sentences mainly serve to <span class="lvl lvl-5">L5</span></div>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="q24" value="A"><span class="bubble"></span><span>A) weaken the author’s central claim by exposing a fatal flaw</span></label>
+      <label class="mc-opt"><input type="radio" name="q24" value="B"><span class="bubble"></span><span>B) restate the problem described in [¶1]</span></label>
+      <label class="mc-opt"><input type="radio" name="q24" value="C"><span class="bubble"></span><span>C) introduce a new species with different benefits</span></label>
+      <label class="mc-opt"><input type="radio" name="q24" value="D"><span class="bubble"></span><span>D) acknowledge limits of reefs before the author offers a qualified conclusion</span></label>
+      </div>
+  </article>
+
+  <div class="page-foot">
+    <span>2026 Digital ISEE · Session 4 Homework</span>
+    <span>Page 6 / 7</span>
+  </div>
+</section>
+<section class="sheet page-break" aria-label="Worksheet page 7">
+
+  <!-- PART E: ERROR LOG (same scheme and layout as homework.html) -->
+  <div class="section-hd">
+    <h2>Part E — Error Log</h2>
+    <span class="badge badge-coral">Required · Every Missed Problem</span>
+  </div>
+  <p class="instr">For every problem you missed, fill in a row honestly so we can separate quick Digital ISEE format adjustments from genuine Upper-Level gaps in session.</p>
+
+  <div class="error-log">
+    <h3>My Errors This Week</h3>
+    <div class="error-type-pills">
+      <span style="font-weight:700;color:#92400e;margin-right:0.25rem;">Label each error:</span>
+      <span class="pill pill-cg">Content Gap — I didn't know how to do this</span>
+      <span class="pill pill-ce">Careless Error — I knew it but made a mistake</span>
+      <span class="pill pill-ru">Rushing — I didn't read carefully enough</span>
+    </div>
+    <table class="error-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Problem</th>
+          <th>What I Did Wrong</th>
+          <th>Error Type</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td contenteditable="true" role="textbox" aria-label="Error row 1 problem" style="outline:none;">&nbsp;</td><td contenteditable="true" role="textbox" aria-label="Error row 1 what went wrong" style="outline:none;">&nbsp;</td><td contenteditable="true" role="textbox" aria-label="Error row 1 error type" style="outline:none;">&nbsp;</td></tr>
+        <tr><td>2</td><td contenteditable="true" role="textbox" aria-label="Error row 2 problem" style="outline:none;">&nbsp;</td><td contenteditable="true" role="textbox" aria-label="Error row 2 what went wrong" style="outline:none;">&nbsp;</td><td contenteditable="true" role="textbox" aria-label="Error row 2 error type" style="outline:none;">&nbsp;</td></tr>
+        <tr><td>3</td><td contenteditable="true" role="textbox" aria-label="Error row 3 problem" style="outline:none;">&nbsp;</td><td contenteditable="true" role="textbox" aria-label="Error row 3 what went wrong" style="outline:none;">&nbsp;</td><td contenteditable="true" role="textbox" aria-label="Error row 3 error type" style="outline:none;">&nbsp;</td></tr>
+        <tr><td>4</td><td contenteditable="true" role="textbox" aria-label="Error row 4 problem" style="outline:none;">&nbsp;</td><td contenteditable="true" role="textbox" aria-label="Error row 4 what went wrong" style="outline:none;">&nbsp;</td><td contenteditable="true" role="textbox" aria-label="Error row 4 error type" style="outline:none;">&nbsp;</td></tr>
+        <tr><td>5</td><td contenteditable="true" role="textbox" aria-label="Error row 5 problem" style="outline:none;">&nbsp;</td><td contenteditable="true" role="textbox" aria-label="Error row 5 what went wrong" style="outline:none;">&nbsp;</td><td contenteditable="true" role="textbox" aria-label="Error row 5 error type" style="outline:none;">&nbsp;</td></tr>
+        <tr><td>6</td><td contenteditable="true" role="textbox" aria-label="Error row 6 problem" style="outline:none;">&nbsp;</td><td contenteditable="true" role="textbox" aria-label="Error row 6 what went wrong" style="outline:none;">&nbsp;</td><td contenteditable="true" role="textbox" aria-label="Error row 6 error type" style="outline:none;">&nbsp;</td></tr>
+        <tr><td>7</td><td contenteditable="true" role="textbox" aria-label="Error row 7 problem" style="outline:none;">&nbsp;</td><td contenteditable="true" role="textbox" aria-label="Error row 7 what went wrong" style="outline:none;">&nbsp;</td><td contenteditable="true" role="textbox" aria-label="Error row 7 error type" style="outline:none;">&nbsp;</td></tr>
+        <tr><td>8</td><td contenteditable="true" role="textbox" aria-label="Error row 8 problem" style="outline:none;">&nbsp;</td><td contenteditable="true" role="textbox" aria-label="Error row 8 what went wrong" style="outline:none;">&nbsp;</td><td contenteditable="true" role="textbox" aria-label="Error row 8 error type" style="outline:none;">&nbsp;</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- WEEKLY REFLECTION & COMMITMENT -->
+  <div class="reflect-box">
+    <h3>Weekly Reflection (2–3 sentences)</h3>
+    <p style="font-size:var(--text-xs);color:var(--slate);font-weight:600;margin-bottom:0.42rem;">After reviewing your work, complete these sentences before your next timed sectional:</p>
+    <div class="reflect-lines">
+      <label class="reflect-line">My biggest Math or ELA mistake this week was <input type="text" aria-label="Biggest mistake" placeholder="…"></label>
+      <label class="reflect-line">I made this error because it was a <input type="text" aria-label="Error category" placeholder="…"> (Content Gap / Careless / Rushing)</label>
+      <label class="reflect-line">On my next timed passage, my skipping and flagging rule at the 60-second mark will be <input type="text" aria-label="Navigation commitment" placeholder="…"></label>
+      <label class="reflect-line">One Upper-Level format or content question to ask my tutor in session: <input type="text" aria-label="Question for tutor" placeholder="…"></label>
+    </div>
+  </div>
+
+  <p class="sources-note">
+    2026–2027 Upper Level Digital ISEE format (administered by E3n, formerly ERB): four-choice (A–D) multiple-choice sections with zero wrong-answer penalty; no calculator; Verbal Reasoning (40 Q, 20 min), Quantitative Reasoning (37 Q, 35 min), Reading Comprehension (36 Q, 35 min), Mathematics Achievement (47 Q, 40 min), plus a 30-minute unscored typed essay. Verified against the <a href="https://cdn.erblearn.org/www/20260801_E3n_ISEE_QuickFacts_DIGITAL.pdf" target="_blank" rel="noopener noreferrer">E3n ISEE Quick Facts Guide 2026–2027</a>. All questions and passages on this sheet are original and were written for Session 4 (Organization/Logic, Genre Lenses, Verbal Filters, Algebra &amp; Number Sense).
+  </p>
+
+  <div class="page-foot">
+    <span>2026 Digital ISEE · Session 4 Homework</span>
+    <span>Page 7 / 7</span>
+  </div>
+</section>
+</main>
+
+<dialog id="clearDialog" aria-labelledby="clearTitle">
+  <h2 id="clearTitle">Clear all work?</h2>
+  <p>This clears your answers, self-scores, passage notes, error log, and reflection, and resets all five timers.</p>
+  <div class="dialog-actions">
+    <button id="cancelClear" type="button">Cancel</button>
+    <button id="confirmClear" type="button" class="danger">Clear All</button>
+  </div>
+</dialog>
+
+<script>
+  // Render KaTeX expressions while keeping clean fallback markup
+  function renderTex() {
+    if (!window.katex) return;
+    document.querySelectorAll('.tex[data-tex]').forEach(el => {
+      try {
+        window.katex.render(el.dataset.tex, el, { throwOnError: false });
+        el.removeAttribute('data-tex');
+      } catch (_e) {}
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', renderTex);
+  } else {
+    renderTex();
+  }
+  window.addEventListener('load', renderTex);
+
+  // Radio button bubble selection
+  document.querySelectorAll('.mc-opt input[type="radio"]').forEach(input => {
+    input.addEventListener('change', () => {
+      document.querySelectorAll(`input[name="${input.name}"]`).forEach(r => {
+        const label = r.closest('.mc-opt');
+        label.classList.toggle('selected', r.checked);
+        label.querySelector('.bubble').textContent = r.checked ? '✓' : '';
+      });
+    });
+  });
+
+  // Auto-expanding textareas + live print mirrors
+  const syncMirror = ta => {
+    let mirror = ta.nextElementSibling;
+    if (!mirror || !mirror.classList.contains('print-mirror')) {
+      mirror = document.createElement('div');
+      mirror.className = 'print-mirror';
+      mirror.setAttribute('aria-hidden', 'true');
+      ta.insertAdjacentElement('afterend', mirror);
+    }
+    mirror.textContent = ta.value || ' ';
+  };
+  const resizeTextarea = ta => {
+    ta.style.height = 'auto';
+    ta.style.height = ta.scrollHeight + 'px';
+    syncMirror(ta);
+  };
+  document.querySelectorAll('textarea').forEach(ta => {
+    syncMirror(ta);
+    ta.addEventListener('input', () => resizeTextarea(ta));
+  });
+
+  // Independent section countdown timers
+  const resets = [];
+  document.querySelectorAll('.section-timer').forEach(timer => {
+    let remaining = Number(timer.dataset.seconds) * 1000;
+    let deadline = 0;
+    let interval = null;
+    const sectionName = timer.closest('.section-hd').querySelector('h2').textContent;
+
+    const render = () => {
+      const secs = Math.ceil(remaining / 1000);
+      const mm = String(Math.floor(secs / 60)).padStart(2, '0');
+      const ss = String(secs % 60).padStart(2, '0');
+      timer.textContent = `${mm}:${ss}`;
+      timer.setAttribute(
+        'aria-label',
+        `${sectionName} timer, ${timer.textContent} remaining; click to ${interval ? 'pause' : 'start'}`
+      );
+    };
+
+    const stop = () => {
+      clearInterval(interval);
+      interval = null;
+      timer.classList.remove('running');
+      timer.setAttribute('aria-pressed', 'false');
+    };
+
+    const tick = () => {
+      remaining = Math.max(0, deadline - Date.now());
+      render();
+      if (remaining === 0) {
+        stop();
+        timer.classList.add('expired');
+        timer.disabled = true;
+        timer.setAttribute('aria-label', `${sectionName} timer expired`);
+      }
+    };
+
+    timer.addEventListener('click', () => {
+      if (remaining <= 0) return;
+      if (interval !== null) {
+        tick();
+        stop();
+        render();
+      } else {
+        deadline = Date.now() + remaining;
+        interval = setInterval(tick, 100);
+        timer.classList.add('running');
+        timer.setAttribute('aria-pressed', 'true');
+        tick();
+      }
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && interval !== null) tick();
+    });
+
+    resets.push(() => {
+      stop();
+      remaining = Number(timer.dataset.seconds) * 1000;
+      timer.disabled = false;
+      timer.classList.remove('expired');
+      render();
+    });
+
+    render();
+  });
+
+  // Clear All modal dialog (avoids sandbox-blocked window.confirm)
+  const clearDialog = document.getElementById('clearDialog');
+  document.getElementById('clearAll').addEventListener('click', () => clearDialog.showModal());
+  document.getElementById('cancelClear').addEventListener('click', () => clearDialog.close());
+  document.getElementById('confirmClear').addEventListener('click', () => {
+    document.querySelectorAll('input[type="text"], input[type="number"], textarea').forEach(el => {
+      el.value = '';
+      if (el.tagName === 'TEXTAREA') {
+        el.style.height = '';
+        syncMirror(el);
+      }
+    });
+    document.querySelectorAll('input[type="radio"]').forEach(el => { el.checked = false; });
+    document.querySelectorAll('.mc-opt').forEach(el => {
+      el.classList.remove('selected');
+      el.querySelector('.bubble').textContent = '';
+    });
+    document.querySelectorAll('[contenteditable]').forEach(el => { el.textContent = '\u00a0'; });
+    resets.forEach(fn => fn());
+    clearDialog.close();
+  });
+
+  // Print mirror sync + sandbox print fallback
+  function preparePrint() {
+    document.querySelectorAll('textarea').forEach(ta => syncMirror(ta));
+  }
+  window.addEventListener('beforeprint', preparePrint);
+
+  document.getElementById('printSave').addEventListener('click', () => {
+    preparePrint();
+    window.print();
+    if (window.self !== window.top) {
+      const notice = document.getElementById('printNotice');
+      notice.hidden = false;
+      const clone = document.documentElement.cloneNode(true);
+      clone.querySelectorAll('input').forEach((el, i) => {
+        const orig = document.querySelectorAll('input')[i];
+        el.setAttribute('value', orig.value);
+        if (orig.checked) el.setAttribute('checked', '');
+        else el.removeAttribute('checked');
+      });
+      clone.querySelectorAll('textarea').forEach((el, i) => {
+        el.textContent = document.querySelectorAll('textarea')[i].value;
+      });
+      const cloneNotice = clone.querySelector('#printNotice');
+      if (cloneNotice) cloneNotice.remove();
+      const blob = new Blob(['<!DOCTYPE html>' + clone.outerHTML], { type: 'text/html' });
+      if (window.printViewURL) URL.revokeObjectURL(window.printViewURL);
+      window.printViewURL = URL.createObjectURL(blob);
+      document.getElementById('standalonePrint').href = window.printViewURL;
+      document.getElementById('saveWorksheet').href = window.printViewURL;
+    }
+  });
+</script>
+<script>document.querySelectorAll('.passage-text').forEach(passage=>{
+passage.classList.add('annotatable-passage');
+const box=passage.closest('.passage-box');box.insertAdjacentHTML('beforebegin',`<div class="annotation-toolbar">
+  <span class="annot-label">Tool:</span>
+  <button type="button" class="annot-btn active" data-tool="highlight">&#x1F58A; Highlight</button>
+  <button type="button" class="annot-btn" data-tool="underline">U&#x332; Underline</button>
+  <button type="button" class="annot-btn" data-tool="outline">&#9634; Outline</button>
+  <button type="button" class="annot-btn" data-tool="note">&#128204; Note</button>
+  <div class="annot-sep"></div>
+  <span class="annot-label">Color:</span>
+  <div class="annot-color-row">
+    <div class="annot-color-swatch active" style="background:#fef08a;" data-color="#fef08a" title="Yellow"></div>
+    <div class="annot-color-swatch" style="background:#86efac;" data-color="#86efac" title="Green"></div>
+    <div class="annot-color-swatch" style="background:#93c5fd;" data-color="#93c5fd" title="Blue"></div>
+    <div class="annot-color-swatch" style="background:#fca5a5;" data-color="#fca5a5" title="Pink"></div>
+    <div class="annot-color-swatch" style="background:#c4b5fd;" data-color="#c4b5fd" title="Purple"></div>
+  </div>
+  <button type="button" class="clear-annotations-btn">&#10005; Clear</button>
+</div>
+`);
+const bar=box.previousElementSibling;
+bar.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>setPassageTool(b.dataset.tool,b));
+bar.querySelectorAll('[data-color]').forEach(b=>b.onclick=()=>setPassageColor(b.dataset.color,b));
+bar.querySelector('.clear-annotations-btn').onclick=clearPassageAnnotations;
+document.getElementById('confirmClear').addEventListener('click',clearPassageAnnotations);
+var passageAnnotState = { tool: 'highlight', color: '#fef08a', noteCount: 0 };
+
+function setPassageTool(tool, btn) {
+  passageAnnotState.tool = tool;
+  bar.querySelectorAll('.annot-btn').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+}
+
+function setPassageColor(color, swatch) {
+  passageAnnotState.color = color;
+  bar.querySelectorAll('.annot-color-swatch').forEach(function(s){ s.classList.remove('active'); });
+  swatch.classList.add('active');
+}
+
+function clearPassageAnnotations() {
+  
+  if (!passage) return;
+  passage.querySelectorAll('.note-input-wrapper').forEach(function(el){ el.remove(); });
+  passage.querySelectorAll('.passage-note').forEach(function(el){ el.remove(); });
+  passage.querySelectorAll('.passage-highlight, .passage-underline, .passage-outline').forEach(function(el){
+    var parent = el.parentNode;
+    if (!parent) return;
+    while (el.firstChild) parent.insertBefore(el.firstChild, el);
+    parent.removeChild(el);
+  });
+  passageAnnotState.noteCount = 0;
+}
+
+function applyPassageAnnotation(range) {
+  var tool = passageAnnotState.tool;
+  var color = passageAnnotState.color;
+  if (!range || range.collapsed) return;
+
+  if (tool === 'note') {
+    var pendingSpan;
+    try {
+      pendingSpan = document.createElement('span');
+      pendingSpan.className = 'passage-highlight passage-note-pending';
+      pendingSpan.style.backgroundColor = 'rgba(251,191,36,0.35)';
+      pendingSpan.style.borderBottom = '2px dashed #f59e0b';
+      range.surroundContents(pendingSpan);
+    } catch(e) {
+      try {
+        pendingSpan = document.createElement('span');
+        pendingSpan.className = 'passage-highlight passage-note-pending';
+        pendingSpan.style.backgroundColor = 'rgba(251,191,36,0.35)';
+        pendingSpan.style.borderBottom = '2px dashed #f59e0b';
+        pendingSpan.appendChild(range.extractContents());
+        range.insertNode(pendingSpan);
+      } catch(e2) { return; }
+    }
+    window.getSelection().removeAllRanges();
+
+    var inputWrapper = document.createElement('span');
+    inputWrapper.className = 'note-input-wrapper';
+    inputWrapper.style.cssText = 'display:inline-flex;align-items:center;gap:4px;background:white;border:1.5px solid #374151;border-radius:8px;padding:2px 6px;margin-left:4px;box-shadow:0 2px 8px rgba(0,0,0,0.15);vertical-align:middle;font-style:normal;';
+    var inp = document.createElement('input');
+    inp.type = 'text';
+    inp.placeholder = 'Type note...';
+    inp.style.cssText = 'border:none;outline:none;font-size:0.72rem;width:130px;color:#374151;background:transparent;font-family:inherit;';
+    var confirmBtn = document.createElement('button');
+    confirmBtn.textContent = '\u2713';
+    confirmBtn.style.cssText = 'border:none;background:#374151;color:white;border-radius:4px;width:18px;height:18px;font-size:0.7rem;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;flex-shrink:0;';
+    var cancelBtn = document.createElement('button');
+    cancelBtn.textContent = '\u2715';
+    cancelBtn.style.cssText = 'border:none;background:#e5e7eb;color:#374151;border-radius:4px;width:18px;height:18px;font-size:0.7rem;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;flex-shrink:0;';
+    inputWrapper.appendChild(inp);
+    inputWrapper.appendChild(confirmBtn);
+    inputWrapper.appendChild(cancelBtn);
+    pendingSpan.after(inputWrapper);
+    inp.focus();
+
+    function confirmNote() {
+      var noteText = inp.value.trim();
+      inputWrapper.remove();
+      if (!noteText) {
+        var p = pendingSpan.parentNode;
+        while(pendingSpan.firstChild) p.insertBefore(pendingSpan.firstChild, pendingSpan);
+        p.removeChild(pendingSpan);
+        return;
+      }
+      passageAnnotState.noteCount++;
+      var noteNum = passageAnnotState.noteCount;
+      pendingSpan.className = 'passage-highlight';
+      pendingSpan.style.backgroundColor = '#fef3c7';
+      pendingSpan.style.borderBottom = '';
+      var noteEl = document.createElement('span');
+      noteEl.className = 'passage-note';
+      noteEl.textContent = noteNum;
+      var tooltip = document.createElement('span');
+      tooltip.className = 'note-tooltip';
+      tooltip.textContent = 'Note: ' + noteText;
+      noteEl.appendChild(tooltip);
+      pendingSpan.after(noteEl);
+    }
+
+    confirmBtn.addEventListener('click', confirmNote);
+    cancelBtn.addEventListener('click', function() {
+      inputWrapper.remove();
+      var p = pendingSpan.parentNode;
+      while(pendingSpan.firstChild) p.insertBefore(pendingSpan.firstChild, pendingSpan);
+      p.removeChild(pendingSpan);
+    });
+    inp.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') { e.preventDefault(); confirmNote(); }
+      if (e.key === 'Escape') { cancelBtn.click(); }
+    });
+    return;
+  }
+
+  try {
+    var span = document.createElement('span');
+    if (tool === 'highlight') {
+      span.className = 'passage-highlight';
+      span.style.backgroundColor = color;
+      span.style.color = '#1f2937';
+    } else if (tool === 'underline') {
+      span.className = 'passage-underline';
+      span.style.textDecorationColor = color !== '#fef08a' ? color : '#374151';
+    } else if (tool === 'outline') {
+      span.className = 'passage-outline';
+      span.style.outlineColor = color !== '#fef08a' ? color : '#374151';
+    }
+    range.surroundContents(span);
+  } catch(e) {
+    try {
+      var span2 = document.createElement('span');
+      if (tool === 'highlight') {
+        span2.className = 'passage-highlight';
+        span2.style.backgroundColor = color;
+        span2.style.color = '#1f2937';
+      } else if (tool === 'underline') {
+        span2.className = 'passage-underline';
+        span2.style.textDecorationColor = color !== '#fef08a' ? color : '#374151';
+      } else if (tool === 'outline') {
+        span2.className = 'passage-outline';
+        span2.style.outlineColor = color !== '#fef08a' ? color : '#374151';
+      }
+      span2.appendChild(range.extractContents());
+      range.insertNode(span2);
+    } catch(e2) {}
+  }
+  window.getSelection().removeAllRanges();
+}
+
+(function(){
+  
+  if (!passage) return;
+  passage.addEventListener('mouseup', function() {
+    var sel = window.getSelection();
+    if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return;
+    var range = sel.getRangeAt(0);
+    if (!passage.contains(range.commonAncestorContainer)) return;
+    applyPassageAnnotation(range);
+  });
+  passage.addEventListener('touchend', function() {
+    var sel = window.getSelection();
+    if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return;
+    var range = sel.getRangeAt(0);
+    if (!passage.contains(range.commonAncestorContainer)) return;
+    setTimeout(function(){ applyPassageAnnotation(range); }, 100);
+  });
+})();
+
+});</script>
+</body>
+</html>
