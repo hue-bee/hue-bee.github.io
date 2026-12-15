@@ -14,3 +14,4 @@
 | **02** | [Triangles and polygons](https://hue-bee.github.io/artemiy/lessons/02) | [2 Homework](https://hue-bee.github.io/artemiy/lessons/02/homework) ||
 | **03** | [Circles, area, composite figures](https://hue-bee.github.io/artemiy/lessons/03) | [3 Homework](https://hue-bee.github.io/artemiy/lessons/03/homework) ||
 | **04** | [Solids That Scale](https://hue-bee.github.io/artemiy/lessons/04) | [4 Homework](https://hue-bee.github.io/artemiy/lessons/04/homework) ||
+| **05** | [Percent Is a Multiplier](https://hue-bee.github.io/artemiy/lessons/05) | [5 Homework](https://hue-bee.github.io/artemiy/lessons/05/homework) ||
