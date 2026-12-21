@@ -1,1 +1,1952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session 6 Homework — Targeted Repair (ISEE Upper Level)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@300..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<style>
+  /* ── Reset & Base (homework.html color scheme + index.html fonts) ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --blue:      #2563EB;
+    --blue-lt:   #EFF6FF;
+    --blue-md:   #BFDBFE;
+    --coral:     #F97066;
+    --coral-lt:  #FFF1F0;
+    --sand:      #D4A574;
+    --sand-lt:   #FDF3E7;
+    --green:     #16a34a;
+    --green-lt:  #DCFCE7;
+    --purple:    #7c3aed;
+    --purple-lt: #EDE9FE;
+    --ink:       #0f172a;
+    --slate:     #334155;
+    --muted:     #64748b;
+    --border:    #CBD5E1;
+    --bg:        #F8FAFF;
+    --white:     #FFFFFF;
+    --ff-head:   'Baloo 2', 'Nunito', sans-serif;
+    --ff-body:   'Nunito', sans-serif;
+    --ff-math:   'Nunito', sans-serif;
+    --text-xs:   clamp(0.75rem, 0.72rem + 0.12vw, 0.8rem);
+    --text-sm:   clamp(0.8125rem, 0.79rem + 0.12vw, 0.875rem);
+    --text-base: clamp(0.875rem, 0.85rem + 0.12vw, 0.94rem);
+  }
+  html { background: #e2e8f0; }
+  body {
+    font-family: var(--ff-body);
+    color: var(--ink);
+    background: var(--bg);
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 0 2rem;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
 
+  /* ── KaTeX & Fallback Math Typography (from index.html) ── */
+  .tex {
+    font-family: 'KaTeX_Main', 'Latin Modern Math', 'STIX Two Math', 'Cambria Math', 'Times New Roman', serif;
+    font-weight: 400;
+    font-size: 1.06em;
+    font-style: normal;
+    letter-spacing: 0;
+    background: transparent;
+  }
+  .tex i {
+    font-family: 'KaTeX_Math', 'Latin Modern Math', 'STIX Two Math', 'Cambria Math', 'Times New Roman', serif;
+    font-style: italic;
+  }
+  .tex sup { font-size: 0.72em; line-height: 0; }
+  .tex .katex { font-size: 1em; background: transparent; }
+
+  /* ── Sheet Container ─────────────────────────── */
+  .sheet {
+    background: var(--white);
+    margin: 1.8rem auto;
+    padding: 2.1rem 2.3rem;
+    box-shadow: 0 4px 24px rgba(37,99,235,0.10);
+    border-radius: 16px;
+  }
+
+  /* ── Header (Page 1 Only) ────────────────────── */
+  .hw-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding-bottom: 0.95rem;
+    border-bottom: 3px solid var(--blue);
+    margin-bottom: 1.25rem;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .hw-header-left h1 {
+    font-family: var(--ff-head);
+    font-size: 1.82rem;
+    font-weight: 700;
+    color: var(--blue);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+  .hw-header-left .subtitle {
+    font-size: var(--text-xs);
+    color: var(--muted);
+    font-weight: 700;
+    margin-top: 0.22rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .hw-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.38rem;
+    min-width: 225px;
+  }
+  .hw-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--text-sm);
+    color: var(--slate);
+    font-weight: 600;
+  }
+  .hw-meta-row .label {
+    background: var(--blue-lt);
+    color: var(--blue);
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    min-width: 66px;
+    text-align: center;
+  }
+  .hw-meta-row input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    border-bottom: 1.5px solid var(--border);
+    font-family: var(--ff-body);
+    font-size: var(--text-sm);
+    color: var(--ink);
+    background: transparent;
+    outline: none;
+    padding: 2px 5px;
+  }
+
+  /* ── Score Banner ────────────────────────────── */
+  .score-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(135deg, var(--blue), #1d4ed8);
+    color: white;
+    border-radius: 10px;
+    padding: 0.72rem 1.2rem;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .score-banner .title {
+    font-family: var(--ff-head);
+    font-size: 1.14rem;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+  .score-banner .sub {
+    font-size: var(--text-xs);
+    opacity: 0.92;
+  }
+  .score-cells { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+  .score-cell {
+    background: rgba(255,255,255,0.16);
+    border-radius: 8px;
+    padding: 0.3rem 0.75rem;
+    text-align: center;
+    min-width: 88px;
+  }
+  .score-cell .sc-val {
+    font-family: var(--ff-head);
+    font-size: 1.12rem;
+    font-weight: 700;
+  }
+  .score-cell .sc-val input {
+    width: 2.3rem;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid rgba(255,255,255,0.68);
+    color: white;
+    font-family: var(--ff-head);
+    font-size: 1.12rem;
+    font-weight: 700;
+    text-align: center;
+    outline: none;
+    appearance: textfield;
+    -moz-appearance: textfield;
+  }
+  .score-cell .sc-val input::-webkit-outer-spin-button,
+  .score-cell .sc-val input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  .score-cell .sc-val input::placeholder { color: rgba(255,255,255,0.78); }
+  .score-cell .sc-lbl {
+    font-size: var(--text-xs);
+    opacity: 0.92;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  /* ── Section Header & Section Timer ──────────── */
+  .section-hd {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 0.2rem 0 0.7rem;
+    flex-wrap: wrap;
+  }
+  .section-hd h2 {
+    font-family: var(--ff-head);
+    font-size: 1.24rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+  .section-hd .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-left: auto;
+  }
+  .badge-blue   { background: var(--blue-lt);   color: var(--blue);   border: 1px solid var(--blue-md); }
+  .badge-coral  { background: var(--coral-lt);  color: #c2410c;       border: 1px solid #fca5a5; }
+  .badge-green  { background: var(--green-lt);  color: var(--green);  border: 1px solid #86efac; }
+  .badge-purple { background: var(--purple-lt); color: var(--purple); border: 1px solid #c4b5fd; }
+  .badge-sand   { background: var(--sand-lt);   color: #92400e;       border: 1px solid #fcd34d; }
+
+  .section-timer {
+    appearance: none;
+    border: 0;
+    border-radius: 12px;
+    padding: 2px 7px;
+    background: rgba(15,23,42,0.07);
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    white-space: nowrap;
+    min-width: 4.4em;
+    min-height: 24px;
+    text-align: center;
+    transition: background 0.15s, color 0.15s;
+  }
+  .section-timer:hover:not(:disabled) { background: rgba(15,23,42,0.14); }
+  .section-timer.running { background: #92400e; color: #ffffff; }
+  .section-timer.expired { background: #b91c1c; color: #ffffff; cursor: default; }
+
+  /* ── Instruction & Formula Strips ────────────── */
+  .instr {
+    font-size: var(--text-xs);
+    color: var(--slate);
+    line-height: 1.48;
+    margin-bottom: 0.8rem;
+    padding: 0.4rem 0.78rem;
+    background: var(--blue-lt);
+    border-left: 3px solid var(--blue);
+    border-radius: 0 6px 6px 0;
+  }
+  .formula-strip {
+    display: flex;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+    background: var(--blue-lt);
+    border: 1.5px solid var(--blue-md);
+    border-radius: 10px;
+    padding: 0.52rem 0.85rem;
+    margin-bottom: 0.85rem;
+    align-items: center;
+  }
+  .formula-strip .fs-label {
+    font-size: var(--text-xs);
+    font-weight: 800;
+    color: var(--blue);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-right: 0.25rem;
+  }
+  .fml {
+    background: var(--white);
+    border: 1.5px solid var(--blue-md);
+    border-radius: 7px;
+    padding: 0.18rem 0.58rem;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: #1e3a8a;
+    font-family: var(--ff-head);
+  }
+
+  /* ── Grayscale Level Pills (matching homework.html) ── */
+  .lvl {
+    display: inline-block;
+    font-size: var(--text-xs);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 1px 8px;
+    border-radius: 20px;
+    vertical-align: middle;
+    margin-left: 0.3rem;
+  }
+  .lvl-1 { background: #eceff3; color: #334155; }
+  .lvl-2 { background: #d9d9d9; color: #1f2937; }
+  .lvl-3 { background: #bdbdbd; color: #111827; }
+  .lvl-4 { background: #6b7280; color: #ffffff; }
+  .lvl-5 { background: #374151; color: #ffffff; }
+
+  /* ── Problem Cards & Quantitative Comparison Columns ── */
+  .prob-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.88rem;
+  }
+  .prob-grid.single { grid-template-columns: 1fr; }
+  .prob {
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 0.75rem 0.9rem;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  .prob-num {
+    font-family: var(--ff-head);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.28rem;
+  }
+  .prob-q {
+    font-size: var(--text-base);
+    color: var(--ink);
+    font-weight: 600;
+    line-height: 1.5;
+    margin-bottom: 0.42rem;
+  }
+  .prob-q strong { color: #374151; font-weight: 800; }
+
+  .qc-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.45rem;
+    margin: 0.2rem 0 0.42rem;
+  }
+  .qc-col {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 0.36rem 0.5rem;
+    text-align: center;
+  }
+  .qc-col-h {
+    font-size: var(--text-xs);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    margin-bottom: 0.14rem;
+  }
+  .qc-col-v {
+    font-family: var(--ff-math);
+    font-weight: 700;
+    font-size: var(--text-base);
+    color: var(--ink);
+    line-height: 1.35;
+  }
+
+  .fig { display: flex; justify-content: center; margin: 0.28rem 0 0.42rem; }
+  .fig svg { max-width: 100%; height: auto; overflow: visible; }
+  .fig text { font-family: var(--ff-body); }
+
+  .work-area {
+    width: 100%;
+    resize: vertical;
+    min-height: 54px;
+    border: 1.5px dashed var(--border);
+    border-radius: 6px;
+    background: var(--white);
+    padding: 0.36rem 0.55rem;
+    font-family: var(--ff-body);
+    font-size: var(--text-sm);
+    color: var(--ink);
+    outline: none;
+    margin-top: 0.3rem;
+    line-height: 1.42;
+  }
+  .work-area::placeholder { color: var(--muted); }
+
+  .answer-box {
+    margin-top: auto;
+    padding-top: 0.46rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--slate);
+  }
+  .answer-box input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    border-bottom: 1.5px solid var(--border);
+    font-family: var(--ff-body);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--ink);
+    background: transparent;
+    outline: none;
+    padding: 2px 6px;
+  }
+
+  /* ── Multiple-Choice Questions & Bubbles ─────── */
+  .mc-q {
+    margin-bottom: 0.72rem;
+    padding: 0.65rem 0.85rem;
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+  }
+  .mc-q:last-of-type { margin-bottom: 0.4rem; }
+  .mc-q-text {
+    font-size: var(--text-base);
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.42rem;
+    line-height: 1.46;
+  }
+  .mc-q-text .qnum {
+    font-family: var(--ff-head);
+    color: var(--blue);
+    margin-right: 0.3rem;
+  }
+  .pred-row {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 0.42rem;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .pred-row input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    border-bottom: 1.5px dashed var(--border);
+    background: var(--white);
+    border-radius: 4px 4px 0 0;
+    padding: 2px 6px;
+    font-family: var(--ff-body);
+    font-size: var(--text-xs);
+    color: var(--ink);
+    outline: none;
+  }
+  .mc-opts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.24rem 0.9rem;
+  }
+  .mc-opts.row4 {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.3rem;
+    margin-top: 0.4rem;
+  }
+  .mc-opt {
+    font-size: var(--text-sm);
+    color: var(--slate);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.34rem;
+    line-height: 1.4;
+    cursor: pointer;
+    padding: 0.24rem 0.42rem;
+    border-radius: 6px;
+    border: 1.5px solid transparent;
+    transition: background 0.15s, border-color 0.15s;
+    position: relative;
+    user-select: none;
+  }
+  .mc-opts.row4 .mc-opt {
+    justify-content: center;
+    align-items: center;
+    background: var(--white);
+    border-color: var(--border);
+    font-weight: 700;
+    padding: 0.26rem 0.3rem;
+  }
+  .mc-opt:hover { background: #f0f4f8; }
+  .mc-opt input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+  .mc-opt:has(input:focus-visible) {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+  }
+  .mc-opt.selected {
+    background: #e5e7eb;
+    border-color: #374151;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .mc-opt .bubble {
+    width: 15px;
+    height: 15px;
+    min-width: 15px;
+    border: 1.5px solid var(--border);
+    border-radius: 50%;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    font-weight: 800;
+    background: var(--white);
+  }
+  .mc-opts.row4 .mc-opt .bubble { margin-top: 0; }
+  .mc-opt.selected .bubble {
+    background: #374151;
+    border-color: #374151;
+    color: var(--white);
+  }
+
+  /* ── Passage Box ─────────────────────────────── */
+  .passage-box {
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 0.9rem 1.1rem;
+    margin-bottom: 0.8rem;
+  }
+  .passage-title {
+    font-family: var(--ff-head);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.45rem;
+  }
+  .passage-text {
+    font-size: var(--text-sm);
+    line-height: 1.62;
+    color: var(--slate);
+    column-count: 2;
+    column-gap: 1.35rem;
+  }
+  .passage-text p { margin-bottom: 0.52rem; break-inside: avoid; }
+  .para-lbl {
+    background: rgba(100,116,139,0.15);
+    border-radius: 3px;
+    padding: 0 4px;
+    font-weight: 800;
+    color: #374151;
+    font-size: var(--text-xs);
+  }
+  .sw {
+    background: #f0f0f0;
+    border-radius: 3px;
+    padding: 0 3px;
+    font-weight: 700;
+    color: #374151;
+  }
+  .map-strip {
+    margin-top: 0.55rem;
+    padding-top: 0.5rem;
+    border-top: 1px dashed var(--border);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.45rem;
+  }
+  .map-cell {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-width: 0;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--slate);
+  }
+  .map-cell input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    border-bottom: 1.5px solid var(--border);
+    background: var(--white);
+    padding: 2px 5px;
+    font-family: var(--ff-body);
+    font-size: var(--text-xs);
+    color: var(--ink);
+    outline: none;
+    border-radius: 3px 3px 0 0;
+  }
+
+  .mc-opts.words .mc-opt { white-space: nowrap; }
+  .prob, .mc-q, .fig { min-width: 0; }
+  .gist-row { margin: 0.5rem 0 0; }
+  .num-line { display:flex; justify-content:center; margin:0.2rem 0 0.3rem; }
+
+  /* ── Divider ─────────────────────────────────── */
+  hr.divider {
+    border: none;
+    border-top: 2px dashed var(--border);
+    margin: 1.35rem 0;
+  }
+
+  /* ── Error Log (exact homework.html scheme & layout) ── */
+  .error-log {
+    border: 2px solid var(--coral);
+    border-radius: 10px;
+    padding: 0.88rem 1.05rem;
+    background: var(--coral-lt);
+    margin-top: 0.45rem;
+  }
+  .error-log h3 {
+    font-family: var(--ff-head);
+    font-size: 1.04rem;
+    font-weight: 700;
+    color: #c2410c;
+    margin-bottom: 0.45rem;
+  }
+  .error-type-pills {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    align-items: center;
+    font-size: var(--text-xs);
+    margin-bottom: 0.65rem;
+  }
+  .pill {
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-weight: 700;
+    border: 1.5px solid;
+    font-size: var(--text-xs);
+  }
+  .pill-cg { background: #fee2e2; color: #b91c1c; border-color: #fca5a5; }
+  .pill-ce { background: #fef9c3; color: #92400e; border-color: #fde68a; }
+  .pill-ru { background: var(--purple-lt); color: var(--purple); border-color: #c4b5fd; }
+
+  .error-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: var(--text-xs);
+  }
+  .error-table th {
+    background: var(--coral);
+    color: var(--white);
+    font-family: var(--ff-head);
+    font-weight: 600;
+    padding: 0.36rem 0.6rem;
+    text-align: left;
+    font-size: var(--text-xs);
+  }
+  .error-table th:nth-child(1) { width: 6%; border-radius: 6px 0 0 0; text-align: center; }
+  .error-table th:nth-child(2) { width: 17%; }
+  .error-table th:nth-child(3) { width: 57%; }
+  .error-table th:nth-child(4) { width: 20%; border-radius: 0 6px 0 0; }
+  .error-table td {
+    padding: 0.44rem 0.6rem;
+    border-bottom: 1px solid #fca5a5;
+    color: var(--slate);
+    background: var(--white);
+    font-weight: 500;
+    height: 36px;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+  }
+  .error-table td:first-child {
+    font-weight: 700;
+    color: var(--ink);
+    text-align: center;
+  }
+  .error-table tr:last-child td { border-bottom: none; }
+
+  /* ── Reflection Box ──────────────────────────── */
+  .reflect-box {
+    background: var(--green-lt);
+    border: 1.5px solid #86efac;
+    border-radius: 10px;
+    padding: 0.8rem 1rem;
+    margin-top: 0.95rem;
+  }
+  .reflect-box h3 {
+    font-family: var(--ff-head);
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--green);
+    margin-bottom: 0.35rem;
+  }
+  .reflect-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    margin-top: 0.3rem;
+  }
+  .reflect-line {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    font-size: var(--text-sm);
+    color: var(--slate);
+    font-weight: 600;
+  }
+  .reflect-line input[type="text"] {
+    flex: 1;
+    min-width: 160px;
+    border: none;
+    border-bottom: 1.5px solid var(--border);
+    font-family: var(--ff-body);
+    font-size: var(--text-sm);
+    color: var(--ink);
+    background: transparent;
+    outline: none;
+    padding: 2px 6px;
+  }
+
+  /* ── Top Buttons, Dialog, Print Mirror & Footer ── */
+  .top-actions {
+    display: flex;
+    gap: 0.8rem;
+    justify-content: center;
+    margin: 1rem 0 0;
+    flex-wrap: wrap;
+  }
+  .print-btn {
+    display: inline-block;
+    background: var(--blue);
+    color: var(--white);
+    font-family: var(--ff-head);
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 0.52rem 1.6rem;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(37,99,235,0.28);
+    transition: background 0.2s;
+  }
+  .print-btn:hover { background: #1d4ed8; }
+  .print-btn.secondary {
+    background: #64748b;
+    box-shadow: 0 3px 10px rgba(100,116,139,0.25);
+  }
+  .print-btn.secondary:hover { background: #475569; }
+
+  #printNotice {
+    max-width: 820px;
+    padding: 0.65rem 1rem;
+    margin: 0.65rem auto 0;
+    background: var(--blue-lt);
+    border: 1px solid var(--blue-md);
+    color: var(--slate);
+    font-size: var(--text-sm);
+    border-radius: 8px;
+    text-align: center;
+  }
+  #printNotice a { color: var(--blue); font-weight: 800; margin: 0 0.35rem; }
+
+  dialog {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.4rem 1.5rem;
+    max-width: 400px;
+    width: calc(100% - 32px);
+    margin: auto;
+    font-family: var(--ff-body);
+    color: var(--ink);
+  }
+  dialog::backdrop { background: rgba(15,23,42,0.42); }
+  dialog h2 { font-family: var(--ff-head); font-size: 1.35rem; color: var(--blue); }
+  dialog p { margin: 0.45rem 0 1rem; font-size: var(--text-base); line-height: 1.5; color: var(--slate); }
+  .dialog-actions { display: flex; justify-content: flex-end; gap: 0.6rem; }
+  .dialog-actions button {
+    border: 0;
+    border-radius: 20px;
+    padding: 0.48rem 1.05rem;
+    font: 700 var(--text-sm) var(--ff-body);
+    cursor: pointer;
+    background: #e2e8f0;
+    color: var(--ink);
+  }
+  .dialog-actions .danger { background: #b91c1c; color: var(--white); }
+
+  .page-foot {
+    margin-top: 1rem;
+    padding-top: 0.45rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: var(--text-xs);
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .sources-note {
+    font-size: var(--text-xs);
+    line-height: 1.45;
+    color: var(--muted);
+    margin-top: 0.75rem;
+  }
+  .sources-note a { color: var(--blue); }
+  .print-mirror { display: none; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+  button:focus-visible, input:focus-visible, textarea:focus-visible, [contenteditable]:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+  }
+
+  /* ── Responsive Mobile (375px+) ──────────────── */
+  @media (max-width: 640px) {
+    html { background: var(--bg); }
+    body { max-width: 100%; padding-bottom: 1.2rem; }
+    .sheet { margin: 0.9rem 0.55rem; padding: 1.15rem 0.95rem; border-radius: 12px; }
+    .prob-grid, .mc-opts, .passage-text { grid-template-columns: 1fr; column-count: 1; }
+    .map-strip { grid-template-columns: 1fr; }
+    .hw-meta { width: 100%; min-width: 0; }
+    .score-cells { width: 100%; gap: 0.4rem; }
+    .score-cell { flex: 1; min-width: 0; padding: 0.35rem 0.4rem; }
+    .section-hd .badge { margin-left: 0; }
+    .mc-opt { min-height: 40px; align-items: center; }
+    .mc-opts.row4.words { grid-template-columns: 1fr 1fr; }
+    .prob-grid { grid-template-columns: minmax(0, 1fr); }
+    .mc-opts.words .mc-opt { white-space: normal; }
+    .section-timer { min-height: 34px; }
+    .reflect-line { display: block; }
+    .reflect-line input[type="text"] { display: block; width: 100%; min-width: 0; margin-top: 0.25rem; }
+  }
+
+  /* ── Print Styles (Clean Letter Pages) ───────── */
+  @page { size: letter; margin: 0.36in 0.46in; }
+  @media print {
+    html, body { background: white !important; max-width: none !important; padding: 0 !important; }
+    .no-print, dialog, #printNotice { display: none !important; }
+    .sheet {
+      box-shadow: none !important;
+      margin: 0 !important;
+      border-radius: 0 !important;
+      padding: 0 !important;
+      break-after: page;
+    }
+    .sheet:last-of-type { break-after: auto; }
+    .page-break { break-before: page; page-break-before: always; }
+    .prob, .mc-q, .passage-box, .error-log, .reflect-box, .section-hd { break-inside: avoid; }
+    .hw-header { margin-bottom: 0.55rem; padding-bottom: 0.45rem; }
+    .hw-header-left h1 { font-size: 18pt; }
+    .score-banner { margin-bottom: 0.6rem; padding: 0.42rem 0.75rem; }
+    .section-hd { margin: 0.25rem 0 0.38rem; }
+    .section-hd h2 { font-size: 12.5pt; }
+    .section-timer { min-height: 0; padding: 0 3px; background: transparent !important; color: inherit !important; }
+    .instr { margin-bottom: 0.45rem; padding: 0.26rem 0.55rem; font-size: 8.4pt; line-height: 1.35; }
+    .formula-strip { margin-bottom: 0.5rem; padding: 0.32rem 0.6rem; }
+    .prob-grid { gap: 0.52rem; grid-template-columns: 1fr 1fr; }
+    .prob { padding: 0.48rem 0.62rem; }
+    .prob-q, .mc-q-text { font-size: 9pt; line-height: 1.35; }
+    .mc-q-text { margin-bottom: 0.18rem; }
+    .qc-cols { margin: 0.14rem 0 0.26rem; }
+    .qc-col { padding: 0.22rem 0.38rem; }
+    .mc-q { padding: 0.22rem 0.5rem; margin-bottom: 0.2rem; }
+    .mc-opts { grid-template-columns: 1fr 1fr; gap: 0.06rem 0.65rem; }
+    .mc-opts.row4 { grid-template-columns: repeat(4, 1fr); margin-top: 0.22rem; }
+    .mc-opt { font-size: 8.1pt; line-height: 1.26; padding: 0.04rem 0.16rem; min-height: 0; }
+    .mc-opts.row4.words { grid-template-columns: repeat(4, 1fr); }
+    .mc-opts.row4.words .mc-opt { white-space: nowrap; }
+    .passage-box { padding: 0.4rem 0.62rem; margin-bottom: 0.28rem; }
+    .passage-title { font-size: 9.8pt; margin-bottom: 0.22rem; }
+    .passage-text { column-count: 2; font-size: 8pt; line-height: 1.33; }
+    .passage-text p { margin-bottom: 0.2rem; }
+    .map-strip { grid-template-columns: repeat(4, 1fr); margin-top: 0.22rem; padding-top: 0.18rem; }
+    hr.divider { margin: 0.6rem 0; }
+    .error-log { padding: 0.58rem 0.78rem; margin-top: 0.28rem; }
+    .error-type-pills { margin-bottom: 0.42rem; }
+    .error-table td { height: 29px; padding: 0.3rem 0.5rem; }
+    .reflect-box { padding: 0.55rem 0.78rem; margin-top: 0.52rem; }
+    .reflect-lines { gap: 0.36rem; }
+    .sources-note { margin-top: 0.42rem; font-size: 7.4pt; line-height: 1.32; }
+    textarea { display: none !important; }
+    .print-mirror {
+      display: block;
+      border: 1px dashed var(--border);
+      border-radius: 5px;
+      background: white;
+      min-height: 30px;
+      margin-top: 0.2rem;
+      padding: 0.2rem 0.42rem;
+      font-size: 8.4pt;
+      line-height: 1.32;
+      color: var(--ink);
+    }
+    input, [contenteditable] { border-color: #cbd5e1 !important; }
+    .score-cell .sc-val input { border-bottom: 2px solid rgba(255,255,255,0.85) !important; color: white !important; background: transparent !important; }
+    .page-foot { margin-top: 0.34rem; padding-top: 0.22rem; font-size: 7.6pt; }
+  }
+</style>
+<style>.annotation-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255,255,255,0.96);
+  border: 1.5px solid rgba(0,0,0,0.10);
+  border-radius: 12px;
+  padding: 5px 8px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 10;
+}
+.annot-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: 7px;
+  border: 1.5px solid rgba(0,0,0,0.10);
+  background: #f8f8f8;
+  color: #374151;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+  font-family: 'Nunito', sans-serif;
+  white-space: nowrap;
+  user-select: none;
+}
+.annot-btn:hover { background: #e5e7eb; border-color: #9ca3af; }
+.annot-btn.active { background: #374151; color: white; border-color: #374151; }
+.annot-btn.active:hover { background: #1f2937; }
+.annot-sep { width: 1px; height: 22px; background: rgba(0,0,0,0.10); margin: 0 2px; }
+.annot-color-row { display: flex; align-items: center; gap: 4px; }
+.annot-color-swatch {
+  width: 18px; height: 18px; border-radius: 50%; border: 2px solid rgba(0,0,0,0.10);
+  cursor: pointer; transition: transform 0.12s, border-color 0.12s;
+}
+.annot-color-swatch:hover { transform: scale(1.18); }
+.annot-color-swatch.active { border-color: #374151; transform: scale(1.18); box-shadow: 0 0 0 2px white, 0 0 0 4px #374151; }
+.annot-label { font-size: 0.68rem; font-weight: 700; color: #6b7280; text-transform: uppercase; letter-spacing: 0.06em; }
+.annotatable-passage { position: relative; cursor: text; user-select: text; }
+.passage-highlight { border-radius: 3px; padding: 0 1px; }
+.passage-underline { text-decoration: underline; text-decoration-thickness: 2px; }
+.passage-outline { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 3px; }
+.passage-note {
+  display: inline-block;
+  width: 14px; height: 14px;
+  background: #374151; color: white;
+  border-radius: 50%;
+  font-size: 0.6rem; font-weight: 800;
+  text-align: center; line-height: 14px;
+  cursor: pointer;
+  position: relative;
+  vertical-align: super;
+  margin-left: 2px;
+  font-style: normal;
+}
+.passage-note .note-tooltip {
+  display: none;
+  position: absolute;
+  bottom: 120%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1f2937;
+  color: white;
+  font-size: 0.72rem;
+  padding: 5px 9px;
+  border-radius: 8px;
+  z-index: 200;
+  pointer-events: none;
+  width: max-content;
+  max-width: 220px;
+  white-space: normal;
+}
+.passage-note:hover .note-tooltip { display: block; }
+.clear-annotations-btn {
+  margin-left: auto;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #fee2e2;
+  border: 1.5px solid #fca5a5;
+  color: #b91c1c;
+  font-size: 0.68rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: 'Nunito', sans-serif;
+  transition: background 0.15s;
+}
+.clear-annotations-btn:hover { background: #fecaca; }
+
+@media print{.annotation-toolbar,.note-input-wrapper{display:none!important}.passage-highlight{print-color-adjust:exact}}</style></head>
+<body>
+
+<div class="no-print top-actions">
+  <button id="printSave" class="print-btn" type="button">Print / Save as PDF</button>
+  <button id="clearAll" class="print-btn secondary" type="button">Clear All</button>
+</div>
+<div id="printNotice" class="no-print" hidden>
+  If your preview blocks the print dialog, open the <a id="standalonePrint" target="_blank" rel="noopener">printable worksheet tab</a> or <a id="saveWorksheet" download="isee-session6-homework.html">download your filled sheet</a>.
+</div>
+
+<main>
+<!-- PAGE 1 — NAME/DATE, SELF-SCORE & PART A (MATH 1–6) -->
+<section class="sheet" aria-label="Worksheet page 1">
+
+  <header class="hw-header">
+    <div class="hw-header-left">
+      <h1>2026 Digital ISEE Session 6 Homework</h1>
+      <div class="subtitle">Upper Level &nbsp;·&nbsp; Targeted Repair</div>
+    </div>
+    <div class="hw-meta">
+      <label class="hw-meta-row"><span class="label">Name</span><input type="text" aria-label="Name"></label>
+      <label class="hw-meta-row"><span class="label">Date</span><input type="text" aria-label="Date"></label>
+    </div>
+  </header>
+
+  <div class="score-banner">
+    <div>
+      <div class="title">Self-Score Before Session</div>
+      <div class="sub">Fill in after checking your work — bring to Zoom.</div>
+    </div>
+    <div class="score-cells">
+      <div class="score-cell">
+        <div class="sc-val"><input type="number" min="0" max="6" aria-label="Math self-score out of 6" placeholder="__"> / 6</div>
+        <div class="sc-lbl">Math Problems</div>
+      </div>
+      <div class="score-cell">
+        <div class="sc-val"><input type="number" min="0" max="24" aria-label="ELA self-score out of 24" placeholder="__"> / 24</div>
+        <div class="sc-lbl">ELA Questions</div>
+      </div>
+      <div class="score-cell">
+        <div class="sc-val"><input type="number" min="0" max="30" aria-label="Total self-score out of 30" placeholder="__"> / 30</div>
+        <div class="sc-lbl">Total</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-hd">
+    <h2>Part A — Sections 2 &amp; 4: Absolute Value (Quantitative &amp; Math)</h2>
+    <span class="badge badge-blue">6 Problems · <button type="button" class="section-timer" data-seconds="540" aria-label="Part A timer, click to start or pause" aria-pressed="false">09:00</button></span>
+  </div>
+  <p class="instr">No calculator on the ISEE. Say the distance in words before you write a single symbol. If the setup is not clear in about 90 seconds, mark, guess, move, and return. Click the timer to start or pause. Problems 1–3 and 5–6 are free response; on test day they become A–D choices, so check your result against all four. For Problem 4, select <strong>A</strong> if Column A is greater, <strong>B</strong> if Column B is greater, <strong>C</strong> if equal, or <strong>D</strong> if it cannot be determined.</p>
+
+  <div class="formula-strip">
+    <span class="fs-label">Absolute-Value Toolkit</span>
+    <span class="fml"><span class="tex" data-tex="|x - c| = r \Rightarrow x = c \pm r">|<i>x</i> − <i>c</i>| = <i>r</i> ⇒ <i>x</i> = <i>c</i> ± <i>r</i></span></span>
+    <span class="fml"><span class="tex" data-tex="|x - c| \le r \Rightarrow c - r \le x \le c + r">|<i>x</i> − <i>c</i>| ≤ <i>r</i> ⇒ <i>c</i> − <i>r</i> ≤ <i>x</i> ≤ <i>c</i> + <i>r</i></span></span>
+    <span class="fml"><span class="tex" data-tex="|x - c| \ge r \Rightarrow x \le c - r \text{ or } x \ge c + r">|<i>x</i> − <i>c</i>| ≥ <i>r</i> ⇒ <i>x</i> ≤ <i>c</i> − <i>r</i> or <i>x</i> ≥ <i>c</i> + <i>r</i></span></span>
+    <span class="fml">Count integers: (high − low) + 1</span>
+  </div>
+
+  <div class="prob-grid">
+
+    <article class="prob" id="m1">
+      <div class="prob-num">Problem 1 <span class="lvl lvl-1">L1</span></div>
+      <p class="prob-q">Solve for <strong>all</strong> values of <span class="tex" data-tex="x"><i>x</i></span>: <span class="tex" data-tex="|x + 3| = 7">|<i>x</i> + 3| = 7</span>. Say it in words first: which numbers are exactly 7 units from what center?</p>
+      
+      <textarea class="work-area" style="min-height:50px;" aria-label="Problem 1 work" placeholder="Center = …   Distance = …   x = center ± distance …"></textarea>
+      <div class="answer-box">
+        <label for="ans-m1"><span class="tex" data-tex="x =">x =</span></label>
+        <input id="ans-m1" type="text" autocomplete="off" aria-label="Problem 1 final answer">
+        
+      <span>or</span>
+        <input type="text" autocomplete="off" aria-label="Problem 1 second answer">
+      </div>
+    </article>
+
+    <article class="prob" id="m2">
+      <div class="prob-num">Problem 2 <span class="lvl lvl-2">L2</span></div>
+      <p class="prob-q">Solve <span class="tex" data-tex="|x - 3| &lt; 8">|<i>x</i> − 3| &lt; 8</span>. Write your answer as one fenced inequality, then shade it on the number line.</p>
+      <div class="fig"><svg width="320" height="42" viewBox="0 0 320 42" aria-label="Blank number line from negative 6 to 12 for shading the solution">
+          <line x1="6" y1="18" x2="314" y2="18" stroke="#4b5563" stroke-width="1.6"/>
+          <polygon points="6,18 13,14.5 13,21.5" fill="#4b5563"/><polygon points="314,18 307,14.5 307,21.5" fill="#4b5563"/>
+          <line x1="14.0" y1="14" x2="14.0" y2="22" stroke="#4b5563" stroke-width="1.2"/><text x="14.0" y="35" font-size="9.5" font-weight="700" fill="#374151" text-anchor="middle">−6</text><line x1="29.8" y1="14" x2="29.8" y2="22" stroke="#4b5563" stroke-width="1.2"/><line x1="45.6" y1="14" x2="45.6" y2="22" stroke="#4b5563" stroke-width="1.2"/><line x1="61.4" y1="14" x2="61.4" y2="22" stroke="#4b5563" stroke-width="1.2"/><text x="61.4" y="35" font-size="9.5" font-weight="700" fill="#374151" text-anchor="middle">−3</text><line x1="77.2" y1="14" x2="77.2" y2="22" stroke="#4b5563" stroke-width="1.2"/><line x1="93.0" y1="14" x2="93.0" y2="22" stroke="#4b5563" stroke-width="1.2"/><line x1="108.8" y1="14" x2="108.8" y2="22" stroke="#4b5563" stroke-width="1.2"/><text x="108.8" y="35" font-size="9.5" font-weight="700" fill="#374151" text-anchor="middle">0</text><line x1="124.6" y1="14" x2="124.6" y2="22" stroke="#4b5563" stroke-width="1.2"/><line x1="140.4" y1="14" x2="140.4" y2="22" stroke="#4b5563" stroke-width="1.2"/><line x1="156.2" y1="14" x2="156.2" y2="22" stroke="#4b5563" stroke-width="1.2"/><text x="156.2" y="35" font-size="9.5" font-weight="700" fill="#374151" text-anchor="middle">3</text><line x1="172.0" y1="14" x2="172.0" y2="22" stroke="#4b5563" stroke-width="1.2"/><line x1="187.8" y1="14" x2="187.8" y2="22" stroke="#4b5563" stroke-width="1.2"/><line x1="203.6" y1="14" x2="203.6" y2="22" stroke="#4b5563" stroke-width="1.2"/><text x="203.6" y="35" font-size="9.5" font-weight="700" fill="#374151" text-anchor="middle">6</text><line x1="219.4" y1="14" x2="219.4" y2="22" stroke="#4b5563" stroke-width="1.2"/><line x1="235.2" y1="14" x2="235.2" y2="22" stroke="#4b5563" stroke-width="1.2"/><line x1="251.0" y1="14" x2="251.0" y2="22" stroke="#4b5563" stroke-width="1.2"/><text x="251.0" y="35" font-size="9.5" font-weight="700" fill="#374151" text-anchor="middle">9</text><line x1="266.8" y1="14" x2="266.8" y2="22" stroke="#4b5563" stroke-width="1.2"/><line x1="282.6" y1="14" x2="282.6" y2="22" stroke="#4b5563" stroke-width="1.2"/><line x1="298.4" y1="14" x2="298.4" y2="22" stroke="#4b5563" stroke-width="1.2"/><text x="298.4" y="35" font-size="9.5" font-weight="700" fill="#374151" text-anchor="middle">12</text>
+        </svg></div>
+      <textarea class="work-area" style="min-height:44px;" aria-label="Problem 2 work" placeholder="Center = 3, radius = 8 → … < x < …"></textarea>
+      <div class="answer-box">
+        <label for="ans-m2">Solution =</label>
+        <input id="ans-m2" type="text" autocomplete="off" aria-label="Problem 2 final answer">
+        
+      </div>
+    </article>
+
+    <article class="prob" id="m3">
+      <div class="prob-num">Problem 3 <span class="lvl lvl-3">L3</span></div>
+      <p class="prob-q">Solve <span class="tex" data-tex="|4x + 2| \ge 14">|4<i>x</i> + 2| ≥ 14</span>. Explain in a few words why your two pieces are joined by <strong>“or.”</strong></p>
+      
+      <textarea class="work-area" style="min-height:72px;" aria-label="Problem 3 work" placeholder="4x + 2 ≥ …   or   4x + 2 ≤ …&#10;Solve each piece separately…"></textarea>
+      <div class="answer-box">
+        <label for="ans-m3">Solution =</label>
+        <input id="ans-m3" type="text" autocomplete="off" aria-label="Problem 3 final answer">
+        
+      </div>
+    </article>
+
+    <article class="prob" id="m4">
+      <div class="prob-num">Problem 4 <span class="lvl lvl-3">L3</span></div>
+      <p class="prob-q">Given that <span class="tex" data-tex="|2m - 6| = 10">|2<i>m</i> − 6| = 10</span> and <span class="tex" data-tex="m &lt; 0"><i>m</i> &lt; 0</span>, compare the two quantities. Find <strong>both</strong> roots, then keep only the legal one:</p>
+      <div class="qc-cols">
+        <div class="qc-col"><div class="qc-col-h">Column A</div><div class="qc-col-v"><span class="tex" data-tex="m + 5"><i>m</i> + 5</span></div></div>
+        <div class="qc-col"><div class="qc-col-h">Column B</div><div class="qc-col-v"><span class="tex" data-tex="3">3</span></div></div>
+      </div>
+      <textarea class="work-area" style="min-height:44px;" aria-label="Problem 4 work" placeholder="Root 1 = …   Root 2 = …   Which root obeys m &lt; 0? Column A = …"></textarea>
+      <div class="mc-opts row4">
+        <label class="mc-opt"><input type="radio" name="qc4" value="A"><span class="bubble"></span><span>A</span></label>
+        <label class="mc-opt"><input type="radio" name="qc4" value="B"><span class="bubble"></span><span>B</span></label>
+        <label class="mc-opt"><input type="radio" name="qc4" value="C"><span class="bubble"></span><span>C</span></label>
+        <label class="mc-opt"><input type="radio" name="qc4" value="D"><span class="bubble"></span><span>D</span></label>
+      </div>
+      
+    </article>
+
+  </div>
+
+  <div class="page-foot">
+    <span>2026 Digital ISEE · Upper Level · Targeted Repair</span>
+    <span>Page 1 / 6</span>
+  </div>
+</section>
+
+<!-- PAGE 2 — MATH 5–6 & PART B: SYNONYMS -->
+<section class="sheet page-break" aria-label="Worksheet page 2">
+
+  <div class="prob-grid">
+
+    <article class="prob" id="m5">
+      <div class="prob-num">Problem 5 <span class="lvl lvl-4">L4</span></div>
+      <p class="prob-q">A cereal box passes inspection when its mass <span class="tex" data-tex="m"><i>m</i></span> (in grams) is <strong>within 6 grams</strong> of the 500-gram target. (a) Write an absolute value inequality for passing boxes. (b) How many <strong>whole-gram</strong> masses pass?</p>
+      
+      <textarea class="work-area" style="min-height:72px;" aria-label="Problem 5 work" placeholder="Distance from 500 is at most 6 → |m − 500| … 6&#10;Lowest passing mass = …   Highest = …   Count the posts, not the gaps…"></textarea>
+      <div class="answer-box">
+        <label for="ans-m5a">(a)</label>
+        <input id="ans-m5a" type="text" autocomplete="off" aria-label="Problem 5 inequality answer">
+        
+      </div>
+      <div class="answer-box">
+        <label for="ans-m5b">(b) Count =</label>
+        <input id="ans-m5b" type="text" autocomplete="off" aria-label="Problem 5 count answer">
+        
+      </div>
+    </article>
+
+    <article class="prob" id="m6">
+      <div class="prob-num">Problem 6 <span class="lvl lvl-5">L5</span></div>
+      <p class="prob-q">How many <strong>integers</strong> <span class="tex" data-tex="x"><i>x</i></span> satisfy <span style="white-space:nowrap"><span class="tex" data-tex="3 &lt; |x - 1| \le 8">3 &lt; |<i>x</i> − 1| ≤ 8</span>?</span> Watch both endpoints and both sides of the center.</p>
+      
+      <textarea class="work-area" style="min-height:92px;" aria-label="Problem 6 work" placeholder="Distance from 1 is more than 3 and at most 8…&#10;Right side: x − 1 is between … and …&#10;Left side: x − 1 is between … and …&#10;Count each side, then add."></textarea>
+      <div class="answer-box">
+        <label for="ans-m6">Count =</label>
+        <input id="ans-m6" type="text" autocomplete="off" aria-label="Problem 6 final answer">
+        
+      </div>
+    </article>
+
+  </div>
+
+  <hr class="divider">
+
+  <div class="section-hd">
+    <h2>Part B — Section 1: Verbal Reasoning (Synonyms)</h2>
+    <span class="badge badge-purple">6 Questions · <button type="button" class="section-timer" data-seconds="180" aria-label="Part B timer, click to start or pause" aria-pressed="false">03:00</button></span>
+  </div>
+  <p class="instr">Real Section 1 pace is 40 questions in 20 minutes (about 30 seconds each). Label the target’s charge and job <strong>before</strong> you scan the choices. A choice with the wrong charge is out. If nothing clicks in 15 seconds, guess and move.</p>
+
+  <div class="formula-strip">
+    <span class="fs-label">Verbal Engine</span>
+    <span class="fml">Root → Charge → Job → Eliminate</span>
+    <span class="fml">Wrong charge = out</span>
+    <span class="fml">Near-miss test: plug your pick into a sentence built for the target</span>
+  </div>
+
+  <article class="mc-q" id="v1">
+    <div class="mc-q-text"><span class="qnum">Q1.</span> <strong>TRIVIAL</strong> most nearly means: <span class="lvl lvl-1">L1</span></div>
+    <label class="pred-row">Charge (+ / − / 0) and job: <input type="text" aria-label="Q1 prediction" placeholder="Does it lift a thing up or shrink it down?"></label>
+    <div class="mc-opts row4 words">
+      <label class="mc-opt"><input type="radio" name="vq1" value="A"><span class="bubble"></span><span>A) complicated</span></label>
+      <label class="mc-opt"><input type="radio" name="vq1" value="B"><span class="bubble"></span><span>B) unimportant</span></label>
+      <label class="mc-opt"><input type="radio" name="vq1" value="C"><span class="bubble"></span><span>C) amusing</span></label>
+      <label class="mc-opt"><input type="radio" name="vq1" value="D"><span class="bubble"></span><span>D) concealed</span></label>
+    </div>
+  </article>
+  <article class="mc-q" id="v2">
+    <div class="mc-q-text"><span class="qnum">Q2.</span> <strong>CANDID</strong> most nearly means: <span class="lvl lvl-2">L2</span></div>
+    <label class="pred-row">Charge (+ / − / 0) and job: <input type="text" aria-label="Q2 prediction" placeholder="Which neighbor has the right feeling but the wrong job?"></label>
+    <div class="mc-opts row4 words">
+      <label class="mc-opt"><input type="radio" name="vq2" value="A"><span class="bubble"></span><span>A) polite</span></label>
+      <label class="mc-opt"><input type="radio" name="vq2" value="B"><span class="bubble"></span><span>B) talkative</span></label>
+      <label class="mc-opt"><input type="radio" name="vq2" value="C"><span class="bubble"></span><span>C) frank</span></label>
+      <label class="mc-opt"><input type="radio" name="vq2" value="D"><span class="bubble"></span><span>D) timid</span></label>
+    </div>
+  </article>
+  <article class="mc-q" id="v3">
+    <div class="mc-q-text"><span class="qnum">Q3.</span> <strong>GREGARIOUS</strong> most nearly means: <span class="lvl lvl-3">L3</span></div>
+    <label class="pred-row">Root check (<span class="tex" data-tex="\text{greg-} = \text{flock}">greg- = flock</span>): <input type="text" aria-label="Q3 prediction" placeholder="Slice the root, then assign charge and job…"></label>
+    <div class="mc-opts row4 words">
+      <label class="mc-opt"><input type="radio" name="vq3" value="A"><span class="bubble"></span><span>A) sociable</span></label>
+      <label class="mc-opt"><input type="radio" name="vq3" value="B"><span class="bubble"></span><span>B) boastful</span></label>
+      <label class="mc-opt"><input type="radio" name="vq3" value="C"><span class="bubble"></span><span>C) greedy</span></label>
+      <label class="mc-opt"><input type="radio" name="vq3" value="D"><span class="bubble"></span><span>D) rowdy</span></label>
+    </div>
+  </article>
+  <article class="mc-q" id="v4">
+    <div class="mc-q-text"><span class="qnum">Q4.</span> <strong>LUCID</strong> most nearly means: <span class="lvl lvl-3">L3</span></div>
+    <label class="pred-row">Root check (<span class="tex" data-tex="\text{luc-} = \text{light}">luc- = light</span>): <input type="text" aria-label="Q4 prediction" placeholder="Beware the literal root echo…"></label>
+    <div class="mc-opts row4 words">
+      <label class="mc-opt"><input type="radio" name="vq4" value="A"><span class="bubble"></span><span>A) glowing</span></label>
+      <label class="mc-opt"><input type="radio" name="vq4" value="B"><span class="bubble"></span><span>B) elegant</span></label>
+      <label class="mc-opt"><input type="radio" name="vq4" value="C"><span class="bubble"></span><span>C) forceful</span></label>
+      <label class="mc-opt"><input type="radio" name="vq4" value="D"><span class="bubble"></span><span>D) clear</span></label>
+    </div>
+  </article>
+  <article class="mc-q" id="v5">
+    <div class="mc-q-text"><span class="qnum">Q5.</span> <strong>CAPRICIOUS</strong> most nearly means: <span class="lvl lvl-4">L4</span></div>
+    <label class="pred-row">Charge (+ / − / 0) and job: <input type="text" aria-label="Q5 prediction" placeholder="Is it about behavior, money, or mood?"></label>
+    <div class="mc-opts row4 words">
+      <label class="mc-opt"><input type="radio" name="vq5" value="A"><span class="bubble"></span><span>A) cunning</span></label>
+      <label class="mc-opt"><input type="radio" name="vq5" value="B"><span class="bubble"></span><span>B) unpredictable</span></label>
+      <label class="mc-opt"><input type="radio" name="vq5" value="C"><span class="bubble"></span><span>C) wasteful</span></label>
+      <label class="mc-opt"><input type="radio" name="vq5" value="D"><span class="bubble"></span><span>D) fearless</span></label>
+    </div>
+  </article>
+  <article class="mc-q" id="v6">
+    <div class="mc-q-text"><span class="qnum">Q6.</span> <strong>PERFUNCTORY</strong> most nearly means: <span class="lvl lvl-5">L5</span></div>
+    <label class="pred-row">Root check (<span class="tex" data-tex="\text{per-} + \text{funct-}">per- + funct-</span>): <input type="text" aria-label="Q6 prediction" placeholder="Done through … but with how much care?"></label>
+    <div class="mc-opts row4 words">
+      <label class="mc-opt"><input type="radio" name="vq6" value="A"><span class="bubble"></span><span>A) halfhearted</span></label>
+      <label class="mc-opt"><input type="radio" name="vq6" value="B"><span class="bubble"></span><span>B) courteous</span></label>
+      <label class="mc-opt"><input type="radio" name="vq6" value="C"><span class="bubble"></span><span>C) exhaustive</span></label>
+      <label class="mc-opt"><input type="radio" name="vq6" value="D"><span class="bubble"></span><span>D) unavoidable</span></label>
+    </div>
+  </article>
+
+  <div class="page-foot">
+    <span>2026 Digital ISEE · Upper Level · Targeted Repair</span>
+    <span>Page 2 / 6</span>
+  </div>
+</section>
+
+<!-- PAGE 3 — PART C: SENTENCE COMPLETIONS -->
+<section class="sheet page-break" aria-label="Worksheet page 3">
+
+  <div class="section-hd">
+    <h2>Part C — Section 1: Verbal Reasoning (Sentence Completions)</h2>
+    <span class="badge badge-purple">6 Questions · <button type="button" class="section-timer" data-seconds="240" aria-label="Part C timer, click to start or pause" aria-pressed="false">04:00</button></span>
+  </div>
+  <p class="instr">Circle the pivot word, then predict each blank in your own words before you read the choices. On two-blank items, mine the clue for one blank first, then test <strong>every</strong> pair on <strong>both</strong> locks and reread the finished sentence before you click.</p>
+
+  <div class="formula-strip">
+    <span class="fs-label">Pivot Signs</span>
+    <span class="fml">Although · unlike · far from · rather than · yet → U-turn (blanks oppose)</span>
+    <span class="fml">Because · so · therefore → straight ahead (blanks agree)</span>
+    <span class="fml">A pair must open both locks</span>
+  </div>
+
+  <article class="mc-q" id="v7">
+    <div class="mc-q-text"><span class="qnum">Q7.</span> <span class="sc-text">Because the museum’s oldest manuscripts had become so _____ , curators allowed visitors to view them only behind sealed glass.</span> <span class="lvl lvl-1">L1</span></div>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="vq7" value="A"><span class="bubble"></span><span>A) abundant</span></label>
+      <label class="mc-opt"><input type="radio" name="vq7" value="B"><span class="bubble"></span><span>B) fragile</span></label>
+      <label class="mc-opt"><input type="radio" name="vq7" value="C"><span class="bubble"></span><span>C) ordinary</span></label>
+      <label class="mc-opt"><input type="radio" name="vq7" value="D"><span class="bubble"></span><span>D) humorous</span></label>
+    </div>
+  </article>
+  <article class="mc-q" id="v8">
+    <div class="mc-q-text"><span class="qnum">Q8.</span> <span class="sc-text">The hikers’ route looked _____ on the map, but the steep, boulder-strewn trail proved far more demanding than they had expected.</span> <span class="lvl lvl-2">L2</span></div>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="vq8" value="A"><span class="bubble"></span><span>A) treacherous</span></label>
+      <label class="mc-opt"><input type="radio" name="vq8" value="B"><span class="bubble"></span><span>B) obscure</span></label>
+      <label class="mc-opt"><input type="radio" name="vq8" value="C"><span class="bubble"></span><span>C) scenic</span></label>
+      <label class="mc-opt"><input type="radio" name="vq8" value="D"><span class="bubble"></span><span>D) manageable</span></label>
+    </div>
+  </article>
+  <article class="mc-q" id="v9">
+    <div class="mc-q-text"><span class="qnum">Q9.</span> <span class="sc-text">Rather than _____ the volunteers with lengthy instructions, the coordinator gave a _____ briefing that fit on a single index card.</span> <span class="lvl lvl-3">L3</span></div>
+    <label class="pred-row">Pivot word + clue: <input type="text" aria-label="Q9 pivot and clue" placeholder="Circle the pivot; which way does it turn?"></label>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="vq9" value="A"><span class="bubble"></span><span>A) overwhelm … succinct</span></label>
+      <label class="mc-opt"><input type="radio" name="vq9" value="B"><span class="bubble"></span><span>B) assist … thorough</span></label>
+      <label class="mc-opt"><input type="radio" name="vq9" value="C"><span class="bubble"></span><span>C) inspire … rambling</span></label>
+      <label class="mc-opt"><input type="radio" name="vq9" value="D"><span class="bubble"></span><span>D) overwhelm … elaborate</span></label>
+    </div>
+  </article>
+  <article class="mc-q" id="v10">
+    <div class="mc-q-text"><span class="qnum">Q10.</span> <span class="sc-text">Unlike her _____ brother, who weighed every decision for days, Mara was _____, often committing to a plan within minutes.</span> <span class="lvl lvl-3">L3</span></div>
+    <label class="pred-row">Pivot word + clue: <input type="text" aria-label="Q10 pivot and clue" placeholder="Circle the pivot; which way does it turn?"></label>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="vq10" value="A"><span class="bubble"></span><span>A) impulsive … deliberate</span></label>
+      <label class="mc-opt"><input type="radio" name="vq10" value="B"><span class="bubble"></span><span>B) cautious … impulsive</span></label>
+      <label class="mc-opt"><input type="radio" name="vq10" value="C"><span class="bubble"></span><span>C) generous … frugal</span></label>
+      <label class="mc-opt"><input type="radio" name="vq10" value="D"><span class="bubble"></span><span>D) reckless … rash</span></label>
+    </div>
+  </article>
+  <article class="mc-q" id="v11">
+    <div class="mc-q-text"><span class="qnum">Q11.</span> <span class="sc-text">Critics had dismissed the memoir as _____, yet readers found it remarkably _____, with every claim backed by letters and public records.</span> <span class="lvl lvl-4">L4</span></div>
+    <label class="pred-row">Pivot word + clue: <input type="text" aria-label="Q11 pivot and clue" placeholder="Mine the clue for blank 2 first…"></label>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="vq11" value="A"><span class="bubble"></span><span>A) meticulous … speculative</span></label>
+      <label class="mc-opt"><input type="radio" name="vq11" value="B"><span class="bubble"></span><span>B) dependable … trustworthy</span></label>
+      <label class="mc-opt"><input type="radio" name="vq11" value="C"><span class="bubble"></span><span>C) fanciful … credible</span></label>
+      <label class="mc-opt"><input type="radio" name="vq11" value="D"><span class="bubble"></span><span>D) fanciful … imaginative</span></label>
+    </div>
+  </article>
+  <article class="mc-q" id="v12">
+    <div class="mc-q-text"><span class="qnum">Q12.</span> <span class="sc-text">The senator’s reply was a masterpiece of _____: she spoke for ten minutes yet never committed herself to a position, leaving reporters to _____ what she actually believed.</span> <span class="lvl lvl-5">L5</span></div>
+    <label class="pred-row">Pivot word + clue: <input type="text" aria-label="Q12 pivot and clue" placeholder="What does the colon define? Test both locks…"></label>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="vq12" value="A"><span class="bubble"></span><span>A) candor … ignore</span></label>
+      <label class="mc-opt"><input type="radio" name="vq12" value="B"><span class="bubble"></span><span>B) brevity … announce</span></label>
+      <label class="mc-opt"><input type="radio" name="vq12" value="C"><span class="bubble"></span><span>C) clarity … decipher</span></label>
+      <label class="mc-opt"><input type="radio" name="vq12" value="D"><span class="bubble"></span><span>D) evasion … infer</span></label>
+    </div>
+  </article>
+
+  <div class="page-foot">
+    <span>2026 Digital ISEE · Upper Level · Targeted Repair</span>
+    <span>Page 3 / 6</span>
+  </div>
+</section>
+
+<!-- PAGE 4 — PART D: READING PASSAGE 1 -->
+<section class="sheet page-break" aria-label="Worksheet page 4">
+
+  <div class="section-hd">
+    <h2>Part D — Section 3: Reading Comprehension, Passage 1</h2>
+    <span class="badge badge-blue">6 Questions · <button type="button" class="section-timer" data-seconds="390" aria-label="Part D timer, click to start or pause" aria-pressed="false">06:30</button></span>
+  </div>
+  <p class="instr">Rung: 6:30 for the passage and all six questions. Mark only three things: the problem, what the change does, and the author’s final “not X, but Y” claim. At about 60 seconds on any question, mark, guess, move, and return.</p>
+
+  <div class="annotation-toolbar">
+  <span class="annot-label">Tool:</span>
+  <button class="annot-btn active" data-tool="highlight">&#x1F58A; Highlight</button>
+  <button class="annot-btn" data-tool="underline">U&#x332; Underline</button>
+  <button class="annot-btn" data-tool="outline">&#9634; Outline</button>
+  <button class="annot-btn" data-tool="note">&#128204; Note</button>
+  <div class="annot-sep"></div>
+  <span class="annot-label">Color:</span>
+  <div class="annot-color-row">
+    <div class="annot-color-swatch active" style="background:#fef08a;" data-color="#fef08a" title="Yellow"></div>
+    <div class="annot-color-swatch" style="background:#86efac;" data-color="#86efac" title="Green"></div>
+    <div class="annot-color-swatch" style="background:#93c5fd;" data-color="#93c5fd" title="Blue"></div>
+    <div class="annot-color-swatch" style="background:#fca5a5;" data-color="#fca5a5" title="Pink"></div>
+    <div class="annot-color-swatch" style="background:#c4b5fd;" data-color="#c4b5fd" title="Purple"></div>
+  </div>
+  <button class="clear-annotations-btn">&#10005; Clear</button>
+</div>
+<div class="passage-box">
+    <div class="passage-title">Letting the River Run</div>
+    <div class="passage-text">
+      <p><span class="para-lbl">[¶1]</span> For nearly a century, the dam at Harlow Falls held back the river that winds through the valley, creating a still, green reservoir where families fished on summer weekends. The dam had been built to power a sawmill, <span class="sw">but</span> the mill closed in the 1950s, and the concrete wall remained long after anyone needed it. <span class="sw">Meanwhile</span>, the salmon that once swam upstream each autumn to lay their eggs in the river’s gravel beds found their path blocked, and their numbers dwindled to a trickle.</p>
+      <p><span class="para-lbl">[¶2]</span> In 2019, after years of debate, the county voted to remove the dam. Crews took it apart section by section over two summers, and as the reservoir drained, the river began to cut a new channel through the thick silt that had collected behind the wall. Within a few seasons, the current had carried the fine mud downstream and uncovered clean gravel, exactly the kind of bed that spawning salmon require. Biologists counting fish below the old dam recorded the first returning salmon within a year of the demolition, and the count has risen modestly each autumn since.</p>
+      <p><span class="para-lbl">[¶3]</span> The decision was <span class="sw">far from</span> unanimous. Some residents argued that the reservoir had been the heart of the community, and that the river would now be too shallow for boats and too muddy for fishing. Others worried that the exposed silt would harm water quality for the first few years. Supporters of removal acknowledged these costs <span class="sw">but</span> replied that a living river would eventually draw more visitors than a still pond ever had, and that the silt, though unsightly, was temporary.</p>
+      <p><span class="para-lbl">[¶4]</span> Ecologists caution that recovery will be slow; a healthy salmon run may take a generation to rebuild. <span class="sw">Yet</span> the people who walk the new riverbank each autumn are watching more than fish. They are learning to see the river <span class="sw">not</span> as a fixed feature to be managed like a pond, <span class="sw">but</span> as a moving system that mends itself when given room. That change in outlook may outlast any single season’s count.</p>
+    </div>
+    <div class="map-strip" aria-label="Four-word paragraph blueprint">
+      <label class="map-cell">¶1: <input type="text" placeholder="4-word job…" aria-label="Passage 1 paragraph 1 job"></label>
+      <label class="map-cell">¶2: <input type="text" placeholder="4-word job…" aria-label="Passage 1 paragraph 2 job"></label>
+      <label class="map-cell">¶3: <input type="text" placeholder="4-word job…" aria-label="Passage 1 paragraph 3 job"></label>
+      <label class="map-cell">¶4: <input type="text" placeholder="4-word job…" aria-label="Passage 1 paragraph 4 job"></label>
+    </div>
+  </div>
+
+  <article class="mc-q" id="r13">
+    <div class="mc-q-text"><span class="qnum">Q13.</span> According to [¶1], why did the number of salmon dwindle? <span class="lvl lvl-1">L1</span></div>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="rq13" value="A"><span class="bubble"></span><span>A) The reservoir behind the dam grew too warm for eggs to hatch properly.</span></label>
+      <label class="mc-opt"><input type="radio" name="rq13" value="B"><span class="bubble"></span><span>B) The dam blocked their path upstream to the spawning beds.</span></label>
+      <label class="mc-opt"><input type="radio" name="rq13" value="C"><span class="bubble"></span><span>C) Families fishing on summer weekends caught too many each year.</span></label>
+      <label class="mc-opt"><input type="radio" name="rq13" value="D"><span class="bubble"></span><span>D) Waste from the sawmill poisoned the river water.</span></label>
+    </div>
+  </article>
+  <article class="mc-q" id="r14">
+    <div class="mc-q-text"><span class="qnum">Q14.</span> Why does the author include the residents’ objections in [¶3]? <span class="lvl lvl-2">L2</span></div>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="rq14" value="A"><span class="bubble"></span><span>A) To prove that the county ignored the advice of local biologists</span></label>
+      <label class="mc-opt"><input type="radio" name="rq14" value="B"><span class="bubble"></span><span>B) To suggest that the reservoir should be rebuilt as soon as possible</span></label>
+      <label class="mc-opt"><input type="radio" name="rq14" value="C"><span class="bubble"></span><span>C) To acknowledge that removal carried real costs for some residents</span></label>
+      <label class="mc-opt"><input type="radio" name="rq14" value="D"><span class="bubble"></span><span>D) To explain why the sawmill had closed during the 1950s</span></label>
+    </div>
+  </article>
+  <article class="mc-q" id="r15">
+    <div class="mc-q-text"><span class="qnum">Q15.</span> As used in [¶2], “channel” most nearly means: <span class="lvl lvl-3">L3</span></div>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="rq15" value="A"><span class="bubble"></span><span>A) a path through which water flows</span></label>
+      <label class="mc-opt"><input type="radio" name="rq15" value="B"><span class="bubble"></span><span>B) a television station</span></label>
+      <label class="mc-opt"><input type="radio" name="rq15" value="C"><span class="bubble"></span><span>C) a means of communication</span></label>
+      <label class="mc-opt"><input type="radio" name="rq15" value="D"><span class="bubble"></span><span>D) a deep strait between two landmasses</span></label>
+    </div>
+  </article>
+  <article class="mc-q" id="r16">
+    <div class="mc-q-text"><span class="qnum">Q16.</span> Each of the following is given in [¶3] as a concern about removing the dam <strong>EXCEPT</strong>: <span class="lvl lvl-3">L3</span></div>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="rq16" value="A"><span class="bubble"></span><span>A) The river might become too shallow for boats.</span></label>
+      <label class="mc-opt"><input type="radio" name="rq16" value="B"><span class="bubble"></span><span>B) Muddy water might make fishing difficult.</span></label>
+      <label class="mc-opt"><input type="radio" name="rq16" value="C"><span class="bubble"></span><span>C) Exposed silt might harm water quality for a few years.</span></label>
+      <label class="mc-opt"><input type="radio" name="rq16" value="D"><span class="bubble"></span><span>D) Demolition might cost more than the county had budgeted.</span></label>
+    </div>
+  </article>
+  <article class="mc-q" id="r17">
+    <div class="mc-q-text"><span class="qnum">Q17.</span> The passage suggests that salmon returned to Harlow Falls mainly because removing the dam: <span class="lvl lvl-4">L4</span></div>
+    <label class="pred-row">Two lines in, one conclusion out: <input type="text" aria-label="Q17 two-line proof" placeholder="¶ __ line + ¶ __ line = …"></label>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="rq17" value="A"><span class="bubble"></span><span>A) lowered the river’s temperature enough to trigger spawning</span></label>
+      <label class="mc-opt"><input type="radio" name="rq17" value="B"><span class="bubble"></span><span>B) reopened their migration route and uncovered clean spawning gravel</span></label>
+      <label class="mc-opt"><input type="radio" name="rq17" value="C"><span class="bubble"></span><span>C) allowed hatchery workers to restock the upper river</span></label>
+      <label class="mc-opt"><input type="radio" name="rq17" value="D"><span class="bubble"></span><span>D) ended the fishing that had once thinned the salmon population</span></label>
+    </div>
+  </article>
+  <article class="mc-q" id="r18">
+    <div class="mc-q-text"><span class="qnum">Q18.</span> Which statement best expresses the main idea of the passage? <span class="lvl lvl-5">L5</span></div>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="rq18" value="A"><span class="bubble"></span><span>A) Removing an unused dam is helping a river recover and salmon return, a gradual and contested change that may also reshape how residents see the river.</span></label>
+      <label class="mc-opt"><input type="radio" name="rq18" value="B"><span class="bubble"></span><span>B) Dams should be removed from every river that salmon use, because reservoirs offer communities little value.</span></label>
+      <label class="mc-opt"><input type="radio" name="rq18" value="C"><span class="bubble"></span><span>C) The decision to remove the Harlow Falls dam was reversed after residents objected to the muddy water.</span></label>
+      <label class="mc-opt"><input type="radio" name="rq18" value="D"><span class="bubble"></span><span>D) Biologists and residents agree that the salmon run will return to its former size within a few years.</span></label>
+    </div>
+  </article>
+
+  <div class="page-foot">
+    <span>2026 Digital ISEE · Upper Level · Targeted Repair</span>
+    <span>Page 4 / 6</span>
+  </div>
+</section>
+
+<!-- PAGE 5 — PART E: READING PASSAGE 2 -->
+<section class="sheet page-break" aria-label="Worksheet page 5">
+
+  <div class="section-hd">
+    <h2>Part E — Section 3: Reading Comprehension, Passage 2</h2>
+    <span class="badge badge-green">6 Questions · <button type="button" class="section-timer" data-seconds="390" aria-label="Part E timer, click to start or pause" aria-pressed="false">06:30</button></span>
+  </div>
+  <p class="instr">Rung: 6:30 for the passage and all six questions. Mark only three things: what Lucía must do, what changes once she begins, and the turn in the last paragraph. Question 20 is built to tempt you with a word’s everyday meaning; at about 60 seconds, mark it, guess, move, and come back last.</p>
+
+  <div class="annotation-toolbar">
+  <span class="annot-label">Tool:</span>
+  <button class="annot-btn active" data-tool="highlight">&#x1F58A; Highlight</button>
+  <button class="annot-btn" data-tool="underline">U&#x332; Underline</button>
+  <button class="annot-btn" data-tool="outline">&#9634; Outline</button>
+  <button class="annot-btn" data-tool="note">&#128204; Note</button>
+  <div class="annot-sep"></div>
+  <span class="annot-label">Color:</span>
+  <div class="annot-color-row">
+    <div class="annot-color-swatch active" style="background:#fef08a;" data-color="#fef08a" title="Yellow"></div>
+    <div class="annot-color-swatch" style="background:#86efac;" data-color="#86efac" title="Green"></div>
+    <div class="annot-color-swatch" style="background:#93c5fd;" data-color="#93c5fd" title="Blue"></div>
+    <div class="annot-color-swatch" style="background:#fca5a5;" data-color="#fca5a5" title="Pink"></div>
+    <div class="annot-color-swatch" style="background:#c4b5fd;" data-color="#c4b5fd" title="Purple"></div>
+  </div>
+  <button class="clear-annotations-btn">&#10005; Clear</button>
+</div>
+<div class="passage-box">
+    <div class="passage-title">The Hum of the Hive</div>
+    <div class="passage-text">
+      <p><span class="para-lbl">[¶1]</span> Every April, Lucía’s great-uncle Anselmo opened the hives the same way: slowly, bare-handed, humming a tune so low it seemed to rise from the boxes themselves. For six summers Lucía had watched from the porch, certain that bees were creatures to be feared and that his calm was a gift that came with age, like reading glasses or a favorite chair.</p>
+      <p><span class="para-lbl">[¶2]</span> This April, <span class="sw">however</span>, Anselmo lay in the hospital with a broken hip, and the hives could not wait. Lucía pulled on the stiff leather gloves that had hung unused by the back door for as long as she could remember, which swallowed her hands to the elbow, and walked down the garden path with the veil flapping against her cheeks. At the first hive her pulse hammered. She lifted the lid, and the hum rose around her like a crowd that had just noticed a stranger enter the room.</p>
+      <p><span class="para-lbl">[¶3]</span> She remembered then that he never hurried and never swatted. Setting the lid on the grass, she let out a long breath and began to hum, badly at first, then more steadily. The hive’s sound did not change, <span class="sw">but</span> her hands did; they stopped shaking. By the time she slid a frame from the box and held it to the light, heavy and amber and crawling with workers, she was watching the bees’ slow work instead of listening to her own fear. By the third hive, she had tugged off the gloves, which lay forgotten in the grass.</p>
+      <p><span class="para-lbl">[¶4]</span> That evening she phoned the hospital to report that all four hives were thriving. “Did you wear the gloves?” her great-uncle asked. “Until the third hive,” she admitted, bracing for a lecture. <span class="sw">Instead</span> he laughed, a dry crackle on the line. “I wore them for my first three summers,” he said. Lucía looked out at the hives, quiet in the dusk, and understood that his calm had never been a gift reserved for the old. It was a habit, and habits, unlike gifts, could be borrowed until they became one’s own.</p>
+    </div>
+    <div class="map-strip" aria-label="Four-word paragraph blueprint">
+      <label class="map-cell">¶1: <input type="text" placeholder="4-word job…" aria-label="Passage 2 paragraph 1 job"></label>
+      <label class="map-cell">¶2: <input type="text" placeholder="4-word job…" aria-label="Passage 2 paragraph 2 job"></label>
+      <label class="map-cell">¶3: <input type="text" placeholder="4-word job…" aria-label="Passage 2 paragraph 3 job"></label>
+      <label class="map-cell">¶4: <input type="text" placeholder="4-word job…" aria-label="Passage 2 paragraph 4 job"></label>
+    </div>
+  </div>
+
+  <article class="mc-q" id="r19">
+    <div class="mc-q-text"><span class="qnum">Q19.</span> According to [¶2], why does Lucía open the hives this April? <span class="lvl lvl-1">L1</span></div>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="rq19" value="A"><span class="bubble"></span><span>A) She wants to prove to her great-uncle that she is no longer afraid.</span></label>
+      <label class="mc-opt"><input type="radio" name="rq19" value="B"><span class="bubble"></span><span>B) A beekeeping inspector has scheduled a visit to the farm.</span></label>
+      <label class="mc-opt"><input type="radio" name="rq19" value="C"><span class="bubble"></span><span>C) Her great-uncle is in the hospital, and the hives need attention.</span></label>
+      <label class="mc-opt"><input type="radio" name="rq19" value="D"><span class="bubble"></span><span>D) The bees have begun to swarm toward the house.</span></label>
+    </div>
+  </article>
+  <article class="mc-q" id="r20">
+    <div class="mc-q-text"><span class="qnum">Q20.</span> As used in [¶3], “frame” most nearly means: <span class="lvl lvl-3">L3</span></div>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="rq20" value="A"><span class="bubble"></span><span>A) a border surrounding a picture</span></label>
+      <label class="mc-opt"><input type="radio" name="rq20" value="B"><span class="bubble"></span><span>B) a removable rectangle that holds the bees’ honeycomb</span></label>
+      <label class="mc-opt"><input type="radio" name="rq20" value="C"><span class="bubble"></span><span>C) the structure of a person’s body</span></label>
+      <label class="mc-opt"><input type="radio" name="rq20" value="D"><span class="bubble"></span><span>D) a way of presenting an issue</span></label>
+    </div>
+  </article>
+  <article class="mc-q" id="r21">
+    <div class="mc-q-text"><span class="qnum">Q21.</span> Why does the author include the detail that Lucía began to hum “badly at first”? <span class="lvl lvl-3">L3</span></div>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="rq21" value="A"><span class="bubble"></span><span>A) To show that she is imitating her great-uncle before mastering his skill</span></label>
+      <label class="mc-opt"><input type="radio" name="rq21" value="B"><span class="bubble"></span><span>B) To suggest that the sound she made disturbed the bees nearby</span></label>
+      <label class="mc-opt"><input type="radio" name="rq21" value="C"><span class="bubble"></span><span>C) To explain why her hands were still shaking at the first hive</span></label>
+      <label class="mc-opt"><input type="radio" name="rq21" value="D"><span class="bubble"></span><span>D) To criticize her for not preparing carefully in advance</span></label>
+    </div>
+  </article>
+  <article class="mc-q" id="r22">
+    <div class="mc-q-text"><span class="qnum">Q22.</span> Anselmo’s remark, “I wore them for my first three summers,” most strongly suggests that he: <span class="lvl lvl-4">L4</span></div>
+    <label class="pred-row">Two lines in, one conclusion out: <input type="text" aria-label="Q22 two-line proof" placeholder="¶ __ line + ¶ __ line = …"></label>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="rq22" value="A"><span class="bubble"></span><span>A) disapproves of Lucía’s choice to wear gloves</span></label>
+      <label class="mc-opt"><input type="radio" name="rq22" value="B"><span class="bubble"></span><span>B) wants the gloves returned to the back door</span></label>
+      <label class="mc-opt"><input type="radio" name="rq22" value="C"><span class="bubble"></span><span>C) no longer enjoys keeping bees</span></label>
+      <label class="mc-opt"><input type="radio" name="rq22" value="D"><span class="bubble"></span><span>D) once felt the same nervousness that Lucía felt</span></label>
+    </div>
+  </article>
+  <article class="mc-q" id="r23">
+    <div class="mc-q-text"><span class="qnum">Q23.</span> Which phrase best describes the change in Lucía’s state of mind from [¶2] to [¶3]? <span class="lvl lvl-3">L3</span></div>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="rq23" value="A"><span class="bubble"></span><span>A) quiet pride to open embarrassment</span></label>
+      <label class="mc-opt"><input type="radio" name="rq23" value="B"><span class="bubble"></span><span>B) frightened tension to focused calm</span></label>
+      <label class="mc-opt"><input type="radio" name="rq23" value="C"><span class="bubble"></span><span>C) grudging duty to eager curiosity</span></label>
+      <label class="mc-opt"><input type="radio" name="rq23" value="D"><span class="bubble"></span><span>D) playful curiosity to deep worry</span></label>
+    </div>
+  </article>
+  <article class="mc-q" id="r24">
+    <div class="mc-q-text"><span class="qnum">Q24.</span> Which statement best expresses the central idea of the passage? <span class="lvl lvl-5">L5</span></div>
+    <div class="mc-opts">
+      <label class="mc-opt"><input type="radio" name="rq24" value="A"><span class="bubble"></span><span>A) Beekeeping is too dangerous for young people to attempt without protective equipment.</span></label>
+      <label class="mc-opt"><input type="radio" name="rq24" value="B"><span class="bubble"></span><span>B) Older relatives should avoid handing difficult chores to children.</span></label>
+      <label class="mc-opt"><input type="radio" name="rq24" value="C"><span class="bubble"></span><span>C) Calm in the face of fear can be a learned habit rather than a trait a person is born with.</span></label>
+      <label class="mc-opt"><input type="radio" name="rq24" value="D"><span class="bubble"></span><span>D) A person’s skill with animals depends mostly on how many years they have spent near them.</span></label>
+    </div>
+  </article>
+
+  <div class="page-foot">
+    <span>2026 Digital ISEE · Upper Level · Targeted Repair</span>
+    <span>Page 5 / 6</span>
+  </div>
+</section>
+
+<!-- PAGE 6 — ERROR LOG & REFLECTION -->
+<section class="sheet page-break" aria-label="Worksheet page 6">
+
+  <div class="section-hd">
+    <h2>Part F — Error Log</h2>
+    <span class="badge badge-coral">Required · Every Missed Problem</span>
+  </div>
+  <p class="instr">For every problem you missed, fill in a row honestly so we can separate quick Digital ISEE format adjustments from genuine Upper-Level gaps in session.</p>
+
+  <div class="error-log">
+    <h3>My Errors This Week</h3>
+    <div class="error-type-pills">
+      <span style="font-weight:700;color:#92400e;margin-right:0.25rem;">Label each error:</span>
+      <span class="pill pill-cg">Content Gap — I didn't know how to do this</span>
+      <span class="pill pill-ce">Careless Error — I knew it but made a mistake</span>
+      <span class="pill pill-ru">Rushing — I didn't read carefully enough</span>
+    </div>
+    <table class="error-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Problem</th>
+          <th>What I Did Wrong</th>
+          <th>Error Type</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td contenteditable="true" role="textbox" aria-label="Error row 1 problem" style="outline:none;">&nbsp;</td><td contenteditable="true" role="textbox" aria-label="Error row 1 what went wrong" style="outline:none;">&nbsp;</td><td contenteditable="true" role="textbox" aria-label="Error row 1 error type" style="outline:none;">&nbsp;</td></tr>
+        <tr><td>2</td><td contenteditable="true" role="textbox" aria-label="Error row 2 problem" style="outline:none;">&nbsp;</td><td contenteditable="true" role="textbox" aria-label="Error row 2 what went wrong" style="outline:none;">&nbsp;</td><td contenteditable="true" role="textbox" aria-label="Error row 2 error type" style="outline:none;">&nbsp;</td></tr>
+        <tr><td>3</td><td contenteditable="true" role="textbox" aria-label="Error row 3 problem" style="outline:none;">&nbsp;</td><td contenteditable="true" role="textbox" aria-label="Error row 3 what went wrong" style="outline:none;">&nbsp;</td><td contenteditable="true" role="textbox" aria-label="Error row 3 error type" style="outline:none;">&nbsp;</td></tr>
+        <tr><td>4</td><td contenteditable="true" role="textbox" aria-label="Error row 4 problem" style="outline:none;">&nbsp;</td><td contenteditable="true" role="textbox" aria-label="Error row 4 what went wrong" style="outline:none;">&nbsp;</td><td contenteditable="true" role="textbox" aria-label="Error row 4 error type" style="outline:none;">&nbsp;</td></tr>
+        <tr><td>5</td><td contenteditable="true" role="textbox" aria-label="Error row 5 problem" style="outline:none;">&nbsp;</td><td contenteditable="true" role="textbox" aria-label="Error row 5 what went wrong" style="outline:none;">&nbsp;</td><td contenteditable="true" role="textbox" aria-label="Error row 5 error type" style="outline:none;">&nbsp;</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="reflect-box">
+    <h3>Weekly Reflection (2–3 sentences)</h3>
+    <p style="font-size:var(--text-xs);color:var(--slate);font-weight:600;margin-bottom:0.42rem;">After reviewing your work, complete these sentences before your full-length home diagnostic:</p>
+    <div class="reflect-lines">
+      <label class="reflect-line">My biggest Math, Verbal, or Reading mistake this week was <input type="text" aria-label="Biggest mistake" placeholder="…"></label>
+      <label class="reflect-line">I made this error because it was a <input type="text" aria-label="Error category" placeholder="…"> (Content Gap / Careless / Rushing)</label>
+      <label class="reflect-line">At about 60 seconds on a stalled question I will <input type="text" aria-label="Navigation commitment" placeholder="…"></label>
+      <label class="reflect-line">I will return to that question when <input type="text" aria-label="Return commitment" placeholder="…"></label>
+      <label class="reflect-line">I know the answer is <input type="text" aria-label="Evidence answer" placeholder="…" style="max-width:150px;min-width:90px;"> because line / ¶ <input type="text" aria-label="Evidence line" placeholder="…" style="max-width:70px;min-width:50px;"> says <input type="text" aria-label="Evidence quote" placeholder="…"></label>
+      <label class="reflect-line">One Upper-Level format or content question to ask my tutor in session: <input type="text" aria-label="Question for tutor" placeholder="…"></label>
+    </div>
+  </div>
+
+  <p class="sources-note">
+    Upper Level Digital ISEE format (administered by E3n, formerly ERB), per the <a href="https://cdn.erblearn.org/www/20260801_E3n_ISEE_QuickFacts_DIGITAL.pdf" target="_blank" rel="noopener noreferrer">E3n ISEE Quick Facts Guide 2026–2027</a>: Verbal Reasoning (40 Q, 20 min), Quantitative Reasoning (37 Q, 35 min), Reading Comprehension (36 Q, 35 min; six passages with six questions each), Mathematics Achievement (47 Q, 40 min), plus a 30-minute unscored typed essay. Online and paper formats have the same number of questions, the same timing, and the same opportunities to change responses. The timers on this sheet use the test pace: about 30 seconds per Verbal item, about 90 seconds per Math problem, and 6:30 per passage set.
+  </p>
+
+  <div class="page-foot">
+    <span>2026 Digital ISEE · Upper Level · Targeted Repair</span>
+    <span>Page 6 / 6</span>
+  </div>
+</section>
+
+</main>
+
+<dialog id="clearDialog" aria-labelledby="clearTitle">
+  <h2 id="clearTitle">Clear all work?</h2>
+  <p>This clears your answers, self-scores, passage notes, error log, and reflection, and resets all five timers.</p>
+  <div class="dialog-actions">
+    <button id="cancelClear" type="button">Cancel</button>
+    <button id="confirmClear" type="button" class="danger">Clear All</button>
+  </div>
+</dialog>
+
+<script>
+  // Render KaTeX expressions while keeping clean fallback markup
+  function renderTex() {
+    if (!window.katex) return;
+    document.querySelectorAll('.tex[data-tex]').forEach(el => {
+      try {
+        window.katex.render(el.dataset.tex, el, { throwOnError: false });
+        el.removeAttribute('data-tex');
+      } catch (_e) {}
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', renderTex);
+  } else {
+    renderTex();
+  }
+  window.addEventListener('load', renderTex);
+
+  // Radio button bubble selection
+  document.querySelectorAll('.mc-opt input[type="radio"]').forEach(input => {
+    input.addEventListener('change', () => {
+      document.querySelectorAll(`input[name="${input.name}"]`).forEach(r => {
+        const label = r.closest('.mc-opt');
+        label.classList.toggle('selected', r.checked);
+        label.querySelector('.bubble').textContent = r.checked ? '✓' : '';
+      });
+    });
+  });
+
+  // Auto-expanding textareas + live print mirrors
+  const syncMirror = ta => {
+    let mirror = ta.nextElementSibling;
+    if (!mirror || !mirror.classList.contains('print-mirror')) {
+      mirror = document.createElement('div');
+      mirror.className = 'print-mirror';
+      mirror.setAttribute('aria-hidden', 'true');
+      ta.insertAdjacentElement('afterend', mirror);
+    }
+    mirror.textContent = ta.value || ' ';
+  };
+  const resizeTextarea = ta => {
+    ta.style.height = 'auto';
+    ta.style.height = ta.scrollHeight + 'px';
+    syncMirror(ta);
+  };
+  document.querySelectorAll('textarea').forEach(ta => {
+    syncMirror(ta);
+    ta.addEventListener('input', () => resizeTextarea(ta));
+  });
+
+  // Independent section countdown timers
+  const resets = [];
+  document.querySelectorAll('.section-timer').forEach(timer => {
+    let remaining = Number(timer.dataset.seconds) * 1000;
+    let deadline = 0;
+    let interval = null;
+    const sectionName = timer.closest('.section-hd').querySelector('h2').textContent;
+
+    const render = () => {
+      const secs = Math.ceil(remaining / 1000);
+      const mm = String(Math.floor(secs / 60)).padStart(2, '0');
+      const ss = String(secs % 60).padStart(2, '0');
+      timer.textContent = `${mm}:${ss}`;
+      timer.setAttribute(
+        'aria-label',
+        `${sectionName} timer, ${timer.textContent} remaining; click to ${interval ? 'pause' : 'start'}`
+      );
+    };
+
+    const stop = () => {
+      clearInterval(interval);
+      interval = null;
+      timer.classList.remove('running');
+      timer.setAttribute('aria-pressed', 'false');
+    };
+
+    const tick = () => {
+      remaining = Math.max(0, deadline - Date.now());
+      render();
+      if (remaining === 0) {
+        stop();
+        timer.classList.add('expired');
+        timer.disabled = true;
+        timer.setAttribute('aria-label', `${sectionName} timer expired`);
+      }
+    };
+
+    timer.addEventListener('click', () => {
+      if (remaining <= 0) return;
+      if (interval !== null) {
+        tick();
+        stop();
+        render();
+      } else {
+        deadline = Date.now() + remaining;
+        interval = setInterval(tick, 100);
+        timer.classList.add('running');
+        timer.setAttribute('aria-pressed', 'true');
+        tick();
+      }
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && interval !== null) tick();
+    });
+
+    resets.push(() => {
+      stop();
+      remaining = Number(timer.dataset.seconds) * 1000;
+      timer.disabled = false;
+      timer.classList.remove('expired');
+      render();
+    });
+
+    render();
+  });
+
+  // Clear All modal dialog (avoids sandbox-blocked window.confirm)
+  const clearDialog = document.getElementById('clearDialog');
+  document.getElementById('clearAll').addEventListener('click', () => clearDialog.showModal());
+  document.getElementById('cancelClear').addEventListener('click', () => clearDialog.close());
+  document.getElementById('confirmClear').addEventListener('click', () => {
+    document.querySelectorAll('input[type="text"], input[type="number"], textarea').forEach(el => {
+      el.value = '';
+      if (el.tagName === 'TEXTAREA') {
+        el.style.height = '';
+        syncMirror(el);
+      }
+    });
+    document.querySelectorAll('input[type="radio"]').forEach(el => { el.checked = false; });
+    document.querySelectorAll('.mc-opt').forEach(el => {
+      el.classList.remove('selected');
+      el.querySelector('.bubble').textContent = '';
+    });
+    document.querySelectorAll('[contenteditable]').forEach(el => { el.textContent = '\u00a0'; });
+    resets.forEach(fn => fn());
+    clearDialog.close();
+  });
+
+  // Print mirror sync + sandbox print fallback
+  function preparePrint() {
+    document.querySelectorAll('textarea').forEach(ta => syncMirror(ta));
+  }
+  window.addEventListener('beforeprint', preparePrint);
+
+  document.getElementById('printSave').addEventListener('click', () => {
+    preparePrint();
+    window.print();
+    if (window.self !== window.top) {
+      const notice = document.getElementById('printNotice');
+      notice.hidden = false;
+      const clone = document.documentElement.cloneNode(true);
+      clone.querySelectorAll('input').forEach((el, i) => {
+        const orig = document.querySelectorAll('input')[i];
+        el.setAttribute('value', orig.value);
+        if (orig.checked) el.setAttribute('checked', '');
+        else el.removeAttribute('checked');
+      });
+      clone.querySelectorAll('textarea').forEach((el, i) => {
+        el.textContent = document.querySelectorAll('textarea')[i].value;
+      });
+      const cloneNotice = clone.querySelector('#printNotice');
+      if (cloneNotice) cloneNotice.remove();
+      const blob = new Blob(['<!DOCTYPE html>' + clone.outerHTML], { type: 'text/html' });
+      if (window.printViewURL) URL.revokeObjectURL(window.printViewURL);
+      window.printViewURL = URL.createObjectURL(blob);
+      document.getElementById('standalonePrint').href = window.printViewURL;
+      document.getElementById('saveWorksheet').href = window.printViewURL;
+    }
+  });
+</script>
+<script>document.querySelectorAll('.passage-text').forEach(passage=>{
+const bar=passage.closest('.passage-box').previousElementSibling;
+bar.onclick=e=>{const b=e.target;if(b.dataset.tool)setPassageTool(b.dataset.tool,b);else if(b.dataset.color)setPassageColor(b.dataset.color,b);else if(b.matches('.clear-annotations-btn'))clearPassageAnnotations()};
+var passageAnnotState = { tool:bar.querySelector('.annot-btn.active').dataset.tool,color:bar.querySelector('.annot-color-swatch.active').dataset.color,noteCount:passage.querySelectorAll('.passage-note').length };
+
+function setPassageTool(tool, btn) {
+  passageAnnotState.tool = tool;
+  bar.querySelectorAll('.annot-btn').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+}
+
+function setPassageColor(color, swatch) {
+  passageAnnotState.color = color;
+  bar.querySelectorAll('.annot-color-swatch').forEach(function(s){ s.classList.remove('active'); });
+  swatch.classList.add('active');
+}
+
+function clearPassageAnnotations() {
+
+  if (!passage) return;
+  passage.querySelectorAll('.note-input-wrapper').forEach(function(el){ el.remove(); });
+  passage.querySelectorAll('.passage-note').forEach(function(el){ el.remove(); });
+  passage.querySelectorAll('.passage-highlight, .passage-underline, .passage-outline').forEach(function(el){
+    var parent = el.parentNode;
+    if (!parent) return;
+    while (el.firstChild) parent.insertBefore(el.firstChild, el);
+    parent.removeChild(el);
+  });
+  passageAnnotState.noteCount = 0;
+}
+
+function applyPassageAnnotation(range) {
+  var tool = passageAnnotState.tool;
+  var color = passageAnnotState.color;
+  if (!range || range.collapsed) return;
+
+  if (tool === 'note') {
+    var pendingSpan;
+    try {
+      pendingSpan = document.createElement('span');
+      pendingSpan.className = 'passage-highlight passage-note-pending';
+      pendingSpan.style.backgroundColor = 'rgba(251,191,36,0.35)';
+      pendingSpan.style.borderBottom = '2px dashed #f59e0b';
+      range.surroundContents(pendingSpan);
+    } catch(e) {
+      try {
+        pendingSpan = document.createElement('span');
+        pendingSpan.className = 'passage-highlight passage-note-pending';
+        pendingSpan.style.backgroundColor = 'rgba(251,191,36,0.35)';
+        pendingSpan.style.borderBottom = '2px dashed #f59e0b';
+        pendingSpan.appendChild(range.extractContents());
+        range.insertNode(pendingSpan);
+      } catch(e2) { return; }
+    }
+    window.getSelection().removeAllRanges();
+
+    var inputWrapper = document.createElement('span');
+    inputWrapper.className = 'note-input-wrapper';
+    inputWrapper.style.cssText = 'display:inline-flex;align-items:center;gap:4px;background:white;border:1.5px solid #374151;border-radius:8px;padding:2px 6px;margin-left:4px;box-shadow:0 2px 8px rgba(0,0,0,0.15);vertical-align:middle;font-style:normal;';
+    var inp = document.createElement('input');
+    inp.type = 'text';
+    inp.placeholder = 'Type note...';
+    inp.style.cssText = 'border:none;outline:none;font-size:0.72rem;width:130px;color:#374151;background:transparent;font-family:inherit;';
+    var confirmBtn = document.createElement('button');
+    confirmBtn.textContent = '\u2713';
+    confirmBtn.style.cssText = 'border:none;background:#374151;color:white;border-radius:4px;width:18px;height:18px;font-size:0.7rem;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;flex-shrink:0;';
+    var cancelBtn = document.createElement('button');
+    cancelBtn.textContent = '\u2715';
+    cancelBtn.style.cssText = 'border:none;background:#e5e7eb;color:#374151;border-radius:4px;width:18px;height:18px;font-size:0.7rem;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;flex-shrink:0;';
+    inputWrapper.appendChild(inp);
+    inputWrapper.appendChild(confirmBtn);
+    inputWrapper.appendChild(cancelBtn);
+    pendingSpan.after(inputWrapper);
+    inp.focus();
+
+    function confirmNote() {
+      var noteText = inp.value.trim();
+      inputWrapper.remove();
+      if (!noteText) {
+        var p = pendingSpan.parentNode;
+        while(pendingSpan.firstChild) p.insertBefore(pendingSpan.firstChild, pendingSpan);
+        p.removeChild(pendingSpan);
+        return;
+      }
+      passageAnnotState.noteCount++;
+      var noteNum = passageAnnotState.noteCount;
+      pendingSpan.className = 'passage-highlight';
+      pendingSpan.style.backgroundColor = '#fef3c7';
+      pendingSpan.style.borderBottom = '';
+      var noteEl = document.createElement('span');
+      noteEl.className = 'passage-note';
+      noteEl.textContent = noteNum;
+      var tooltip = document.createElement('span');
+      tooltip.className = 'note-tooltip';
+      tooltip.textContent = 'Note: ' + noteText;
+      noteEl.appendChild(tooltip);
+      pendingSpan.after(noteEl);
+    }
+
+    confirmBtn.addEventListener('click', confirmNote);
+    cancelBtn.addEventListener('click', function() {
+      inputWrapper.remove();
+      var p = pendingSpan.parentNode;
+      while(pendingSpan.firstChild) p.insertBefore(pendingSpan.firstChild, pendingSpan);
+      p.removeChild(pendingSpan);
+    });
+    inp.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') { e.preventDefault(); confirmNote(); }
+      if (e.key === 'Escape') { cancelBtn.click(); }
+    });
+    return;
+  }
+
+  try {
+    var span = document.createElement('span');
+    if (tool === 'highlight') {
+      span.className = 'passage-highlight';
+      span.style.backgroundColor = color;
+      span.style.color = '#1f2937';
+    } else if (tool === 'underline') {
+      span.className = 'passage-underline';
+      span.style.textDecorationColor = color !== '#fef08a' ? color : '#374151';
+    } else if (tool === 'outline') {
+      span.className = 'passage-outline';
+      span.style.outlineColor = color !== '#fef08a' ? color : '#374151';
+    }
+    range.surroundContents(span);
+  } catch(e) {
+    try {
+      var span2 = document.createElement('span');
+      if (tool === 'highlight') {
+        span2.className = 'passage-highlight';
+        span2.style.backgroundColor = color;
+        span2.style.color = '#1f2937';
+      } else if (tool === 'underline') {
+        span2.className = 'passage-underline';
+        span2.style.textDecorationColor = color !== '#fef08a' ? color : '#374151';
+      } else if (tool === 'outline') {
+        span2.className = 'passage-outline';
+        span2.style.outlineColor = color !== '#fef08a' ? color : '#374151';
+      }
+      span2.appendChild(range.extractContents());
+      range.insertNode(span2);
+    } catch(e2) {}
+  }
+  window.getSelection().removeAllRanges();
+}
+
+(function(){
+
+  if (!passage) return;
+  passage.addEventListener('mouseup', function() {
+    var sel = window.getSelection();
+    if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return;
+    var range = sel.getRangeAt(0);
+    if (!passage.contains(range.commonAncestorContainer)) return;
+    applyPassageAnnotation(range);
+  });
+  passage.addEventListener('touchend', function() {
+    var sel = window.getSelection();
+    if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return;
+    var range = sel.getRangeAt(0);
+    if (!passage.contains(range.commonAncestorContainer)) return;
+    setTimeout(function(){ applyPassageAnnotation(range); }, 100);
+  });
+})();
+
+});</script></body>
+</html>
