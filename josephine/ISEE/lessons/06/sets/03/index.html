@@ -961,6 +961,19 @@
     .reading:has(.note-list:not(:empty)) .passage-text { font-size: 8pt; line-height: 1.28; }
     .note-list:not(:empty) { display: block; font-size: 7.6pt; line-height: 1.3; color: var(--slate); margin-top: 0.2rem; overflow-wrap: anywhere; }
   }
+
+  /* ── Level 5 items inside the regular parts ── */
+  .lvl-5 { background: #111827; color: #ffffff; }
+  .mathset .work-area { min-height: 84px; }
+  @media print {
+    .mathset.qc .print-mirror { min-height: 108px; }
+    .mathset.ma .print-mirror { min-height: 250px; }
+    .vocab.long .mc-q { padding-top: 0.1rem; padding-bottom: 0.1rem; margin-bottom: 0.13rem; }
+    .vocab.long .pred-row { margin-bottom: 0; }
+    .vocab.long .mc-opts { gap: 0 0.65rem; }
+    .vocab.long .mc-opt { padding-top: 0; padding-bottom: 0; line-height: 1.16; }
+    .vocab.long .mc-q-text { margin-bottom: 0; }
+  }
 </style>
 
 </head>
@@ -994,15 +1007,15 @@
     </div>
     <div class="score-cells">
       <div class="score-cell">
-        <div class="sc-val"><input type="number" min="0" max="6" aria-label="Math self-score out of 6" placeholder="__"> / 6</div>
+        <div class="sc-val"><input type="number" min="0" max="8" aria-label="Math self-score out of 8" placeholder="__"> / 8</div>
         <div class="sc-lbl">Math Problems</div>
       </div>
       <div class="score-cell">
-        <div class="sc-val"><input type="number" min="0" max="24" aria-label="ELA self-score out of 24" placeholder="__"> / 24</div>
+        <div class="sc-val"><input type="number" min="0" max="25" aria-label="ELA self-score out of 25" placeholder="__"> / 25</div>
         <div class="sc-lbl">ELA Questions</div>
       </div>
       <div class="score-cell">
-        <div class="sc-val"><input type="number" min="0" max="30" aria-label="Total self-score out of 30" placeholder="__"> / 30</div>
+        <div class="sc-val"><input type="number" min="0" max="33" aria-label="Total self-score out of 33" placeholder="__"> / 33</div>
         <div class="sc-lbl">Total</div>
       </div>
     </div>
@@ -1010,10 +1023,10 @@
 
   <div class="section-hd">
     <h2>Part A — Section 2: Quantitative Comparisons</h2>
-    <span class="badge badge-blue">3 Problems · <button type="button" class="section-timer" data-seconds="180" aria-label="Part A timer, click to start or pause" aria-pressed="false">03:00</button></span>
+    <span class="badge badge-blue">4 Problems · <button type="button" class="section-timer" data-seconds="240" aria-label="Part A timer, click to start or pause" aria-pressed="false">04:00</button></span>
   </div>
   <p class="instr">Click the timer to start or pause. Select <strong>A</strong> if Column A is greater, <strong>B</strong> if Column B is greater, <strong>C</strong> if the two quantities are equal, or <strong>D</strong> if the relationship cannot be determined. No calculator.</p>
-  <div class="prob-grid tri">
+  <div class="prob-grid mathset qc">
     <article class="prob" id="m1">
       <div class="prob-num">Problem 1 <span class="lvl lvl-3">L3</span></div>
       <p class="prob-q">A pattern decreases by the same amount each step: 100, 93, 86, …</p>
@@ -1044,37 +1057,56 @@
       <textarea class="work-area" style="margin-top:auto" aria-label="Problem 3 work" placeholder="Count red-red and blue-blue…"></textarea>
       <div class="mc-opts row4"><label class="mc-opt"><input type="radio" name="qc3" value="A"><span class="bubble"></span><span>A</span></label><label class="mc-opt"><input type="radio" name="qc3" value="B"><span class="bubble"></span><span>B</span></label><label class="mc-opt"><input type="radio" name="qc3" value="C"><span class="bubble"></span><span>C</span></label><label class="mc-opt"><input type="radio" name="qc3" value="D"><span class="bubble"></span><span>D</span></label></div>
     </article>
-  </div>
-  <hr class="divider">
-  <div class="section-hd">
-    <h2>Part B — Section 4: Mathematics Achievement</h2>
-    <span class="badge badge-sand">3 Problems · <button type="button" class="section-timer" data-seconds="180" aria-label="Part B timer, click to start or pause" aria-pressed="false">03:00</button></span>
-  </div>
-  <p class="instr">Real pace is under a minute per problem. If one stalls you at about 60 seconds, mark it, guess, move on, and return if time remains.</p>
-  <div class="prob-grid tri">
     <article class="prob" id="m4">
-      <div class="prob-num">Problem 4 <span class="lvl lvl-3">L3</span></div>
-      <p class="prob-q">The segment from <span class="tex" data-tex="(-2,3)">(−2, 3)</span> to <span class="tex" data-tex="(4,k)">(4, <i>k</i>)</span> is perpendicular to the line <span class="tex" data-tex="y=2x+1"><i>y</i> = 2<i>x</i> + 1</span>. What is <span class="tex" data-tex="k"><i>k</i></span>?</p>
-      <textarea class="work-area" aria-label="Problem 4 work" placeholder="Which slope must the segment have?"></textarea>
-      <div class="answer-box"><label for="ans-m4"><span class="tex" data-tex="k ="><i>k</i> =</span></label><input id="ans-m4" type="text" autocomplete="off" aria-label="Problem 4 final answer"></div>
-    </article>
-    <article class="prob" id="m5">
-      <div class="prob-num">Problem 5 <span class="lvl lvl-3">L3</span></div>
-      <p class="prob-q">How many liters of a 60% acid solution must be combined with a 20% acid solution to make 10 liters of a 36% acid solution?</p>
-      <textarea class="work-area" aria-label="Problem 5 work" placeholder="Let x = liters of the 60% solution…"></textarea>
-      <div class="answer-box"><label for="ans-m5">Liters =</label><input id="ans-m5" type="text" autocomplete="off" aria-label="Problem 5 final answer"><span>L</span></div>
-    </article>
-    <article class="prob" id="m6">
-      <div class="prob-num">Problem 6 <span class="lvl lvl-4">L4</span></div>
-      <p class="prob-q">How many integers <span class="tex" data-tex="n"><i>n</i></span> satisfy <span class="tex" data-tex="|2n-9|\le n">|2<i>n</i> − 9| ≤ <i>n</i></span>?</p>
-      <textarea class="work-area" aria-label="Problem 6 work" placeholder="Write as a compound inequality with n on both ends…"></textarea>
-      <div class="answer-box"><label for="ans-m6">Count =</label><input id="ans-m6" type="text" autocomplete="off" aria-label="Problem 6 final answer"><span>integers</span></div>
+      <div class="prob-num">Problem 4 <span class="lvl lvl-5">L5</span></div>
+      <p class="prob-q"><span class="tex" data-tex="x"><i>x</i></span> and <span class="tex" data-tex="y"><i>y</i></span> are integers with <span class="tex" data-tex="|x|\le 5">|<i>x</i>| ≤ 5</span> and <span class="tex" data-tex="|y-2|\le 3">|<i>y</i> − 2| ≤ 3</span>.</p>
+      <div class="qc-cols">
+        <div class="qc-col"><div class="qc-col-h">Column A</div><div class="qc-col-v">Greatest possible value of <span class="tex" data-tex="x^2-y^2"><i>x</i><sup>2</sup> − <i>y</i><sup>2</sup></span></div></div>
+        <div class="qc-col"><div class="qc-col-h">Column B</div><div class="qc-col-v">24</div></div>
+      </div>
+      <textarea class="work-area" style="margin-top:auto" aria-label="Problem 4 work" placeholder="List the allowed values of each variable…"></textarea>
+      <div class="mc-opts row4"><label class="mc-opt"><input type="radio" name="qc4" value="A"><span class="bubble"></span><span>A</span></label><label class="mc-opt"><input type="radio" name="qc4" value="B"><span class="bubble"></span><span>B</span></label><label class="mc-opt"><input type="radio" name="qc4" value="C"><span class="bubble"></span><span>C</span></label><label class="mc-opt"><input type="radio" name="qc4" value="D"><span class="bubble"></span><span>D</span></label></div>
     </article>
   </div>
-  <div class="page-foot"><span>2026 Digital ISEE · Upper Level · Activity Sheet 3 of 4</span><span>Page 1 / 5</span></div>
+  <div class="page-foot"><span>2026 Digital ISEE · Upper Level · Activity Sheet 3 of 4</span><span>Page 1 / 6</span></div>
 </section>
 
-<section class="sheet page-break vocab" aria-label="Activity sheet page 2">
+<section class="sheet page-break " aria-label="Activity sheet page 2">
+  <div class="section-hd">
+    <h2>Part B — Section 4: Mathematics Achievement</h2>
+    <span class="badge badge-sand">4 Problems · <button type="button" class="section-timer" data-seconds="240" aria-label="Part B timer, click to start or pause" aria-pressed="false">04:00</button></span>
+  </div>
+  <p class="instr">Real pace is under a minute per problem. If one stalls you at about 60 seconds, mark it, guess, move on, and return if time remains.</p>
+  <div class="prob-grid mathset ma">
+    <article class="prob" id="m5">
+      <div class="prob-num">Problem 5 <span class="lvl lvl-3">L3</span></div>
+      <p class="prob-q">The segment from <span class="tex" data-tex="(-2,3)">(−2, 3)</span> to <span class="tex" data-tex="(4,k)">(4, <i>k</i>)</span> is perpendicular to the line <span class="tex" data-tex="y=2x+1"><i>y</i> = 2<i>x</i> + 1</span>. What is <span class="tex" data-tex="k"><i>k</i></span>?</p>
+      <textarea class="work-area" aria-label="Problem 5 work" placeholder="Which slope must the segment have?"></textarea>
+      <div class="answer-box"><label for="ans-m5"><span class="tex" data-tex="k ="><i>k</i> =</span></label><input id="ans-m5" type="text" autocomplete="off" aria-label="Problem 5 final answer"></div>
+    </article>
+    <article class="prob" id="m6">
+      <div class="prob-num">Problem 6 <span class="lvl lvl-3">L3</span></div>
+      <p class="prob-q">How many liters of a 60% acid solution must be combined with a 20% acid solution to make 10 liters of a 36% acid solution?</p>
+      <textarea class="work-area" aria-label="Problem 6 work" placeholder="Let x = liters of the 60% solution…"></textarea>
+      <div class="answer-box"><label for="ans-m6">Liters =</label><input id="ans-m6" type="text" autocomplete="off" aria-label="Problem 6 final answer"><span>L</span></div>
+    </article>
+    <article class="prob" id="m7">
+      <div class="prob-num">Problem 7 <span class="lvl lvl-4">L4</span></div>
+      <p class="prob-q">How many integers <span class="tex" data-tex="n"><i>n</i></span> satisfy <span class="tex" data-tex="|2n-9|\le n">|2<i>n</i> − 9| ≤ <i>n</i></span>?</p>
+      <textarea class="work-area" aria-label="Problem 7 work" placeholder="Write as a compound inequality with n on both ends…"></textarea>
+      <div class="answer-box"><label for="ans-m7">Count =</label><input id="ans-m7" type="text" autocomplete="off" aria-label="Problem 7 final answer"><span>integers</span></div>
+    </article>
+    <article class="prob" id="m8">
+      <div class="prob-num">Problem 8 <span class="lvl lvl-5">L5</span></div>
+      <p class="prob-q">Seven <strong>different</strong> positive integers have a mean of 12 and a median of 14. What is the greatest possible value of the largest integer?</p>
+      <textarea class="work-area" aria-label="Problem 8 work" placeholder="What must the other six be?"></textarea>
+      <div class="answer-box"><label for="ans-m8">Largest =</label><input id="ans-m8" type="text" autocomplete="off" aria-label="Problem 8 final answer"></div>
+    </article>
+  </div>
+  <div class="page-foot"><span>2026 Digital ISEE · Upper Level · Activity Sheet 3 of 4</span><span>Page 2 / 6</span></div>
+</section>
+
+<section class="sheet page-break vocab" aria-label="Activity sheet page 3">
   <div class="section-hd">
     <h2>Part C — Section 1: Verbal Reasoning (Synonyms)</h2>
     <span class="badge badge-purple">10 Questions · <button type="button" class="section-timer" data-seconds="300" aria-label="Part C timer, click to start or pause" aria-pressed="false">05:00</button></span>
@@ -1126,13 +1158,13 @@
     <div class="mc-q-text"><span class="qnum">Q10.</span> <strong>INIMICAL</strong> most nearly means: <span class="lvl lvl-4">L4</span></div>
     <div class="mc-opts"><label class="mc-opt"><input type="radio" name="vq10" value="A"><span class="bubble"></span><span>A) matchless</span></label><label class="mc-opt"><input type="radio" name="vq10" value="B"><span class="bubble"></span><span>B) imitative</span></label><label class="mc-opt"><input type="radio" name="vq10" value="C"><span class="bubble"></span><span>C) very small</span></label><label class="mc-opt"><input type="radio" name="vq10" value="D"><span class="bubble"></span><span>D) hostile</span></label></div>
   </article>
-  <div class="page-foot"><span>2026 Digital ISEE · Upper Level · Activity Sheet 3 of 4</span><span>Page 2 / 5</span></div>
+  <div class="page-foot"><span>2026 Digital ISEE · Upper Level · Activity Sheet 3 of 4</span><span>Page 3 / 6</span></div>
 </section>
 
-<section class="sheet page-break vocab" aria-label="Activity sheet page 3">
+<section class="sheet page-break vocab" aria-label="Activity sheet page 4">
   <div class="section-hd">
     <h2>Part D — Section 1: Sentence Completions</h2>
-    <span class="badge badge-green">8 Questions · <button type="button" class="section-timer" data-seconds="240" aria-label="Part D timer, click to start or pause" aria-pressed="false">04:00</button></span>
+    <span class="badge badge-green">9 Questions · <button type="button" class="section-timer" data-seconds="285" aria-label="Part D timer, click to start or pause" aria-pressed="false">04:45</button></span>
   </div>
   <p class="instr">Choose the word or pair of words that best completes the sentence. Circle the pivot word in your head, predict each blank, then test one blank at a time.</p>
   <div class="formula-strip"><span class="fs-label">Pivot Check</span><span class="fml">Flip: although · unlike · far from · instead</span><span class="fml">Continue: because · so · colon or semicolon</span><span class="fml">Both blanks must work</span></div>
@@ -1168,10 +1200,14 @@
     <div class="mc-q-text"><span class="qnum">Q18.</span> Far from helping to <span class="blank" aria-label="blank"></span> the rumor, the company's silence appeared to <span class="blank" aria-label="blank"></span> it, and speculation grew <span class="keep">daily. <span class="lvl lvl-4">L4</span></span></div>
     <div class="mc-opts"><label class="mc-opt"><input type="radio" name="vq18" value="A"><span class="bubble"></span><span>A) quash … lend weight to</span></label><label class="mc-opt"><input type="radio" name="vq18" value="B"><span class="bubble"></span><span>B) spread … deny</span></label><label class="mc-opt"><input type="radio" name="vq18" value="C"><span class="bubble"></span><span>C) quash … disprove</span></label><label class="mc-opt"><input type="radio" name="vq18" value="D"><span class="bubble"></span><span>D) confirm … undermine</span></label></div>
   </article>
-  <div class="page-foot"><span>2026 Digital ISEE · Upper Level · Activity Sheet 3 of 4</span><span>Page 3 / 5</span></div>
+  <article class="mc-q" id="v19">
+    <div class="mc-q-text"><span class="qnum">Q19.</span> The physicist was admired for the <span class="blank" aria-label="blank"></span> of her explanations: where colleagues offered pages of hedged speculation, she could <span class="blank" aria-label="blank"></span> a problem to a single spare <span class="keep">equation. <span class="lvl lvl-5">L5</span></span></div>
+    <div class="mc-opts"><label class="mc-opt"><input type="radio" name="vq19" value="A"><span class="bubble"></span><span>A) prolixity … reduce</span></label><label class="mc-opt"><input type="radio" name="vq19" value="B"><span class="bubble"></span><span>B) diffidence … inflate</span></label><label class="mc-opt"><input type="radio" name="vq19" value="C"><span class="bubble"></span><span>C) economy … belabor</span></label><label class="mc-opt"><input type="radio" name="vq19" value="D"><span class="bubble"></span><span>D) economy … distill</span></label></div>
+  </article>
+  <div class="page-foot"><span>2026 Digital ISEE · Upper Level · Activity Sheet 3 of 4</span><span>Page 4 / 6</span></div>
 </section>
 
-<section class="sheet page-break reading" aria-label="Activity sheet page 4">
+<section class="sheet page-break reading" aria-label="Activity sheet page 5">
   <div class="section-hd">
     <h2>Part E — Section 3: Reading Comprehension</h2>
     <span class="badge badge-blue">6 Questions · <button type="button" class="section-timer" data-seconds="350" aria-label="Part E timer, click to start or pause" aria-pressed="false">05:50</button></span>
@@ -1200,34 +1236,34 @@
     <div class="map-strip" aria-label="Paragraph notes"><label class="map-cell">¶1: <input type="text" placeholder="3–6 words…" aria-label="Paragraph 1 notes"></label><label class="map-cell">¶2: <input type="text" placeholder="3–6 words…" aria-label="Paragraph 2 notes"></label><label class="map-cell">¶3: <input type="text" placeholder="3–6 words…" aria-label="Paragraph 3 notes"></label><label class="map-cell">¶4: <input type="text" placeholder="3–6 words…" aria-label="Paragraph 4 notes"></label></div>
     <label class="map-cell gist">Gist: <input type="text" placeholder="This passage is about… and the author’s point is…" aria-label="One-line gist"></label>
   </div>
-  <article class="mc-q" id="r19">
-    <div class="mc-q-text"><span class="proof">Proof ¶ <input type="text" aria-label="Question 19 proof paragraph"></span><span class="qnum">Q19.</span> Which statement best expresses the central idea of the passage? <span class="lvl lvl-2">L2</span></div>
-    <div class="mc-opts"><label class="mc-opt"><input type="radio" name="rq19" value="A"><span class="bubble"></span><span>A) Modern restorers can now make repairs that no one is able to detect.</span></label><label class="mc-opt"><input type="radio" name="rq19" value="B"><span class="bubble"></span><span>B) Cesare Brandi changed the way Italian artists painted human faces.</span></label><label class="mc-opt"><input type="radio" name="rq19" value="C"><span class="bubble"></span><span>C) Damaged paintings are best left exactly as they are found.</span></label><label class="mc-opt"><input type="radio" name="rq19" value="D"><span class="bubble"></span><span>D) Visible, removable retouching aims to unify a damaged painting without deceiving viewers.</span></label></div>
-  </article>
   <article class="mc-q" id="r20">
-    <div class="mc-q-text"><span class="proof">Proof ¶ <input type="text" aria-label="Question 20 proof paragraph"></span><span class="qnum">Q20.</span> According to [¶2], to a viewer standing very close, tratteggio appears as: <span class="lvl lvl-2">L2</span></div>
-    <div class="mc-opts"><label class="mc-opt"><input type="radio" name="rq20" value="A"><span class="bubble"></span><span>A) a surface identical to the original paint</span></label><label class="mc-opt"><input type="radio" name="rq20" value="B"><span class="bubble"></span><span>B) distinct strokes that were clearly added later</span></label><label class="mc-opt"><input type="radio" name="rq20" value="C"><span class="bubble"></span><span>C) a single smooth layer of neutral color</span></label><label class="mc-opt"><input type="radio" name="rq20" value="D"><span class="bubble"></span><span>D) a bare patch of the underlying panel</span></label></div>
+    <div class="mc-q-text"><span class="proof">Proof ¶ <input type="text" aria-label="Question 20 proof paragraph"></span><span class="qnum">Q20.</span> Which statement best expresses the central idea of the passage? <span class="lvl lvl-2">L2</span></div>
+    <div class="mc-opts"><label class="mc-opt"><input type="radio" name="rq20" value="A"><span class="bubble"></span><span>A) Modern restorers can now make repairs that no one is able to detect.</span></label><label class="mc-opt"><input type="radio" name="rq20" value="B"><span class="bubble"></span><span>B) Cesare Brandi changed the way Italian artists painted human faces.</span></label><label class="mc-opt"><input type="radio" name="rq20" value="C"><span class="bubble"></span><span>C) Damaged paintings are best left exactly as they are found.</span></label><label class="mc-opt"><input type="radio" name="rq20" value="D"><span class="bubble"></span><span>D) Visible, removable retouching aims to unify a damaged painting without deceiving viewers.</span></label></div>
   </article>
   <article class="mc-q" id="r21">
-    <div class="mc-q-text"><span class="proof">Proof ¶ <input type="text" aria-label="Question 21 proof paragraph"></span><span class="qnum">Q21.</span> In [¶3], “humility” most nearly refers to: <span class="lvl lvl-3">L3</span></div>
-    <div class="mc-opts"><label class="mc-opt"><input type="radio" name="rq21" value="A"><span class="bubble"></span><span>A) embarrassment about a lack of technical skill</span></label><label class="mc-opt"><input type="radio" name="rq21" value="B"><span class="bubble"></span><span>B) an awareness of the limits of one’s own judgment</span></label><label class="mc-opt"><input type="radio" name="rq21" value="C"><span class="bubble"></span><span>C) a lack of interest in the original artist</span></label><label class="mc-opt"><input type="radio" name="rq21" value="D"><span class="bubble"></span><span>D) a desire to treat museum visitors gently</span></label></div>
+    <div class="mc-q-text"><span class="proof">Proof ¶ <input type="text" aria-label="Question 21 proof paragraph"></span><span class="qnum">Q21.</span> According to [¶2], to a viewer standing very close, tratteggio appears as: <span class="lvl lvl-2">L2</span></div>
+    <div class="mc-opts"><label class="mc-opt"><input type="radio" name="rq21" value="A"><span class="bubble"></span><span>A) a surface identical to the original paint</span></label><label class="mc-opt"><input type="radio" name="rq21" value="B"><span class="bubble"></span><span>B) distinct strokes that were clearly added later</span></label><label class="mc-opt"><input type="radio" name="rq21" value="C"><span class="bubble"></span><span>C) a single smooth layer of neutral color</span></label><label class="mc-opt"><input type="radio" name="rq21" value="D"><span class="bubble"></span><span>D) a bare patch of the underlying panel</span></label></div>
   </article>
   <article class="mc-q" id="r22">
-    <div class="mc-q-text"><span class="proof">Proof ¶ <input type="text" aria-label="Question 22 proof paragraph"></span><span class="qnum">Q22.</span> Which best describes the organization of [¶4]? <span class="lvl lvl-3">L3</span></div>
-    <div class="mc-opts"><label class="mc-opt"><input type="radio" name="rq22" value="A"><span class="bubble"></span><span>A) It admits limitations of the method and then reaffirms its basic value.</span></label><label class="mc-opt"><input type="radio" name="rq22" value="B"><span class="bubble"></span><span>B) It rejects the principle described earlier in the passage.</span></label><label class="mc-opt"><input type="radio" name="rq22" value="C"><span class="bubble"></span><span>C) It introduces a rival method and recommends it instead.</span></label><label class="mc-opt"><input type="radio" name="rq22" value="D"><span class="bubble"></span><span>D) It lists the steps a restorer follows in order.</span></label></div>
+    <div class="mc-q-text"><span class="proof">Proof ¶ <input type="text" aria-label="Question 22 proof paragraph"></span><span class="qnum">Q22.</span> In [¶3], “humility” most nearly refers to: <span class="lvl lvl-3">L3</span></div>
+    <div class="mc-opts"><label class="mc-opt"><input type="radio" name="rq22" value="A"><span class="bubble"></span><span>A) embarrassment about a lack of technical skill</span></label><label class="mc-opt"><input type="radio" name="rq22" value="B"><span class="bubble"></span><span>B) an awareness of the limits of one’s own judgment</span></label><label class="mc-opt"><input type="radio" name="rq22" value="C"><span class="bubble"></span><span>C) a lack of interest in the original artist</span></label><label class="mc-opt"><input type="radio" name="rq22" value="D"><span class="bubble"></span><span>D) a desire to treat museum visitors gently</span></label></div>
   </article>
   <article class="mc-q" id="r23">
-    <div class="mc-q-text"><span class="proof">Proof ¶ <input type="text" aria-label="Question 23 proof paragraph"></span><span class="qnum">Q23.</span> The author would most likely criticize a restorer who: <span class="lvl lvl-4">L4</span></div>
-    <div class="mc-opts"><label class="mc-opt"><input type="radio" name="rq23" value="A"><span class="bubble"></span><span>A) permanently painted in a missing hand based on a personal guess</span></label><label class="mc-opt"><input type="radio" name="rq23" value="B"><span class="bubble"></span><span>B) used retouching paint that could later be removed</span></label><label class="mc-opt"><input type="radio" name="rq23" value="C"><span class="bubble"></span><span>C) left a neutral tone where the original design was unknown</span></label><label class="mc-opt"><input type="radio" name="rq23" value="D"><span class="bubble"></span><span>D) made repairs that could be recognized at close range</span></label></div>
+    <div class="mc-q-text"><span class="proof">Proof ¶ <input type="text" aria-label="Question 23 proof paragraph"></span><span class="qnum">Q23.</span> Which best describes the organization of [¶4]? <span class="lvl lvl-3">L3</span></div>
+    <div class="mc-opts"><label class="mc-opt"><input type="radio" name="rq23" value="A"><span class="bubble"></span><span>A) It admits limitations of the method and then reaffirms its basic value.</span></label><label class="mc-opt"><input type="radio" name="rq23" value="B"><span class="bubble"></span><span>B) It rejects the principle described earlier in the passage.</span></label><label class="mc-opt"><input type="radio" name="rq23" value="C"><span class="bubble"></span><span>C) It introduces a rival method and recommends it instead.</span></label><label class="mc-opt"><input type="radio" name="rq23" value="D"><span class="bubble"></span><span>D) It lists the steps a restorer follows in order.</span></label></div>
   </article>
   <article class="mc-q" id="r24">
-    <div class="mc-q-text"><span class="proof">Proof ¶ <input type="text" aria-label="Question 24 proof paragraph"></span><span class="qnum">Q24.</span> The statement that “the eye snags on each pale patch” suggests that bare gaps: <span class="lvl lvl-3">L3</span></div>
-    <div class="mc-opts"><label class="mc-opt"><input type="radio" name="rq24" value="A"><span class="bubble"></span><span>A) could physically injure a careless visitor</span></label><label class="mc-opt"><input type="radio" name="rq24" value="B"><span class="bubble"></span><span>B) give viewers an enjoyable puzzle to solve</span></label><label class="mc-opt"><input type="radio" name="rq24" value="C"><span class="bubble"></span><span>C) interrupt the viewer’s attention</span></label><label class="mc-opt"><input type="radio" name="rq24" value="D"><span class="bubble"></span><span>D) will soon cause the canvas to tear</span></label></div>
+    <div class="mc-q-text"><span class="proof">Proof ¶ <input type="text" aria-label="Question 24 proof paragraph"></span><span class="qnum">Q24.</span> The author would most likely criticize a restorer who: <span class="lvl lvl-4">L4</span></div>
+    <div class="mc-opts"><label class="mc-opt"><input type="radio" name="rq24" value="A"><span class="bubble"></span><span>A) permanently painted in a missing hand based on a personal guess</span></label><label class="mc-opt"><input type="radio" name="rq24" value="B"><span class="bubble"></span><span>B) used retouching paint that could later be removed</span></label><label class="mc-opt"><input type="radio" name="rq24" value="C"><span class="bubble"></span><span>C) left a neutral tone where the original design was unknown</span></label><label class="mc-opt"><input type="radio" name="rq24" value="D"><span class="bubble"></span><span>D) made repairs that could be recognized at close range</span></label></div>
   </article>
-  <div class="page-foot"><span>2026 Digital ISEE · Upper Level · Activity Sheet 3 of 4</span><span>Page 4 / 5</span></div>
+  <article class="mc-q" id="r25">
+    <div class="mc-q-text"><span class="proof">Proof ¶ <input type="text" aria-label="Question 25 proof paragraph"></span><span class="qnum">Q25.</span> The statement that “the eye snags on each pale patch” suggests that bare gaps: <span class="lvl lvl-3">L3</span></div>
+    <div class="mc-opts"><label class="mc-opt"><input type="radio" name="rq25" value="A"><span class="bubble"></span><span>A) could physically injure a careless visitor</span></label><label class="mc-opt"><input type="radio" name="rq25" value="B"><span class="bubble"></span><span>B) give viewers an enjoyable puzzle to solve</span></label><label class="mc-opt"><input type="radio" name="rq25" value="C"><span class="bubble"></span><span>C) interrupt the viewer’s attention</span></label><label class="mc-opt"><input type="radio" name="rq25" value="D"><span class="bubble"></span><span>D) will soon cause the canvas to tear</span></label></div>
+  </article>
+  <div class="page-foot"><span>2026 Digital ISEE · Upper Level · Activity Sheet 3 of 4</span><span>Page 5 / 6</span></div>
 </section>
 
-<section class="sheet page-break " aria-label="Activity sheet page 5">
+<section class="sheet page-break " aria-label="Activity sheet page 6">
   <div class="section-hd">
     <h2>Part F — Error Log</h2>
     <span class="badge badge-coral">Required · Every Missed Problem</span>
@@ -1274,7 +1310,7 @@
 
   <p class="sources-note">Timers follow real Upper Level section pacing (Verbal 40 questions in 20 minutes, Quantitative 37 in 35, Reading 36 in 35, Math 47 in 40), rounded per drill. Source: <a href="https://resources.finalsite.net/images/v1786564629/wardlaw/yxpzbs0qojo3b7y5nmb1/20260801_E3n_ISEE_QuickFacts_DIGITAL.pdf" target="_blank" rel="noopener noreferrer">E3n ISEE Quick Facts Guide 2026–2027</a>.</p>
 
-  <div class="page-foot"><span>2026 Digital ISEE · Upper Level · Activity Sheet 3 of 4</span><span>Page 5 / 5</span></div>
+  <div class="page-foot"><span>2026 Digital ISEE · Upper Level · Activity Sheet 3 of 4</span><span>Page 6 / 6</span></div>
 </section>
 
 </main>
