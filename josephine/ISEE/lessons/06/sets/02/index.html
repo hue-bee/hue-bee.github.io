@@ -961,6 +961,19 @@
     .reading:has(.note-list:not(:empty)) .passage-text { font-size: 8pt; line-height: 1.28; }
     .note-list:not(:empty) { display: block; font-size: 7.6pt; line-height: 1.3; color: var(--slate); margin-top: 0.2rem; overflow-wrap: anywhere; }
   }
+
+  /* ── Level 5 items inside the regular parts ── */
+  .lvl-5 { background: #111827; color: #ffffff; }
+  .mathset .work-area { min-height: 84px; }
+  @media print {
+    .mathset.qc .print-mirror { min-height: 108px; }
+    .mathset.ma .print-mirror { min-height: 250px; }
+    .vocab.long .mc-q { padding-top: 0.1rem; padding-bottom: 0.1rem; margin-bottom: 0.13rem; }
+    .vocab.long .pred-row { margin-bottom: 0; }
+    .vocab.long .mc-opts { gap: 0 0.65rem; }
+    .vocab.long .mc-opt { padding-top: 0; padding-bottom: 0; line-height: 1.16; }
+    .vocab.long .mc-q-text { margin-bottom: 0; }
+  }
 </style>
 
 </head>
@@ -994,15 +1007,15 @@
     </div>
     <div class="score-cells">
       <div class="score-cell">
-        <div class="sc-val"><input type="number" min="0" max="6" aria-label="Math self-score out of 6" placeholder="__"> / 6</div>
+        <div class="sc-val"><input type="number" min="0" max="8" aria-label="Math self-score out of 8" placeholder="__"> / 8</div>
         <div class="sc-lbl">Math Problems</div>
       </div>
       <div class="score-cell">
-        <div class="sc-val"><input type="number" min="0" max="24" aria-label="ELA self-score out of 24" placeholder="__"> / 24</div>
+        <div class="sc-val"><input type="number" min="0" max="25" aria-label="ELA self-score out of 25" placeholder="__"> / 25</div>
         <div class="sc-lbl">ELA Questions</div>
       </div>
       <div class="score-cell">
-        <div class="sc-val"><input type="number" min="0" max="30" aria-label="Total self-score out of 30" placeholder="__"> / 30</div>
+        <div class="sc-val"><input type="number" min="0" max="33" aria-label="Total self-score out of 33" placeholder="__"> / 33</div>
         <div class="sc-lbl">Total</div>
       </div>
     </div>
@@ -1010,11 +1023,11 @@
 
   <div class="section-hd">
     <h2>Part A — Section 2: Quantitative Comparisons</h2>
-    <span class="badge badge-blue">3 Problems · <button type="button" class="section-timer" data-seconds="180" aria-label="Part A timer, click to start or pause" aria-pressed="false">03:00</button></span>
+    <span class="badge badge-blue">4 Problems · <button type="button" class="section-timer" data-seconds="240" aria-label="Part A timer, click to start or pause" aria-pressed="false">04:00</button></span>
   </div>
   <p class="instr">Click the timer to start or pause. Select <strong>A</strong> if Column A is greater, <strong>B</strong> if Column B is greater, <strong>C</strong> if the two quantities are equal, or <strong>D</strong> if the relationship cannot be determined. No calculator.</p>
   <div class="formula-strip"><span class="fs-label">QC Protocol</span><span class="fml">Simplify before computing</span><span class="fml">Test 0 · 1 · negatives · fractions</span><span class="fml">Pure numbers ≠ Choice D</span></div>
-  <div class="prob-grid tri">
+  <div class="prob-grid mathset qc">
     <article class="prob" id="m1">
       <div class="prob-num">Problem 1 <span class="lvl lvl-2">L2</span></div>
       <p class="prob-q">Line <span class="tex" data-tex="k"><i>k</i></span> passes through (0, 4) and (6, 0). Line <span class="tex" data-tex="j"><i>j</i></span> is perpendicular to line <span class="tex" data-tex="k"><i>k</i></span>.</p>
@@ -1045,41 +1058,60 @@
       <textarea class="work-area" style="margin-top:auto" aria-label="Problem 3 work" placeholder="Find the cycle of units digits…"></textarea>
       <div class="mc-opts row4"><label class="mc-opt"><input type="radio" name="qc3" value="A"><span class="bubble"></span><span>A</span></label><label class="mc-opt"><input type="radio" name="qc3" value="B"><span class="bubble"></span><span>B</span></label><label class="mc-opt"><input type="radio" name="qc3" value="C"><span class="bubble"></span><span>C</span></label><label class="mc-opt"><input type="radio" name="qc3" value="D"><span class="bubble"></span><span>D</span></label></div>
     </article>
+    <article class="prob" id="m4">
+      <div class="prob-num">Problem 4 <span class="lvl lvl-5">L5</span></div>
+      <p class="prob-q"><span class="tex" data-tex="a"><i>a</i></span> and <span class="tex" data-tex="b"><i>b</i></span> are <strong>different</strong> positive integers with <span class="tex" data-tex="ab=36"><i>ab</i> = 36</span>.</p>
+      <div class="qc-cols">
+        <div class="qc-col"><div class="qc-col-h">Column A</div><div class="qc-col-v">Least possible value of <span class="tex" data-tex="a+b"><i>a</i> + <i>b</i></span></div></div>
+        <div class="qc-col"><div class="qc-col-h">Column B</div><div class="qc-col-v">13</div></div>
+      </div>
+      <textarea class="work-area" style="margin-top:auto" aria-label="Problem 4 work" placeholder="List the factor pairs…"></textarea>
+      <div class="mc-opts row4"><label class="mc-opt"><input type="radio" name="qc4" value="A"><span class="bubble"></span><span>A</span></label><label class="mc-opt"><input type="radio" name="qc4" value="B"><span class="bubble"></span><span>B</span></label><label class="mc-opt"><input type="radio" name="qc4" value="C"><span class="bubble"></span><span>C</span></label><label class="mc-opt"><input type="radio" name="qc4" value="D"><span class="bubble"></span><span>D</span></label></div>
+    </article>
   </div>
-  <hr class="divider">
+  <div class="page-foot"><span>2026 Digital ISEE · Upper Level · Activity Sheet 2 of 4</span><span>Page 1 / 6</span></div>
+</section>
+
+<section class="sheet page-break " aria-label="Activity sheet page 2">
   <div class="section-hd">
     <h2>Part B — Section 4: Mathematics Achievement</h2>
-    <span class="badge badge-sand">3 Problems · <button type="button" class="section-timer" data-seconds="180" aria-label="Part B timer, click to start or pause" aria-pressed="false">03:00</button></span>
+    <span class="badge badge-sand">4 Problems · <button type="button" class="section-timer" data-seconds="240" aria-label="Part B timer, click to start or pause" aria-pressed="false">04:00</button></span>
   </div>
   <p class="instr">Real pace is under a minute per problem. If one stalls you at about 60 seconds, mark it, guess, move on, and return if time remains.</p>
   <div class="formula-strip"><span class="fs-label">Toolkit</span><span class="fml">|x − c| &lt; r: one stretch</span><span class="fml">|x − c| &gt; r: two pieces</span><span class="fml">nth term: n − 1 steps</span><span class="fml">Perpendicular slopes multiply to −1</span><span class="fml">Pure amount = percent × total</span></div>
-  <div class="prob-grid tri">
-    <article class="prob" id="m4">
-      <div class="prob-num">Problem 4 <span class="lvl lvl-3">L3</span></div>
-      <p class="prob-q">In the sequence 2, 6, 18, 54, …, how much greater is the 8th term than the 6th term?</p>
-      <textarea class="work-area" aria-label="Problem 4 work" placeholder="Write the rule with an exponent…"></textarea>
-      <div class="answer-box"><label for="ans-m4">Difference =</label><input id="ans-m4" type="text" autocomplete="off" aria-label="Problem 4 final answer"></div>
-    </article>
+  <div class="prob-grid mathset ma">
     <article class="prob" id="m5">
       <div class="prob-num">Problem 5 <span class="lvl lvl-3">L3</span></div>
-      <p class="prob-q">A jeweler melts 30 grams of an alloy that is 40% silver with <span class="tex" data-tex="x"><i>x</i></span> grams of an alloy that is 75% silver. The result is 60% silver. Find <span class="tex" data-tex="x"><i>x</i></span>.</p>
-      <textarea class="work-area" aria-label="Problem 5 work" placeholder="Grams of pure silver on each side…"></textarea>
-      <div class="answer-box"><label for="ans-m5"><span class="tex" data-tex="x ="><i>x</i> =</span></label><input id="ans-m5" type="text" autocomplete="off" aria-label="Problem 5 final answer"><span>grams</span></div>
+      <p class="prob-q">In the sequence 2, 6, 18, 54, …, how much greater is the 8th term than the 6th term?</p>
+      <textarea class="work-area" aria-label="Problem 5 work" placeholder="Write the rule with an exponent…"></textarea>
+      <div class="answer-box"><label for="ans-m5">Difference =</label><input id="ans-m5" type="text" autocomplete="off" aria-label="Problem 5 final answer"></div>
     </article>
     <article class="prob" id="m6">
-      <div class="prob-num">Problem 6 <span class="lvl lvl-4">L4</span></div>
+      <div class="prob-num">Problem 6 <span class="lvl lvl-3">L3</span></div>
+      <p class="prob-q">A jeweler melts 30 grams of an alloy that is 40% silver with <span class="tex" data-tex="x"><i>x</i></span> grams of an alloy that is 75% silver. The result is 60% silver. Find <span class="tex" data-tex="x"><i>x</i></span>.</p>
+      <textarea class="work-area" aria-label="Problem 6 work" placeholder="Grams of pure silver on each side…"></textarea>
+      <div class="answer-box"><label for="ans-m6"><span class="tex" data-tex="x ="><i>x</i> =</span></label><input id="ans-m6" type="text" autocomplete="off" aria-label="Problem 6 final answer"><span>grams</span></div>
+    </article>
+    <article class="prob" id="m7">
+      <div class="prob-num">Problem 7 <span class="lvl lvl-4">L4</span></div>
       <p class="prob-q">How many integers satisfy <strong>both</strong> <span class="tex" data-tex="|x-8|\le 3">|<i>x</i> − 8| ≤ 3</span> and <span class="tex" data-tex="|x-2|>4">|<i>x</i> − 2| &gt; 4</span>?</p>
-      <textarea class="work-area" aria-label="Problem 6 work" placeholder="Solve each, then find the overlap…"></textarea>
-      <div class="answer-box"><label for="ans-m6">Count =</label><input id="ans-m6" type="text" autocomplete="off" aria-label="Problem 6 final answer"><span>integers</span></div>
+      <textarea class="work-area" aria-label="Problem 7 work" placeholder="Solve each, then find the overlap…"></textarea>
+      <div class="answer-box"><label for="ans-m7">Count =</label><input id="ans-m7" type="text" autocomplete="off" aria-label="Problem 7 final answer"><span>integers</span></div>
+    </article>
+    <article class="prob" id="m8">
+      <div class="prob-num">Problem 8 <span class="lvl lvl-5">L5</span></div>
+      <p class="prob-q">A 40-liter tank is full of a 25% acid solution. Some of the solution is drained and replaced with the same amount of pure acid, leaving a 40% acid solution. How many liters were drained?</p>
+      <textarea class="work-area" aria-label="Problem 8 work" placeholder="Track the liters of pure acid…"></textarea>
+      <div class="answer-box"><label for="ans-m8">Drained =</label><input id="ans-m8" type="text" autocomplete="off" aria-label="Problem 8 final answer"><span>L</span></div>
     </article>
   </div>
-  <div class="page-foot"><span>2026 Digital ISEE · Upper Level · Activity Sheet 2 of 4</span><span>Page 1 / 5</span></div>
+  <div class="page-foot"><span>2026 Digital ISEE · Upper Level · Activity Sheet 2 of 4</span><span>Page 2 / 6</span></div>
 </section>
 
-<section class="sheet page-break vocab" aria-label="Activity sheet page 2">
+<section class="sheet page-break vocab long" aria-label="Activity sheet page 3">
   <div class="section-hd">
     <h2>Part C — Section 1: Verbal Reasoning (Synonyms)</h2>
-    <span class="badge badge-purple">10 Questions · <button type="button" class="section-timer" data-seconds="300" aria-label="Part C timer, click to start or pause" aria-pressed="false">05:00</button></span>
+    <span class="badge badge-purple">11 Questions · <button type="button" class="section-timer" data-seconds="330" aria-label="Part C timer, click to start or pause" aria-pressed="false">05:30</button></span>
   </div>
   <p class="instr">Choose the word or phrase closest in meaning to the word in capital letters. About 30 seconds each: find the root or a familiar sentence, assign a + or − charge, eliminate, then answer every item.</p>
   <div class="formula-strip"><span class="fs-label">Four Gates</span><span class="fml">Root</span><span class="fml">Context</span><span class="fml">Charge (+ / −)</span><span class="fml">Eliminate</span></div>
@@ -1128,52 +1160,57 @@
     <div class="mc-q-text"><span class="qnum">Q10.</span> <strong>RECALCITRANT</strong> most nearly means: <span class="lvl lvl-4">L4</span></div>
     <div class="mc-opts"><label class="mc-opt"><input type="radio" name="vq10" value="A"><span class="bubble"></span><span>A) defiant</span></label><label class="mc-opt"><input type="radio" name="vq10" value="B"><span class="bubble"></span><span>B) forgetful</span></label><label class="mc-opt"><input type="radio" name="vq10" value="C"><span class="bubble"></span><span>C) repetitive</span></label><label class="mc-opt"><input type="radio" name="vq10" value="D"><span class="bubble"></span><span>D) hesitant</span></label></div>
   </article>
-  <div class="page-foot"><span>2026 Digital ISEE · Upper Level · Activity Sheet 2 of 4</span><span>Page 2 / 5</span></div>
+  <article class="mc-q" id="v11">
+    <div class="mc-q-text"><span class="qnum">Q11.</span> <strong>PUSILLANIMOUS</strong> most nearly means: <span class="lvl lvl-5">L5</span></div>
+    <label class="pred-row">Root or charge first: <input type="text" aria-label="Question 11 prediction" placeholder="Predict before reading choices…"></label>
+    <div class="mc-opts"><label class="mc-opt"><input type="radio" name="vq11" value="A"><span class="bubble"></span><span>A) sickly</span></label><label class="mc-opt"><input type="radio" name="vq11" value="B"><span class="bubble"></span><span>B) cowardly</span></label><label class="mc-opt"><input type="radio" name="vq11" value="C"><span class="bubble"></span><span>C) mischievous</span></label><label class="mc-opt"><input type="radio" name="vq11" value="D"><span class="bubble"></span><span>D) quarrelsome</span></label></div>
+  </article>
+  <div class="page-foot"><span>2026 Digital ISEE · Upper Level · Activity Sheet 2 of 4</span><span>Page 3 / 6</span></div>
 </section>
 
-<section class="sheet page-break vocab" aria-label="Activity sheet page 3">
+<section class="sheet page-break vocab" aria-label="Activity sheet page 4">
   <div class="section-hd">
     <h2>Part D — Section 1: Sentence Completions</h2>
     <span class="badge badge-green">8 Questions · <button type="button" class="section-timer" data-seconds="240" aria-label="Part D timer, click to start or pause" aria-pressed="false">04:00</button></span>
   </div>
   <p class="instr">Choose the word or pair of words that best completes the sentence. Circle the pivot word in your head, predict each blank, then test one blank at a time.</p>
   <div class="formula-strip"><span class="fs-label">Pivot Check</span><span class="fml">Flip: although · unlike · far from · instead</span><span class="fml">Continue: because · so · colon or semicolon</span><span class="fml">Both blanks must work</span></div>
-  <article class="mc-q" id="v11">
-    <div class="mc-q-text"><span class="qnum">Q11.</span> The botanist's <span class="blank" aria-label="blank"></span> records, in which every specimen was dated, measured, and sketched, proved invaluable to later <span class="keep">researchers. <span class="lvl lvl-2">L2</span></span></div>
-    <div class="mc-opts"><label class="mc-opt"><input type="radio" name="vq11" value="A"><span class="bubble"></span><span>A) painstaking</span></label><label class="mc-opt"><input type="radio" name="vq11" value="B"><span class="bubble"></span><span>B) haphazard</span></label><label class="mc-opt"><input type="radio" name="vq11" value="C"><span class="bubble"></span><span>C) fleeting</span></label><label class="mc-opt"><input type="radio" name="vq11" value="D"><span class="bubble"></span><span>D) speculative</span></label></div>
-  </article>
   <article class="mc-q" id="v12">
-    <div class="mc-q-text"><span class="qnum">Q12.</span> Unlike his <span class="blank" aria-label="blank"></span> predecessor, who consulted no one, the new principal sought advice before making any <span class="keep">decision. <span class="lvl lvl-4">L4</span></span></div>
-    <div class="mc-opts"><label class="mc-opt"><input type="radio" name="vq12" value="A"><span class="bubble"></span><span>A) diplomatic</span></label><label class="mc-opt"><input type="radio" name="vq12" value="B"><span class="bubble"></span><span>B) autocratic</span></label><label class="mc-opt"><input type="radio" name="vq12" value="C"><span class="bubble"></span><span>C) indecisive</span></label><label class="mc-opt"><input type="radio" name="vq12" value="D"><span class="bubble"></span><span>D) amiable</span></label></div>
+    <div class="mc-q-text"><span class="qnum">Q12.</span> The botanist's <span class="blank" aria-label="blank"></span> records, in which every specimen was dated, measured, and sketched, proved invaluable to later <span class="keep">researchers. <span class="lvl lvl-2">L2</span></span></div>
+    <div class="mc-opts"><label class="mc-opt"><input type="radio" name="vq12" value="A"><span class="bubble"></span><span>A) painstaking</span></label><label class="mc-opt"><input type="radio" name="vq12" value="B"><span class="bubble"></span><span>B) haphazard</span></label><label class="mc-opt"><input type="radio" name="vq12" value="C"><span class="bubble"></span><span>C) fleeting</span></label><label class="mc-opt"><input type="radio" name="vq12" value="D"><span class="bubble"></span><span>D) speculative</span></label></div>
   </article>
   <article class="mc-q" id="v13">
-    <div class="mc-q-text"><span class="qnum">Q13.</span> The medicine does not cure the illness; it merely <span class="blank" aria-label="blank"></span> the symptoms for a few <span class="keep">hours. <span class="lvl lvl-3">L3</span></span></div>
-    <div class="mc-opts"><label class="mc-opt"><input type="radio" name="vq13" value="A"><span class="bubble"></span><span>A) aggravates</span></label><label class="mc-opt"><input type="radio" name="vq13" value="B"><span class="bubble"></span><span>B) eradicates</span></label><label class="mc-opt"><input type="radio" name="vq13" value="C"><span class="bubble"></span><span>C) alleviates</span></label><label class="mc-opt"><input type="radio" name="vq13" value="D"><span class="bubble"></span><span>D) diagnoses</span></label></div>
+    <div class="mc-q-text"><span class="qnum">Q13.</span> Unlike his <span class="blank" aria-label="blank"></span> predecessor, who consulted no one, the new principal sought advice before making any <span class="keep">decision. <span class="lvl lvl-4">L4</span></span></div>
+    <div class="mc-opts"><label class="mc-opt"><input type="radio" name="vq13" value="A"><span class="bubble"></span><span>A) diplomatic</span></label><label class="mc-opt"><input type="radio" name="vq13" value="B"><span class="bubble"></span><span>B) autocratic</span></label><label class="mc-opt"><input type="radio" name="vq13" value="C"><span class="bubble"></span><span>C) indecisive</span></label><label class="mc-opt"><input type="radio" name="vq13" value="D"><span class="bubble"></span><span>D) amiable</span></label></div>
   </article>
   <article class="mc-q" id="v14">
-    <div class="mc-q-text"><span class="qnum">Q14.</span> Even the most <span class="blank" aria-label="blank"></span> members of the audience were won over by the demonstration and admitted that they had been <span class="keep">mistaken. <span class="lvl lvl-3">L3</span></span></div>
-    <div class="mc-opts"><label class="mc-opt"><input type="radio" name="vq14" value="A"><span class="bubble"></span><span>A) gullible</span></label><label class="mc-opt"><input type="radio" name="vq14" value="B"><span class="bubble"></span><span>B) enthusiastic</span></label><label class="mc-opt"><input type="radio" name="vq14" value="C"><span class="bubble"></span><span>C) attentive</span></label><label class="mc-opt"><input type="radio" name="vq14" value="D"><span class="bubble"></span><span>D) skeptical</span></label></div>
+    <div class="mc-q-text"><span class="qnum">Q14.</span> The medicine does not cure the illness; it merely <span class="blank" aria-label="blank"></span> the symptoms for a few <span class="keep">hours. <span class="lvl lvl-3">L3</span></span></div>
+    <div class="mc-opts"><label class="mc-opt"><input type="radio" name="vq14" value="A"><span class="bubble"></span><span>A) aggravates</span></label><label class="mc-opt"><input type="radio" name="vq14" value="B"><span class="bubble"></span><span>B) eradicates</span></label><label class="mc-opt"><input type="radio" name="vq14" value="C"><span class="bubble"></span><span>C) alleviates</span></label><label class="mc-opt"><input type="radio" name="vq14" value="D"><span class="bubble"></span><span>D) diagnoses</span></label></div>
   </article>
   <article class="mc-q" id="v15">
-    <div class="mc-q-text"><span class="qnum">Q15.</span> The animal is so <span class="blank" aria-label="blank"></span> that a researcher may wait weeks merely to glimpse <span class="keep">one. <span class="lvl lvl-3">L3</span></span></div>
-    <div class="mc-opts"><label class="mc-opt"><input type="radio" name="vq15" value="A"><span class="bubble"></span><span>A) conspicuous</span></label><label class="mc-opt"><input type="radio" name="vq15" value="B"><span class="bubble"></span><span>B) voracious</span></label><label class="mc-opt"><input type="radio" name="vq15" value="C"><span class="bubble"></span><span>C) docile</span></label><label class="mc-opt"><input type="radio" name="vq15" value="D"><span class="bubble"></span><span>D) reclusive</span></label></div>
+    <div class="mc-q-text"><span class="qnum">Q15.</span> Even the most <span class="blank" aria-label="blank"></span> members of the audience were won over by the demonstration and admitted that they had been <span class="keep">mistaken. <span class="lvl lvl-3">L3</span></span></div>
+    <div class="mc-opts"><label class="mc-opt"><input type="radio" name="vq15" value="A"><span class="bubble"></span><span>A) gullible</span></label><label class="mc-opt"><input type="radio" name="vq15" value="B"><span class="bubble"></span><span>B) enthusiastic</span></label><label class="mc-opt"><input type="radio" name="vq15" value="C"><span class="bubble"></span><span>C) attentive</span></label><label class="mc-opt"><input type="radio" name="vq15" value="D"><span class="bubble"></span><span>D) skeptical</span></label></div>
   </article>
   <article class="mc-q" id="v16">
-    <div class="mc-q-text"><span class="qnum">Q16.</span> The inventor was not discouraged by failure; on the contrary, each <span class="blank" aria-label="blank"></span> seemed only to <span class="blank" aria-label="blank"></span> her <span class="keep">determination. <span class="lvl lvl-3">L3</span></span></div>
-    <div class="mc-opts"><label class="mc-opt"><input type="radio" name="vq16" value="A"><span class="bubble"></span><span>A) setback … strengthen</span></label><label class="mc-opt"><input type="radio" name="vq16" value="B"><span class="bubble"></span><span>B) triumph … weaken</span></label><label class="mc-opt"><input type="radio" name="vq16" value="C"><span class="bubble"></span><span>C) setback … sap</span></label><label class="mc-opt"><input type="radio" name="vq16" value="D"><span class="bubble"></span><span>D) reward … bolster</span></label></div>
+    <div class="mc-q-text"><span class="qnum">Q16.</span> The animal is so <span class="blank" aria-label="blank"></span> that a researcher may wait weeks merely to glimpse <span class="keep">one. <span class="lvl lvl-3">L3</span></span></div>
+    <div class="mc-opts"><label class="mc-opt"><input type="radio" name="vq16" value="A"><span class="bubble"></span><span>A) conspicuous</span></label><label class="mc-opt"><input type="radio" name="vq16" value="B"><span class="bubble"></span><span>B) voracious</span></label><label class="mc-opt"><input type="radio" name="vq16" value="C"><span class="bubble"></span><span>C) docile</span></label><label class="mc-opt"><input type="radio" name="vq16" value="D"><span class="bubble"></span><span>D) reclusive</span></label></div>
   </article>
   <article class="mc-q" id="v17">
-    <div class="mc-q-text"><span class="qnum">Q17.</span> Since the evidence for the claim was largely <span class="blank" aria-label="blank"></span>, the journal declined to publish it until more <span class="blank" aria-label="blank"></span> data could be <span class="keep">gathered. <span class="lvl lvl-4">L4</span></span></div>
-    <div class="mc-opts"><label class="mc-opt"><input type="radio" name="vq17" value="A"><span class="bubble"></span><span>A) conclusive … ample</span></label><label class="mc-opt"><input type="radio" name="vq17" value="B"><span class="bubble"></span><span>B) anecdotal … rigorous</span></label><label class="mc-opt"><input type="radio" name="vq17" value="C"><span class="bubble"></span><span>C) anecdotal … dubious</span></label><label class="mc-opt"><input type="radio" name="vq17" value="D"><span class="bubble"></span><span>D) systematic … casual</span></label></div>
+    <div class="mc-q-text"><span class="qnum">Q17.</span> The inventor was not discouraged by failure; on the contrary, each <span class="blank" aria-label="blank"></span> seemed only to <span class="blank" aria-label="blank"></span> her <span class="keep">determination. <span class="lvl lvl-3">L3</span></span></div>
+    <div class="mc-opts"><label class="mc-opt"><input type="radio" name="vq17" value="A"><span class="bubble"></span><span>A) setback … strengthen</span></label><label class="mc-opt"><input type="radio" name="vq17" value="B"><span class="bubble"></span><span>B) triumph … weaken</span></label><label class="mc-opt"><input type="radio" name="vq17" value="C"><span class="bubble"></span><span>C) setback … sap</span></label><label class="mc-opt"><input type="radio" name="vq17" value="D"><span class="bubble"></span><span>D) reward … bolster</span></label></div>
   </article>
   <article class="mc-q" id="v18">
-    <div class="mc-q-text"><span class="qnum">Q18.</span> The mayor's speech, which was intended to <span class="blank" aria-label="blank"></span> residents' fears, was so vague that it only <span class="blank" aria-label="blank"></span> <span class="keep">them. <span class="lvl lvl-4">L4</span></span></div>
-    <div class="mc-opts"><label class="mc-opt"><input type="radio" name="vq18" value="A"><span class="bubble"></span><span>A) stoke … intensified</span></label><label class="mc-opt"><input type="radio" name="vq18" value="B"><span class="bubble"></span><span>B) dismiss … resolved</span></label><label class="mc-opt"><input type="radio" name="vq18" value="C"><span class="bubble"></span><span>C) allay … compounded</span></label><label class="mc-opt"><input type="radio" name="vq18" value="D"><span class="bubble"></span><span>D) allay … dispelled</span></label></div>
+    <div class="mc-q-text"><span class="qnum">Q18.</span> Since the evidence for the claim was largely <span class="blank" aria-label="blank"></span>, the journal declined to publish it until more <span class="blank" aria-label="blank"></span> data could be <span class="keep">gathered. <span class="lvl lvl-4">L4</span></span></div>
+    <div class="mc-opts"><label class="mc-opt"><input type="radio" name="vq18" value="A"><span class="bubble"></span><span>A) conclusive … ample</span></label><label class="mc-opt"><input type="radio" name="vq18" value="B"><span class="bubble"></span><span>B) anecdotal … rigorous</span></label><label class="mc-opt"><input type="radio" name="vq18" value="C"><span class="bubble"></span><span>C) anecdotal … dubious</span></label><label class="mc-opt"><input type="radio" name="vq18" value="D"><span class="bubble"></span><span>D) systematic … casual</span></label></div>
   </article>
-  <div class="page-foot"><span>2026 Digital ISEE · Upper Level · Activity Sheet 2 of 4</span><span>Page 3 / 5</span></div>
+  <article class="mc-q" id="v19">
+    <div class="mc-q-text"><span class="qnum">Q19.</span> The mayor's speech, which was intended to <span class="blank" aria-label="blank"></span> residents' fears, was so vague that it only <span class="blank" aria-label="blank"></span> <span class="keep">them. <span class="lvl lvl-4">L4</span></span></div>
+    <div class="mc-opts"><label class="mc-opt"><input type="radio" name="vq19" value="A"><span class="bubble"></span><span>A) stoke … intensified</span></label><label class="mc-opt"><input type="radio" name="vq19" value="B"><span class="bubble"></span><span>B) dismiss … resolved</span></label><label class="mc-opt"><input type="radio" name="vq19" value="C"><span class="bubble"></span><span>C) allay … compounded</span></label><label class="mc-opt"><input type="radio" name="vq19" value="D"><span class="bubble"></span><span>D) allay … dispelled</span></label></div>
+  </article>
+  <div class="page-foot"><span>2026 Digital ISEE · Upper Level · Activity Sheet 2 of 4</span><span>Page 4 / 6</span></div>
 </section>
 
-<section class="sheet page-break reading" aria-label="Activity sheet page 4">
+<section class="sheet page-break reading" aria-label="Activity sheet page 5">
   <div class="section-hd">
     <h2>Part E — Section 3: Reading Comprehension</h2>
     <span class="badge badge-blue">6 Questions · <button type="button" class="section-timer" data-seconds="350" aria-label="Part E timer, click to start or pause" aria-pressed="false">05:50</button></span>
@@ -1202,34 +1239,34 @@
     <div class="map-strip" aria-label="Paragraph notes"><label class="map-cell">¶1: <input type="text" placeholder="3–6 words…" aria-label="Paragraph 1 notes"></label><label class="map-cell">¶2: <input type="text" placeholder="3–6 words…" aria-label="Paragraph 2 notes"></label><label class="map-cell">¶3: <input type="text" placeholder="3–6 words…" aria-label="Paragraph 3 notes"></label><label class="map-cell">¶4: <input type="text" placeholder="3–6 words…" aria-label="Paragraph 4 notes"></label></div>
     <label class="map-cell gist">Gist: <input type="text" placeholder="This passage is about… and the author’s point is…" aria-label="One-line gist"></label>
   </div>
-  <article class="mc-q" id="r19">
-    <div class="mc-q-text"><span class="proof">Proof ¶ <input type="text" aria-label="Question 19 proof paragraph"></span><span class="qnum">Q19.</span> The primary purpose of the passage is to: <span class="lvl lvl-2">L2</span></div>
-    <div class="mc-opts"><label class="mc-opt"><input type="radio" name="rq19" value="A"><span class="bubble"></span><span>A) explain how a practical problem led to time zones before any federal law required them</span></label><label class="mc-opt"><input type="radio" name="rq19" value="B"><span class="bubble"></span><span>B) argue that private companies should be allowed to write laws</span></label><label class="mc-opt"><input type="radio" name="rq19" value="C"><span class="bubble"></span><span>C) describe the methods early towns used to observe the sun</span></label><label class="mc-opt"><input type="radio" name="rq19" value="D"><span class="bubble"></span><span>D) criticize the communities that refused to give up sun time</span></label></div>
-  </article>
   <article class="mc-q" id="r20">
-    <div class="mc-q-text"><span class="proof">Proof ¶ <input type="text" aria-label="Question 20 proof paragraph"></span><span class="qnum">Q20.</span> According to [¶3], some places experienced two noons because: <span class="lvl lvl-2">L2</span></div>
-    <div class="mc-opts"><label class="mc-opt"><input type="radio" name="rq20" value="A"><span class="bubble"></span><span>A) the sun stood at its highest point twice on that date</span></label><label class="mc-opt"><input type="radio" name="rq20" value="B"><span class="bubble"></span><span>B) Congress ordered a second ceremony at midday</span></label><label class="mc-opt"><input type="radio" name="rq20" value="C"><span class="bubble"></span><span>C) each railroad company continued to keep its own noon</span></label><label class="mc-opt"><input type="radio" name="rq20" value="D"><span class="bubble"></span><span>D) their clocks were turned back, so twelve o’clock was reached a second time</span></label></div>
+    <div class="mc-q-text"><span class="proof">Proof ¶ <input type="text" aria-label="Question 20 proof paragraph"></span><span class="qnum">Q20.</span> The primary purpose of the passage is to: <span class="lvl lvl-2">L2</span></div>
+    <div class="mc-opts"><label class="mc-opt"><input type="radio" name="rq20" value="A"><span class="bubble"></span><span>A) explain how a practical problem led to time zones before any federal law required them</span></label><label class="mc-opt"><input type="radio" name="rq20" value="B"><span class="bubble"></span><span>B) argue that private companies should be allowed to write laws</span></label><label class="mc-opt"><input type="radio" name="rq20" value="C"><span class="bubble"></span><span>C) describe the methods early towns used to observe the sun</span></label><label class="mc-opt"><input type="radio" name="rq20" value="D"><span class="bubble"></span><span>D) criticize the communities that refused to give up sun time</span></label></div>
   </article>
   <article class="mc-q" id="r21">
-    <div class="mc-q-text"><span class="proof">Proof ¶ <input type="text" aria-label="Question 21 proof paragraph"></span><span class="qnum">Q21.</span> In [¶4], “ratifying” most nearly means: <span class="lvl lvl-3">L3</span></div>
-    <div class="mc-opts"><label class="mc-opt"><input type="radio" name="rq21" value="A"><span class="bubble"></span><span>A) formally approving</span></label><label class="mc-opt"><input type="radio" name="rq21" value="B"><span class="bubble"></span><span>B) carefully calculating</span></label><label class="mc-opt"><input type="radio" name="rq21" value="C"><span class="bubble"></span><span>C) deliberately delaying</span></label><label class="mc-opt"><input type="radio" name="rq21" value="D"><span class="bubble"></span><span>D) completely replacing</span></label></div>
+    <div class="mc-q-text"><span class="proof">Proof ¶ <input type="text" aria-label="Question 21 proof paragraph"></span><span class="qnum">Q21.</span> According to [¶3], some places experienced two noons because: <span class="lvl lvl-2">L2</span></div>
+    <div class="mc-opts"><label class="mc-opt"><input type="radio" name="rq21" value="A"><span class="bubble"></span><span>A) the sun stood at its highest point twice on that date</span></label><label class="mc-opt"><input type="radio" name="rq21" value="B"><span class="bubble"></span><span>B) Congress ordered a second ceremony at midday</span></label><label class="mc-opt"><input type="radio" name="rq21" value="C"><span class="bubble"></span><span>C) each railroad company continued to keep its own noon</span></label><label class="mc-opt"><input type="radio" name="rq21" value="D"><span class="bubble"></span><span>D) their clocks were turned back, so twelve o’clock was reached a second time</span></label></div>
   </article>
   <article class="mc-q" id="r22">
-    <div class="mc-q-text"><span class="proof">Proof ¶ <input type="text" aria-label="Question 22 proof paragraph"></span><span class="qnum">Q22.</span> How does [¶2] relate to [¶1]? <span class="lvl lvl-3">L3</span></div>
-    <div class="mc-opts"><label class="mc-opt"><input type="radio" name="rq22" value="A"><span class="bubble"></span><span>A) It disputes the historical claim made in [¶1].</span></label><label class="mc-opt"><input type="radio" name="rq22" value="B"><span class="bubble"></span><span>B) It shows how a new technology made a once-minor difference dangerous.</span></label><label class="mc-opt"><input type="radio" name="rq22" value="C"><span class="bubble"></span><span>C) It lists further advantages of keeping local sun time.</span></label><label class="mc-opt"><input type="radio" name="rq22" value="D"><span class="bubble"></span><span>D) It presents the solution to a crisis described in [¶1].</span></label></div>
+    <div class="mc-q-text"><span class="proof">Proof ¶ <input type="text" aria-label="Question 22 proof paragraph"></span><span class="qnum">Q22.</span> In [¶4], “ratifying” most nearly means: <span class="lvl lvl-3">L3</span></div>
+    <div class="mc-opts"><label class="mc-opt"><input type="radio" name="rq22" value="A"><span class="bubble"></span><span>A) formally approving</span></label><label class="mc-opt"><input type="radio" name="rq22" value="B"><span class="bubble"></span><span>B) carefully calculating</span></label><label class="mc-opt"><input type="radio" name="rq22" value="C"><span class="bubble"></span><span>C) deliberately delaying</span></label><label class="mc-opt"><input type="radio" name="rq22" value="D"><span class="bubble"></span><span>D) completely replacing</span></label></div>
   </article>
   <article class="mc-q" id="r23">
-    <div class="mc-q-text"><span class="proof">Proof ¶ <input type="text" aria-label="Question 23 proof paragraph"></span><span class="qnum">Q23.</span> The passage suggests that most of the public came to accept standard time mainly because: <span class="lvl lvl-4">L4</span></div>
-    <div class="mc-opts"><label class="mc-opt"><input type="radio" name="rq23" value="A"><span class="bubble"></span><span>A) the federal government penalized towns that resisted</span></label><label class="mc-opt"><input type="radio" name="rq23" value="B"><span class="bubble"></span><span>B) critics were persuaded that private industry should set rules</span></label><label class="mc-opt"><input type="radio" name="rq23" value="C"><span class="bubble"></span><span>C) it proved useful in daily life, even without a legal requirement</span></label><label class="mc-opt"><input type="radio" name="rq23" value="D"><span class="bubble"></span><span>D) astronomers showed that sun time was inaccurate</span></label></div>
+    <div class="mc-q-text"><span class="proof">Proof ¶ <input type="text" aria-label="Question 23 proof paragraph"></span><span class="qnum">Q23.</span> How does [¶2] relate to [¶1]? <span class="lvl lvl-3">L3</span></div>
+    <div class="mc-opts"><label class="mc-opt"><input type="radio" name="rq23" value="A"><span class="bubble"></span><span>A) It disputes the historical claim made in [¶1].</span></label><label class="mc-opt"><input type="radio" name="rq23" value="B"><span class="bubble"></span><span>B) It shows how a new technology made a once-minor difference dangerous.</span></label><label class="mc-opt"><input type="radio" name="rq23" value="C"><span class="bubble"></span><span>C) It lists further advantages of keeping local sun time.</span></label><label class="mc-opt"><input type="radio" name="rq23" value="D"><span class="bubble"></span><span>D) It presents the solution to a crisis described in [¶1].</span></label></div>
   </article>
   <article class="mc-q" id="r24">
-    <div class="mc-q-text"><span class="proof">Proof ¶ <input type="text" aria-label="Question 24 proof paragraph"></span><span class="qnum">Q24.</span> The phrase “noon was whatever the sky said it was” emphasizes that: <span class="lvl lvl-3">L3</span></div>
-    <div class="mc-opts"><label class="mc-opt"><input type="radio" name="rq24" value="A"><span class="bubble"></span><span>A) cloudy weather often disrupted daily schedules</span></label><label class="mc-opt"><input type="radio" name="rq24" value="B"><span class="bubble"></span><span>B) timekeeping once depended on the sun’s position at each location</span></label><label class="mc-opt"><input type="radio" name="rq24" value="C"><span class="bubble"></span><span>C) people frequently quarreled about astronomy</span></label><label class="mc-opt"><input type="radio" name="rq24" value="D"><span class="bubble"></span><span>D) early clocks were too unreliable to be used</span></label></div>
+    <div class="mc-q-text"><span class="proof">Proof ¶ <input type="text" aria-label="Question 24 proof paragraph"></span><span class="qnum">Q24.</span> The passage suggests that most of the public came to accept standard time mainly because: <span class="lvl lvl-4">L4</span></div>
+    <div class="mc-opts"><label class="mc-opt"><input type="radio" name="rq24" value="A"><span class="bubble"></span><span>A) the federal government penalized towns that resisted</span></label><label class="mc-opt"><input type="radio" name="rq24" value="B"><span class="bubble"></span><span>B) critics were persuaded that private industry should set rules</span></label><label class="mc-opt"><input type="radio" name="rq24" value="C"><span class="bubble"></span><span>C) it proved useful in daily life, even without a legal requirement</span></label><label class="mc-opt"><input type="radio" name="rq24" value="D"><span class="bubble"></span><span>D) astronomers showed that sun time was inaccurate</span></label></div>
   </article>
-  <div class="page-foot"><span>2026 Digital ISEE · Upper Level · Activity Sheet 2 of 4</span><span>Page 4 / 5</span></div>
+  <article class="mc-q" id="r25">
+    <div class="mc-q-text"><span class="proof">Proof ¶ <input type="text" aria-label="Question 25 proof paragraph"></span><span class="qnum">Q25.</span> The phrase “noon was whatever the sky said it was” emphasizes that: <span class="lvl lvl-3">L3</span></div>
+    <div class="mc-opts"><label class="mc-opt"><input type="radio" name="rq25" value="A"><span class="bubble"></span><span>A) cloudy weather often disrupted daily schedules</span></label><label class="mc-opt"><input type="radio" name="rq25" value="B"><span class="bubble"></span><span>B) timekeeping once depended on the sun’s position at each location</span></label><label class="mc-opt"><input type="radio" name="rq25" value="C"><span class="bubble"></span><span>C) people frequently quarreled about astronomy</span></label><label class="mc-opt"><input type="radio" name="rq25" value="D"><span class="bubble"></span><span>D) early clocks were too unreliable to be used</span></label></div>
+  </article>
+  <div class="page-foot"><span>2026 Digital ISEE · Upper Level · Activity Sheet 2 of 4</span><span>Page 5 / 6</span></div>
 </section>
 
-<section class="sheet page-break " aria-label="Activity sheet page 5">
+<section class="sheet page-break " aria-label="Activity sheet page 6">
   <div class="section-hd">
     <h2>Part F — Error Log</h2>
     <span class="badge badge-coral">Required · Every Missed Problem</span>
@@ -1276,7 +1313,7 @@
 
   <p class="sources-note">Timers follow real Upper Level section pacing (Verbal 40 questions in 20 minutes, Quantitative 37 in 35, Reading 36 in 35, Math 47 in 40), rounded per drill. Source: <a href="https://resources.finalsite.net/images/v1786564629/wardlaw/yxpzbs0qojo3b7y5nmb1/20260801_E3n_ISEE_QuickFacts_DIGITAL.pdf" target="_blank" rel="noopener noreferrer">E3n ISEE Quick Facts Guide 2026–2027</a>.</p>
 
-  <div class="page-foot"><span>2026 Digital ISEE · Upper Level · Activity Sheet 2 of 4</span><span>Page 5 / 5</span></div>
+  <div class="page-foot"><span>2026 Digital ISEE · Upper Level · Activity Sheet 2 of 4</span><span>Page 6 / 6</span></div>
 </section>
 
 </main>
