@@ -1,1 +1,1695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 Digital ISEE Session 7 Homework — Upper Level</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@300..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<style>
+  /* ── Reset & Base (homework.html color scheme + index.html fonts) ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --blue:      #2563EB;
+    --blue-lt:   #EFF6FF;
+    --blue-md:   #BFDBFE;
+    --coral:     #F97066;
+    --coral-lt:  #FFF1F0;
+    --sand:      #D4A574;
+    --sand-lt:   #FDF3E7;
+    --green:     #16a34a;
+    --green-lt:  #DCFCE7;
+    --purple:    #7c3aed;
+    --purple-lt: #EDE9FE;
+    --ink:       #0f172a;
+    --slate:     #334155;
+    --muted:     #64748b;
+    --border:    #CBD5E1;
+    --bg:        #F8FAFF;
+    --white:     #FFFFFF;
+    --ff-head:   'Baloo 2', 'Nunito', sans-serif;
+    --ff-body:   'Nunito', sans-serif;
+    --ff-math:   'Nunito', sans-serif;
+    --text-xs:   clamp(0.75rem, 0.72rem + 0.12vw, 0.8rem);
+    --text-sm:   clamp(0.8125rem, 0.79rem + 0.12vw, 0.875rem);
+    --text-base: clamp(0.875rem, 0.85rem + 0.12vw, 0.94rem);
+  }
+  html { background: #e2e8f0; }
+  body {
+    font-family: var(--ff-body);
+    color: var(--ink);
+    background: var(--bg);
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 0 2rem;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
 
+  /* ── KaTeX & Fallback Math Typography (from index.html) ── */
+  .tex {
+    font-family: 'KaTeX_Main', 'Latin Modern Math', 'STIX Two Math', 'Cambria Math', 'Times New Roman', serif;
+    font-weight: 400;
+    font-size: 1.06em;
+    font-style: normal;
+    letter-spacing: 0;
+    background: transparent;
+  }
+  .tex i {
+    font-family: 'KaTeX_Math', 'Latin Modern Math', 'STIX Two Math', 'Cambria Math', 'Times New Roman', serif;
+    font-style: italic;
+  }
+  .tex sup { font-size: 0.72em; line-height: 0; }
+  .tex .katex { font-size: 1em; background: transparent; }
+
+  /* ── Sheet Container ─────────────────────────── */
+  .sheet {
+    background: var(--white);
+    margin: 1.8rem auto;
+    padding: 2.1rem 2.3rem;
+    box-shadow: 0 4px 24px rgba(37,99,235,0.10);
+    border-radius: 16px;
+  }
+
+  /* ── Header (Page 1 Only) ────────────────────── */
+  .hw-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding-bottom: 0.95rem;
+    border-bottom: 3px solid var(--blue);
+    margin-bottom: 1.25rem;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .hw-header-left h1 {
+    font-family: var(--ff-head);
+    font-size: 1.82rem;
+    font-weight: 700;
+    color: var(--blue);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+  .hw-header-left .subtitle {
+    font-size: var(--text-xs);
+    color: var(--muted);
+    font-weight: 700;
+    margin-top: 0.22rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .hw-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.38rem;
+    min-width: 225px;
+  }
+  .hw-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--text-sm);
+    color: var(--slate);
+    font-weight: 600;
+  }
+  .hw-meta-row .label {
+    background: var(--blue-lt);
+    color: var(--blue);
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    min-width: 66px;
+    text-align: center;
+  }
+  .hw-meta-row input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    border-bottom: 1.5px solid var(--border);
+    font-family: var(--ff-body);
+    font-size: var(--text-sm);
+    color: var(--ink);
+    background: transparent;
+    outline: none;
+    padding: 2px 5px;
+  }
+
+  /* ── Score Banner ────────────────────────────── */
+  .score-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(135deg, var(--blue), #1d4ed8);
+    color: white;
+    border-radius: 10px;
+    padding: 0.72rem 1.2rem;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .score-banner .title {
+    font-family: var(--ff-head);
+    font-size: 1.14rem;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+  .score-banner .sub {
+    font-size: var(--text-xs);
+    opacity: 0.92;
+  }
+  .score-cells { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+  .score-cell {
+    background: rgba(255,255,255,0.16);
+    border-radius: 8px;
+    padding: 0.3rem 0.75rem;
+    text-align: center;
+    min-width: 88px;
+  }
+  .score-cell .sc-val {
+    font-family: var(--ff-head);
+    font-size: 1.12rem;
+    font-weight: 700;
+  }
+  .score-cell .sc-val input {
+    width: 2.3rem;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid rgba(255,255,255,0.68);
+    color: white;
+    font-family: var(--ff-head);
+    font-size: 1.12rem;
+    font-weight: 700;
+    text-align: center;
+    outline: none;
+    appearance: textfield;
+    -moz-appearance: textfield;
+  }
+  .score-cell .sc-val input::-webkit-outer-spin-button,
+  .score-cell .sc-val input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  .score-cell .sc-val input::placeholder { color: rgba(255,255,255,0.78); }
+  .score-cell .sc-lbl {
+    font-size: var(--text-xs);
+    opacity: 0.92;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  /* ── Section Header & Section Timer ──────────── */
+  .section-hd {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 0.2rem 0 0.7rem;
+    flex-wrap: wrap;
+  }
+  .section-hd h2 {
+    font-family: var(--ff-head);
+    font-size: 1.24rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+  .section-hd .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-left: auto;
+  }
+  .badge-blue   { background: var(--blue-lt);   color: var(--blue);   border: 1px solid var(--blue-md); }
+  .badge-coral  { background: var(--coral-lt);  color: #c2410c;       border: 1px solid #fca5a5; }
+  .badge-green  { background: var(--green-lt);  color: var(--green);  border: 1px solid #86efac; }
+  .badge-purple { background: var(--purple-lt); color: var(--purple); border: 1px solid #c4b5fd; }
+  .badge-sand   { background: var(--sand-lt);   color: #92400e;       border: 1px solid #fcd34d; }
+
+  .section-timer {
+    appearance: none;
+    border: 0;
+    border-radius: 12px;
+    padding: 2px 7px;
+    background: rgba(15,23,42,0.07);
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    white-space: nowrap;
+    min-width: 4.4em;
+    min-height: 24px;
+    text-align: center;
+    transition: background 0.15s, color 0.15s;
+  }
+  .section-timer:hover:not(:disabled) { background: rgba(15,23,42,0.14); }
+  .section-timer.running { background: #92400e; color: #ffffff; }
+  .section-timer.expired { background: #b91c1c; color: #ffffff; cursor: default; }
+
+  /* ── Instruction & Formula Strips ────────────── */
+  .instr {
+    font-size: var(--text-xs);
+    color: var(--slate);
+    line-height: 1.48;
+    margin-bottom: 0.8rem;
+    padding: 0.4rem 0.78rem;
+    background: var(--blue-lt);
+    border-left: 3px solid var(--blue);
+    border-radius: 0 6px 6px 0;
+  }
+  .formula-strip {
+    display: flex;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+    background: var(--blue-lt);
+    border: 1.5px solid var(--blue-md);
+    border-radius: 10px;
+    padding: 0.52rem 0.85rem;
+    margin-bottom: 0.85rem;
+    align-items: center;
+  }
+  .formula-strip .fs-label {
+    font-size: var(--text-xs);
+    font-weight: 800;
+    color: var(--blue);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-right: 0.25rem;
+  }
+  .fml {
+    background: var(--white);
+    border: 1.5px solid var(--blue-md);
+    border-radius: 7px;
+    padding: 0.18rem 0.58rem;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: #1e3a8a;
+    font-family: var(--ff-head);
+  }
+
+  /* ── Grayscale Level Pills (matching homework.html) ── */
+  .lvl {
+    display: inline-block;
+    font-size: var(--text-xs);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 1px 8px;
+    border-radius: 20px;
+    vertical-align: middle;
+    margin-left: 0.3rem;
+  }
+  .lvl-1 { background: #eceff3; color: #334155; }
+  .lvl-2 { background: #d9d9d9; color: #1f2937; }
+  .lvl-3 { background: #bdbdbd; color: #111827; }
+  .lvl-4 { background: #6b7280; color: #ffffff; }
+
+  /* ── Problem Cards & Quantitative Comparison Columns ── */
+  .prob-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.88rem;
+  }
+  .prob-grid.single { grid-template-columns: 1fr; }
+  .prob {
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 0.75rem 0.9rem;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  .prob-num {
+    font-family: var(--ff-head);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.28rem;
+  }
+  .prob-q {
+    font-size: var(--text-base);
+    color: var(--ink);
+    font-weight: 600;
+    line-height: 1.5;
+    margin-bottom: 0.42rem;
+  }
+  .prob-q strong { color: #374151; font-weight: 800; }
+
+  .qc-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.45rem;
+    margin: 0.2rem 0 0.42rem;
+  }
+  .qc-col {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 0.36rem 0.5rem;
+    text-align: center;
+  }
+  .qc-col-h {
+    font-size: var(--text-xs);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    margin-bottom: 0.14rem;
+  }
+  .qc-col-v {
+    font-family: var(--ff-math);
+    font-weight: 700;
+    font-size: var(--text-base);
+    color: var(--ink);
+    line-height: 1.35;
+  }
+
+  .fig { display: flex; justify-content: center; margin: 0.28rem 0 0.42rem; }
+  .fig svg { max-width: 100%; height: auto; overflow: visible; }
+  .fig text { font-family: var(--ff-body); }
+
+  .work-area {
+    width: 100%;
+    resize: vertical;
+    min-height: 54px;
+    border: 1.5px dashed var(--border);
+    border-radius: 6px;
+    background: var(--white);
+    padding: 0.36rem 0.55rem;
+    font-family: var(--ff-body);
+    font-size: var(--text-sm);
+    color: var(--ink);
+    outline: none;
+    margin-top: 0.3rem;
+    line-height: 1.42;
+  }
+  .work-area::placeholder { color: var(--muted); }
+
+  .answer-box {
+    margin-top: auto;
+    padding-top: 0.46rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--slate);
+  }
+  .answer-box input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    border-bottom: 1.5px solid var(--border);
+    font-family: var(--ff-body);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--ink);
+    background: transparent;
+    outline: none;
+    padding: 2px 6px;
+  }
+
+  /* ── Multiple-Choice Questions & Bubbles ─────── */
+  .mc-q {
+    margin-bottom: 0.72rem;
+    padding: 0.65rem 0.85rem;
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+  }
+  .mc-q:last-of-type { margin-bottom: 0.4rem; }
+  .mc-q-text {
+    font-size: var(--text-base);
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.42rem;
+    line-height: 1.46;
+  }
+  .mc-q-text .qnum {
+    font-family: var(--ff-head);
+    color: var(--blue);
+    margin-right: 0.3rem;
+  }
+  .pred-row {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 0.42rem;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .pred-row input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    border-bottom: 1.5px dashed var(--border);
+    background: var(--white);
+    border-radius: 4px 4px 0 0;
+    padding: 2px 6px;
+    font-family: var(--ff-body);
+    font-size: var(--text-xs);
+    color: var(--ink);
+    outline: none;
+  }
+  .mc-opts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.24rem 0.9rem;
+  }
+  .mc-opts.row4 {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.3rem;
+    margin-top: 0.4rem;
+  }
+  .mc-opt {
+    font-size: var(--text-sm);
+    color: var(--slate);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.34rem;
+    line-height: 1.4;
+    cursor: pointer;
+    padding: 0.24rem 0.42rem;
+    border-radius: 6px;
+    border: 1.5px solid transparent;
+    transition: background 0.15s, border-color 0.15s;
+    position: relative;
+    user-select: none;
+  }
+  .mc-opts.row4 .mc-opt {
+    justify-content: center;
+    align-items: center;
+    background: var(--white);
+    border-color: var(--border);
+    font-weight: 700;
+    padding: 0.26rem 0.3rem;
+  }
+  .mc-opt:hover { background: #f0f4f8; }
+  .mc-opt input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+  .mc-opt:has(input:focus-visible) {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+  }
+  .mc-opt.selected {
+    background: #e5e7eb;
+    border-color: #374151;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .mc-opt .bubble {
+    width: 15px;
+    height: 15px;
+    min-width: 15px;
+    border: 1.5px solid var(--border);
+    border-radius: 50%;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    font-weight: 800;
+    background: var(--white);
+  }
+  .mc-opts.row4 .mc-opt .bubble { margin-top: 0; }
+  .mc-opt.selected .bubble {
+    background: #374151;
+    border-color: #374151;
+    color: var(--white);
+  }
+
+  /* ── Passage Box ─────────────────────────────── */
+  .passage-box {
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 0.9rem 1.1rem;
+    margin-bottom: 0.8rem;
+  }
+  .passage-title {
+    font-family: var(--ff-head);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.45rem;
+  }
+  .passage-text {
+    font-size: var(--text-sm);
+    line-height: 1.62;
+    color: var(--slate);
+    column-count: 2;
+    column-gap: 1.35rem;
+  }
+  .passage-text p { margin-bottom: 0.52rem; break-inside: avoid; }
+  .para-lbl {
+    background: rgba(100,116,139,0.15);
+    border-radius: 3px;
+    padding: 0 4px;
+    font-weight: 800;
+    color: #374151;
+    font-size: var(--text-xs);
+  }
+  .sw {
+    background: #f0f0f0;
+    border-radius: 3px;
+    padding: 0 3px;
+    font-weight: 700;
+    color: #374151;
+  }
+  .map-strip {
+    margin-top: 0.55rem;
+    padding-top: 0.5rem;
+    border-top: 1px dashed var(--border);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.45rem;
+  }
+  .map-cell {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-width: 0;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--slate);
+  }
+  .map-cell input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    border-bottom: 1.5px solid var(--border);
+    background: var(--white);
+    padding: 2px 5px;
+    font-family: var(--ff-body);
+    font-size: var(--text-xs);
+    color: var(--ink);
+    outline: none;
+    border-radius: 3px 3px 0 0;
+  }
+
+  /* ── Divider ─────────────────────────────────── */
+  hr.divider {
+    border: none;
+    border-top: 2px dashed var(--border);
+    margin: 1.35rem 0;
+  }
+
+  /* ── Error Log (exact homework.html scheme & layout) ── */
+  .error-log {
+    border: 2px solid var(--coral);
+    border-radius: 10px;
+    padding: 0.88rem 1.05rem;
+    background: var(--coral-lt);
+    margin-top: 0.45rem;
+  }
+  .error-log h3 {
+    font-family: var(--ff-head);
+    font-size: 1.04rem;
+    font-weight: 700;
+    color: #c2410c;
+    margin-bottom: 0.45rem;
+  }
+  .error-type-pills {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    align-items: center;
+    font-size: var(--text-xs);
+    margin-bottom: 0.65rem;
+  }
+  .pill {
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-weight: 700;
+    border: 1.5px solid;
+    font-size: var(--text-xs);
+  }
+  .pill-cg { background: #fee2e2; color: #b91c1c; border-color: #fca5a5; }
+  .pill-ce { background: #fef9c3; color: #92400e; border-color: #fde68a; }
+  .pill-ru { background: var(--purple-lt); color: var(--purple); border-color: #c4b5fd; }
+
+  .error-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: var(--text-xs);
+  }
+  .error-table th {
+    background: var(--coral);
+    color: var(--white);
+    font-family: var(--ff-head);
+    font-weight: 600;
+    padding: 0.36rem 0.6rem;
+    text-align: left;
+    font-size: var(--text-xs);
+  }
+  .error-table th:nth-child(1) { width: 6%; border-radius: 6px 0 0 0; text-align: center; }
+  .error-table th:nth-child(2) { width: 17%; }
+  .error-table th:nth-child(3) { width: 57%; }
+  .error-table th:nth-child(4) { width: 20%; border-radius: 0 6px 0 0; }
+  .error-table td {
+    padding: 0.44rem 0.6rem;
+    border-bottom: 1px solid #fca5a5;
+    color: var(--slate);
+    background: var(--white);
+    font-weight: 500;
+    height: 36px;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+  }
+  .error-table td:first-child {
+    font-weight: 700;
+    color: var(--ink);
+    text-align: center;
+  }
+  .error-table tr:last-child td { border-bottom: none; }
+
+  /* ── Reflection Box ──────────────────────────── */
+  .reflect-box {
+    background: var(--green-lt);
+    border: 1.5px solid #86efac;
+    border-radius: 10px;
+    padding: 0.8rem 1rem;
+    margin-top: 0.95rem;
+  }
+  .reflect-box h3 {
+    font-family: var(--ff-head);
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--green);
+    margin-bottom: 0.35rem;
+  }
+  .reflect-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    margin-top: 0.3rem;
+  }
+  .reflect-line {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    font-size: var(--text-sm);
+    color: var(--slate);
+    font-weight: 600;
+  }
+  .reflect-line input[type="text"] {
+    flex: 1;
+    min-width: 160px;
+    border: none;
+    border-bottom: 1.5px solid var(--border);
+    font-family: var(--ff-body);
+    font-size: var(--text-sm);
+    color: var(--ink);
+    background: transparent;
+    outline: none;
+    padding: 2px 6px;
+  }
+
+  /* ── Top Buttons, Dialog, Print Mirror & Footer ── */
+  .top-actions {
+    display: flex;
+    gap: 0.8rem;
+    justify-content: center;
+    margin: 1rem 0 0;
+    flex-wrap: wrap;
+  }
+  .print-btn {
+    display: inline-block;
+    background: var(--blue);
+    color: var(--white);
+    font-family: var(--ff-head);
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 0.52rem 1.6rem;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(37,99,235,0.28);
+    transition: background 0.2s;
+  }
+  .print-btn:hover { background: #1d4ed8; }
+  .print-btn.secondary {
+    background: #64748b;
+    box-shadow: 0 3px 10px rgba(100,116,139,0.25);
+  }
+  .print-btn.secondary:hover { background: #475569; }
+
+  #printNotice {
+    max-width: 820px;
+    padding: 0.65rem 1rem;
+    margin: 0.65rem auto 0;
+    background: var(--blue-lt);
+    border: 1px solid var(--blue-md);
+    color: var(--slate);
+    font-size: var(--text-sm);
+    border-radius: 8px;
+    text-align: center;
+  }
+  #printNotice a { color: var(--blue); font-weight: 800; margin: 0 0.35rem; }
+
+  dialog {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.4rem 1.5rem;
+    max-width: 400px;
+    width: calc(100% - 32px);
+    margin: auto;
+    font-family: var(--ff-body);
+    color: var(--ink);
+  }
+  dialog::backdrop { background: rgba(15,23,42,0.42); }
+  dialog h2 { font-family: var(--ff-head); font-size: 1.35rem; color: var(--blue); }
+  dialog p { margin: 0.45rem 0 1rem; font-size: var(--text-base); line-height: 1.5; color: var(--slate); }
+  .dialog-actions { display: flex; justify-content: flex-end; gap: 0.6rem; }
+  .dialog-actions button {
+    border: 0;
+    border-radius: 20px;
+    padding: 0.48rem 1.05rem;
+    font: 700 var(--text-sm) var(--ff-body);
+    cursor: pointer;
+    background: #e2e8f0;
+    color: var(--ink);
+  }
+  .dialog-actions .danger { background: #b91c1c; color: var(--white); }
+
+  .page-foot {
+    margin-top: 1rem;
+    padding-top: 0.45rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: var(--text-xs);
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .sources-note {
+    font-size: var(--text-xs);
+    line-height: 1.45;
+    color: var(--muted);
+    margin-top: 0.75rem;
+  }
+  .sources-note a { color: var(--blue); }
+  .print-mirror { display: none; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+  button:focus-visible, input:focus-visible, textarea:focus-visible, [contenteditable]:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+  }
+
+  /* ── Responsive Mobile (375px+) ──────────────── */
+  @media (max-width: 640px) {
+    html { background: var(--bg); }
+    body { max-width: 100%; padding-bottom: 1.2rem; }
+    .sheet { margin: 0.9rem 0.55rem; padding: 1.15rem 0.95rem; border-radius: 12px; }
+    .prob-grid, .mc-opts, .passage-text { grid-template-columns: 1fr; column-count: 1; }
+    .map-strip { grid-template-columns: 1fr; }
+    .hw-meta { width: 100%; min-width: 0; }
+    .score-cells { width: 100%; gap: 0.4rem; }
+    .score-cell { flex: 1; min-width: 0; padding: 0.35rem 0.4rem; }
+    .section-hd .badge { margin-left: 0; }
+    .mc-opt { min-height: 40px; align-items: center; }
+    .section-timer { min-height: 34px; }
+    .reflect-line { display: block; }
+    .reflect-line input[type="text"] { display: block; width: 100%; min-width: 0; margin-top: 0.25rem; }
+  }
+
+  /* ── Print Styles (Clean Letter Pages) ───────── */
+  @page { size: letter; margin: 0.36in 0.46in; }
+  @media print {
+    html, body { background: white !important; max-width: none !important; padding: 0 !important; }
+    .no-print, dialog, #printNotice { display: none !important; }
+    .sheet {
+      box-shadow: none !important;
+      margin: 0 !important;
+      border-radius: 0 !important;
+      padding: 0 !important;
+      break-after: page;
+    }
+    .sheet:last-of-type { break-after: auto; }
+    .page-break { break-before: page; page-break-before: always; }
+    .prob, .mc-q, .passage-box, .error-log, .reflect-box, .section-hd { break-inside: avoid; }
+    .hw-header { margin-bottom: 0.55rem; padding-bottom: 0.45rem; }
+    .hw-header-left h1 { font-size: 18pt; }
+    .score-banner { margin-bottom: 0.6rem; padding: 0.42rem 0.75rem; }
+    .section-hd { margin: 0.25rem 0 0.38rem; }
+    .section-hd h2 { font-size: 12.5pt; }
+    .section-timer { min-height: 0; padding: 0 3px; background: transparent !important; color: inherit !important; }
+    .instr { margin-bottom: 0.45rem; padding: 0.26rem 0.55rem; font-size: 8.4pt; line-height: 1.35; }
+    .formula-strip { margin-bottom: 0.5rem; padding: 0.32rem 0.6rem; }
+    .prob-grid { gap: 0.52rem; grid-template-columns: 1fr 1fr; }
+    .prob { padding: 0.48rem 0.62rem; }
+    .prob-q, .mc-q-text { font-size: 9pt; line-height: 1.35; }
+    .mc-q-text { margin-bottom: 0.18rem; }
+    .qc-cols { margin: 0.14rem 0 0.26rem; }
+    .qc-col { padding: 0.22rem 0.38rem; }
+    .mc-q { padding: 0.22rem 0.5rem; margin-bottom: 0.2rem; }
+    .mc-opts { grid-template-columns: 1fr 1fr; gap: 0.06rem 0.65rem; }
+    .mc-opts.row4 { grid-template-columns: repeat(4, 1fr); margin-top: 0.22rem; }
+    .mc-opt { font-size: 8.1pt; line-height: 1.26; padding: 0.04rem 0.16rem; min-height: 0; }
+    .passage-box { padding: 0.4rem 0.62rem; margin-bottom: 0.28rem; }
+    .passage-title { font-size: 9.8pt; margin-bottom: 0.22rem; }
+    .passage-text { column-count: 2; font-size: 8pt; line-height: 1.33; }
+    .passage-text p { margin-bottom: 0.2rem; }
+    .map-strip { grid-template-columns: repeat(4, 1fr); margin-top: 0.22rem; padding-top: 0.18rem; }
+    hr.divider { margin: 0.6rem 0; }
+    .error-log { padding: 0.58rem 0.78rem; margin-top: 0.28rem; }
+    .error-type-pills { margin-bottom: 0.42rem; }
+    .error-table td { height: 29px; padding: 0.3rem 0.5rem; }
+    .reflect-box { padding: 0.55rem 0.78rem; margin-top: 0.52rem; }
+    .reflect-lines { gap: 0.36rem; }
+    .sources-note { margin-top: 0.42rem; font-size: 7.4pt; line-height: 1.32; }
+    textarea { display: none !important; }
+    .print-mirror {
+      display: block;
+      border: 1px dashed var(--border);
+      border-radius: 5px;
+      background: white;
+      min-height: 30px;
+      margin-top: 0.2rem;
+      padding: 0.2rem 0.42rem;
+      font-size: 8.4pt;
+      line-height: 1.32;
+      color: var(--ink);
+    }
+    input, [contenteditable] { border-color: #cbd5e1 !important; }
+    .score-cell .sc-val input { border-bottom: 2px solid rgba(255,255,255,0.85) !important; color: white !important; background: transparent !important; }
+    .page-foot { margin-top: 0.34rem; padding-top: 0.22rem; font-size: 7.6pt; }
+  }
+
+  /* ── Session 7 additions (homework.html palette) ── */
+  .lvl-5 { background: #111827; color: #ffffff; }
+  .qc-col-v .tex { white-space: nowrap; display: inline-block; }
+  .prob.wide { grid-column: 1 / -1; }
+  .mc-opts.stack { grid-template-columns: 1fr 1fr; margin-top: auto; padding-top: 0.4rem; }
+  .syn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 0.8rem; }
+  .syn-grid .mc-q, .syn-grid .mc-q:last-of-type { margin-bottom: 0.7rem; }
+  .map-strip.gist { grid-template-columns: 1fr; }
+  .clock-strip {
+    display: grid; grid-template-columns: 1fr 2fr; gap: 0.8rem;
+    background: var(--blue-lt); border: 1.5px solid var(--blue-md);
+    border-radius: 10px; padding: 0.45rem 0.85rem; margin-top: 0.55rem;
+  }
+  .check-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.5rem; margin: 0.3rem 0 0.2rem; }
+  .check-grid.five { grid-template-columns: repeat(5, 1fr); }
+  .check-grid.three { grid-template-columns: repeat(3, 1fr); }
+  @media screen and (max-width: 640px) {
+    .syn-grid, .clock-strip { grid-template-columns: 1fr; }
+    .check-grid, .check-grid.five { grid-template-columns: repeat(2, 1fr); }
+    .check-grid.three { grid-template-columns: 1fr; }
+    .passage-text { column-count: 1; }
+    .map-strip.gist { grid-template-columns: 1fr; }
+  }
+  @media print {
+    .syn-grid { gap: 0 0.5rem; }
+    .syn-grid .mc-q, .syn-grid .mc-q:last-of-type { margin-bottom: 0.55rem; padding: 0.5rem 0.6rem; }
+    .syn-grid .mc-opts { gap: 0.3rem 0.5rem; }
+    .syn-grid .mc-opt { font-size: 9pt; padding: 0.14rem 0.16rem; }
+    .syn-grid .mc-q-text { font-size: 10pt; margin-bottom: 0.35rem; }
+    .syn-grid .pred-row { margin-bottom: 0.4rem; }
+    .prob .mc-opts.stack { gap: 0.2rem 0.6rem; }
+    .prob .mc-opt { font-size: 9pt; padding: 0.12rem 0.16rem; }
+    .passage-text { font-size: 8.5pt; line-height: 1.38; }
+    .map-strip.gist { grid-template-columns: 1fr; }
+    .read-page .mc-q { padding: 0.18rem 0.55rem; margin-bottom: 0.17rem; }
+    .read-page .instr { margin-bottom: 0.3rem; }
+    .read-page .passage-text { font-size: 8.2pt; line-height: 1.32; }
+    .read-page .passage-text p { margin-bottom: 0.16rem; }
+    #m1 .print-mirror { min-height: 96px; }
+    #m2 .print-mirror { min-height: 56px; }
+    #m3 .print-mirror { min-height: 84px; }
+    #m4 .print-mirror { min-height: 130px; }
+    #m5 .print-mirror { min-height: 242px; }
+    #m6 .print-mirror { min-height: 200px; }
+    .read-page .mc-opt { font-size: 8.5pt; padding: 0.07rem 0.16rem; }
+    .read-page .pred-row { margin-bottom: 0.14rem; }
+    .clock-strip { margin-top: 0.3rem; padding: 0.3rem 0.65rem; }
+    .check-grid { grid-template-columns: repeat(6, 1fr); }
+    .check-grid.five { grid-template-columns: repeat(5, 1fr); }
+    .check-grid.three { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<div class="no-print top-actions">
+  <button id="printSave" class="print-btn" type="button">Print / Save as PDF</button>
+  <button id="clearAll" class="print-btn secondary" type="button">Clear All</button>
+</div>
+<div id="printNotice" class="no-print" hidden>
+  If your preview blocks the print dialog, open the <a id="standalonePrint" target="_blank" rel="noopener">printable worksheet tab</a> or <a id="saveWorksheet" download="isee-session7-homework.html">download your filled sheet</a>.
+</div>
+
+<main>
+<section class="sheet" aria-label="Worksheet page 1">
+<header class="hw-header">
+<div class="hw-header-left">
+<h1>2026 Digital ISEE Session 7 Homework</h1>
+<div class="subtitle">Upper Level (E3n Online Format) &nbsp;·&nbsp; Pacing and Moving On</div>
+</div>
+<div class="hw-meta">
+<label class="hw-meta-row"><span class="label">Name</span><input type="text" aria-label="Name"></label>
+<label class="hw-meta-row"><span class="label">Date</span><input type="text" aria-label="Date"></label>
+</div>
+</header>
+<div class="score-banner">
+<div>
+<div class="title">Self-Score Before Session</div>
+<div class="sub">Fill in after checking your work — bring to Zoom.</div>
+</div>
+<div class="score-cells">
+<div class="score-cell">
+<div class="sc-val"><input type="number" min="0" max="6" aria-label="Math self-score out of 6" placeholder="__"> / 6</div>
+<div class="sc-lbl">Math Problems</div>
+</div>
+<div class="score-cell">
+<div class="sc-val"><input type="number" min="0" max="24" aria-label="ELA self-score out of 24" placeholder="__"> / 24</div>
+<div class="sc-lbl">ELA Questions</div>
+</div>
+<div class="score-cell">
+<div class="sc-val"><input type="number" min="0" max="30" aria-label="Total self-score out of 30" placeholder="__"> / 30</div>
+<div class="sc-lbl">Total</div>
+</div>
+</div>
+</div>
+<div class="section-hd">
+<h2>Part A — Section 2: Quantitative Comparisons</h2>
+<span class="badge badge-blue">3 Problems · <button type="button" class="section-timer" data-seconds="270" aria-label="Part A timer, click to start or pause" aria-pressed="false">04:30</button></span>
+</div>
+<p class="instr">Spend at most 90 seconds on each, then guess, flag, and go. Click the timer to start or pause. Select <strong>A</strong> if Column A is greater, <strong>B</strong> if Column B is greater, <strong>C</strong> if the two quantities are equal, or <strong>D</strong> if the relationship cannot be determined.</p>
+<div class="formula-strip">
+<span class="fs-label">QC Protocol</span>
+<span class="fml">Compute each column, then judge</span>
+<span class="fml"><span class="tex" data-tex="m_{\perp} = -\dfrac{1}{m}">m⊥ = −1 / m</span></span>
+<span class="fml">No sizes given? Test a skinny shape and a wide one</span>
+<span class="fml">Pure numbers ≠ Choice D</span>
+</div>
+<div class="prob-grid">
+<article class="prob" id="m1">
+<div class="prob-num">Problem 1 <span class="lvl lvl-2">L2</span></div>
+<p class="prob-q">Compare the two slopes.</p>
+
+<div class="qc-cols" style="margin-top:auto;">
+<div class="qc-col"><div class="qc-col-h">Column A</div><div class="qc-col-v">Slope of a line perpendicular to <span class="tex" data-tex="y = \tfrac{3}{2}x - 4"><i>y</i> = (3/2)<i>x</i> − 4</span></div></div>
+<div class="qc-col"><div class="qc-col-h">Column B</div><div class="qc-col-v">Slope of the line through <span class="tex" data-tex="(-2,\,5)">(−2, 5)</span> and <span class="tex" data-tex="(4,\,1)">(4, 1)</span></div></div>
+</div>
+<textarea class="work-area" style="min-height:118px;" aria-label="Problem 1 work" placeholder="Perpendicular slope = …&#10;Rise ÷ run = …"></textarea>
+<div class="mc-opts row4">
+<label class="mc-opt"><input type="radio" name="qc1" value="A"><span class="bubble"></span><span>A</span></label>
+<label class="mc-opt"><input type="radio" name="qc1" value="B"><span class="bubble"></span><span>B</span></label>
+<label class="mc-opt"><input type="radio" name="qc1" value="C"><span class="bubble"></span><span>C</span></label>
+<label class="mc-opt"><input type="radio" name="qc1" value="D"><span class="bubble"></span><span>D</span></label>
+</div>
+</article><article class="prob" id="m2">
+<div class="prob-num">Problem 2 <span class="lvl lvl-3">L3</span></div>
+<p class="prob-q">A square and a rectangle each have a <strong>perimeter of 36</strong>. The rectangle has a length of <strong>12</strong>.</p>
+<div class="fig"><svg width="250" height="92" viewBox="0 0 250 92" role="img" aria-label="A square and a rectangle, each with perimeter 36. The rectangle has length 12.">
+<rect x="34" y="7" width="63" height="63" fill="#eeeeee" stroke="#374151" stroke-width="1.6"/>
+<rect x="132" y="28" width="84" height="42" fill="#e0e0e0" stroke="#374151" stroke-width="1.6"/>
+<text x="65" y="85" font-size="10" font-weight="700" fill="#374151" text-anchor="middle">Square: P = 36</text>
+<text x="174" y="23" font-size="10" font-weight="700" fill="#374151" text-anchor="middle">12</text>
+<text x="174" y="85" font-size="10" font-weight="700" fill="#374151" text-anchor="middle">Rectangle: P = 36</text>
+</svg></div>
+<div class="qc-cols" style="margin-top:auto;">
+<div class="qc-col"><div class="qc-col-h">Column A</div><div class="qc-col-v">Area of the square</div></div>
+<div class="qc-col"><div class="qc-col-h">Column B</div><div class="qc-col-v">Area of the rectangle</div></div>
+</div>
+<textarea class="work-area" style="min-height:54px;" aria-label="Problem 2 work" placeholder="Square side = …&#10;Rectangle width = …"></textarea>
+<div class="mc-opts row4">
+<label class="mc-opt"><input type="radio" name="qc2" value="A"><span class="bubble"></span><span>A</span></label>
+<label class="mc-opt"><input type="radio" name="qc2" value="B"><span class="bubble"></span><span>B</span></label>
+<label class="mc-opt"><input type="radio" name="qc2" value="C"><span class="bubble"></span><span>C</span></label>
+<label class="mc-opt"><input type="radio" name="qc2" value="D"><span class="bubble"></span><span>D</span></label>
+</div>
+</article><article class="prob wide" id="m3">
+<div class="prob-num">Problem 3 <span class="lvl lvl-5">L5</span></div>
+<p class="prob-q">A rectangle has a <strong>perimeter of 40</strong>. Its side lengths are not given.</p>
+
+<div class="qc-cols" style="margin-top:auto;">
+<div class="qc-col"><div class="qc-col-h">Column A</div><div class="qc-col-v">The area of the rectangle</div></div>
+<div class="qc-col"><div class="qc-col-h">Column B</div><div class="qc-col-v"><span class="tex" data-tex="96">96</span></div></div>
+</div>
+<textarea class="work-area" style="min-height:58px;" aria-label="Problem 3 work" placeholder="Try at least two different rectangles with perimeter 40…"></textarea>
+<div class="mc-opts row4">
+<label class="mc-opt"><input type="radio" name="qc3" value="A"><span class="bubble"></span><span>A</span></label>
+<label class="mc-opt"><input type="radio" name="qc3" value="B"><span class="bubble"></span><span>B</span></label>
+<label class="mc-opt"><input type="radio" name="qc3" value="C"><span class="bubble"></span><span>C</span></label>
+<label class="mc-opt"><input type="radio" name="qc3" value="D"><span class="bubble"></span><span>D</span></label>
+</div>
+</article>
+</div>
+<div class="page-foot"><span>2026 Digital ISEE · Upper Level Session 7</span><span>Page 1 / 6</span></div>
+</section>
+<section class="sheet page-break" aria-label="Worksheet page 2">
+<div class="section-hd">
+<h2>Part B — Section 4: Mathematics Achievement</h2>
+<span class="badge badge-sand">3 Problems · <button type="button" class="section-timer" data-seconds="270" aria-label="Part B timer, click to start or pause" aria-pressed="false">04:30</button></span>
+</div>
+<p class="instr">No calculator on the ISEE. Read the last line of each question first so you solve for what is asked. At 90 seconds with no clear path: guess, flag, go.</p>
+<div class="formula-strip">
+<span class="fs-label">Upper-Level Toolkit</span>
+<span class="fml">Same sun, same height-to-shadow ratio</span>
+<span class="fml"><span class="tex" data-tex="|x - c| = \text{distance from } c">|x − c| = distance from c</span></span>
+<span class="fml"><span class="tex" data-tex="P = 2(l + w)">P = 2(l + w)</span></span>
+<span class="fml"><span class="tex" data-tex="A = lw">A = lw</span></span>
+</div>
+<div class="prob-grid">
+<article class="prob" id="m4">
+<div class="prob-num">Problem 4 <span class="lvl lvl-2">L2</span></div>
+<p class="prob-q">At the same time of day, a <strong>5-foot</strong> signpost casts a <strong>3-foot</strong> shadow and a flagpole casts an <strong>18-foot</strong> shadow. How tall is the flagpole, in feet?</p>
+<div class="fig"><svg width="270" height="112" viewBox="0 0 270 112" role="img" aria-label="A 5-foot signpost with a 3-foot shadow and a flagpole of unknown height with an 18-foot shadow. Not drawn to scale.">
+<line x1="8" y1="88" x2="262" y2="88" stroke="#6b7280" stroke-width="1.3"/>
+<line x1="40" y1="88" x2="40" y2="53" stroke="#374151" stroke-width="3"/>
+<line x1="40" y1="88" x2="61" y2="88" stroke="#374151" stroke-width="4"/>
+<line x1="40" y1="53" x2="61" y2="88" stroke="#6b7280" stroke-width="1.4" stroke-dasharray="4 3"/>
+<line x1="156" y1="88" x2="156" y2="8" stroke="#374151" stroke-width="3"/>
+<line x1="156" y1="88" x2="204" y2="88" stroke="#374151" stroke-width="4"/>
+<line x1="156" y1="8" x2="204" y2="88" stroke="#6b7280" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="35" y="74" font-size="10" font-weight="700" fill="#374151" text-anchor="end">5 ft</text>
+<text x="50" y="101" font-size="10" font-weight="700" fill="#374151" text-anchor="middle">3 ft</text>
+<text x="151" y="50" font-size="10" font-weight="700" fill="#374151" text-anchor="end">h = ?</text>
+<text x="180" y="101" font-size="10" font-weight="700" fill="#374151" text-anchor="middle">18 ft</text>
+<text x="262" y="110" font-size="8.5" font-weight="700" fill="#6b7280" text-anchor="end">Not to scale</text>
+</svg></div>
+<textarea class="work-area" style="min-height:100px;" aria-label="Problem 4 work" placeholder="height / shadow = height / shadow…"></textarea>
+<div class="mc-opts stack">
+<label class="mc-opt"><input type="radio" name="mp4" value="A"><span class="bubble"></span><span>A) <span class="tex" data-tex="10\tfrac{4}{5}">10 4/5</span></span></label>
+<label class="mc-opt"><input type="radio" name="mp4" value="B"><span class="bubble"></span><span>B) 20</span></label>
+<label class="mc-opt"><input type="radio" name="mp4" value="C"><span class="bubble"></span><span>C) 30</span></label>
+<label class="mc-opt"><input type="radio" name="mp4" value="D"><span class="bubble"></span><span>D) 33</span></label>
+</div>
+</article><article class="prob" id="m5">
+<div class="prob-num">Problem 5 <span class="lvl lvl-3">L3</span></div>
+<p class="prob-q">Which is the solution of <span class="tex" data-tex="|2x - 6| \le 10">|2<i>x</i> − 6| ≤ 10</span>?</p>
+
+<textarea class="work-area" style="min-height:212px;" aria-label="Problem 5 work" placeholder="Rewrite without the bars, then test one number…"></textarea>
+<div class="mc-opts stack">
+<label class="mc-opt"><input type="radio" name="mp5" value="A"><span class="bubble"></span><span>A) <span class="tex" data-tex="x \le 8"><i>x</i> ≤ 8</span></span></label>
+<label class="mc-opt"><input type="radio" name="mp5" value="B"><span class="bubble"></span><span>B) <span class="tex" data-tex="-2 \le x \le 8">−2 ≤ <i>x</i> ≤ 8</span></span></label>
+<label class="mc-opt"><input type="radio" name="mp5" value="C"><span class="bubble"></span><span>C) <span class="tex" data-tex="x \le -2 \text{ or } x \ge 8"><i>x</i> ≤ −2 or <i>x</i> ≥ 8</span></span></label>
+<label class="mc-opt"><input type="radio" name="mp5" value="D"><span class="bubble"></span><span>D) <span class="tex" data-tex="-8 \le x \le 8">−8 ≤ <i>x</i> ≤ 8</span></span></label>
+</div>
+</article><article class="prob wide" id="m6">
+<div class="prob-num">Problem 6 <span class="lvl lvl-4">L4</span></div>
+<p class="prob-q">A rectangle with an area of <strong>48 square units</strong> has whole-number side lengths. What is the difference between its greatest possible perimeter and its least possible perimeter?</p>
+
+<textarea class="work-area" style="min-height:170px;" aria-label="Problem 6 work" placeholder="List the factor pairs of 48 and the perimeter of each…"></textarea>
+<div class="mc-opts stack">
+<label class="mc-opt"><input type="radio" name="mp6" value="A"><span class="bubble"></span><span>A) 28</span></label>
+<label class="mc-opt"><input type="radio" name="mp6" value="B"><span class="bubble"></span><span>B) 66</span></label>
+<label class="mc-opt"><input type="radio" name="mp6" value="C"><span class="bubble"></span><span>C) 98</span></label>
+<label class="mc-opt"><input type="radio" name="mp6" value="D"><span class="bubble"></span><span>D) 70</span></label>
+</div>
+</article>
+</div>
+<div class="page-foot"><span>2026 Digital ISEE · Upper Level Session 7</span><span>Page 2 / 6</span></div>
+</section>
+<section class="sheet page-break" aria-label="Worksheet page 3">
+<div class="section-hd">
+<h2>Part C — Section 1: Verbal Reasoning (Synonyms)</h2>
+<span class="badge badge-purple">12 Questions · <button type="button" class="section-timer" data-seconds="210" aria-label="Part C timer, click to start or pause" aria-pressed="false">03:30</button></span>
+</div>
+<p class="instr">About 17 seconds a word. Mark the charge, read all four choices, cross out in your head what cannot work, and choose. Beware of choices that only <strong>look</strong> like the word. No blanks.</p>
+<div class="formula-strip">
+<span class="fs-label">Verbal Engine</span>
+<span class="fml">Charge: + or − ?</span>
+<span class="fml">Root: what piece do you know?</span>
+<span class="fml">Cousin: where have you heard it?</span>
+<span class="fml">Read all four</span>
+</div>
+<div class="syn-grid">
+<article class="mc-q" id="vq7">
+<div class="mc-q-text"><span class="qnum">Q7.</span> <strong>CANDID</strong> <span class="lvl lvl-1">L1</span></div>
+<label class="pred-row">Charge / clue: <input type="text" aria-label="Q7 Charge / clue" placeholder="+ / − / root…"></label>
+<div class="mc-opts ">
+<label class="mc-opt"><input type="radio" name="vq7" value="A"><span class="bubble"></span><span>A) sweet</span></label>
+<label class="mc-opt"><input type="radio" name="vq7" value="B"><span class="bubble"></span><span>B) frank</span></label>
+<label class="mc-opt"><input type="radio" name="vq7" value="C"><span class="bubble"></span><span>C) hidden</span></label>
+<label class="mc-opt"><input type="radio" name="vq7" value="D"><span class="bubble"></span><span>D) careful</span></label>
+</div>
+</article>
+<article class="mc-q" id="vq8">
+<div class="mc-q-text"><span class="qnum">Q8.</span> <strong>AUGMENT</strong> <span class="lvl lvl-1">L1</span></div>
+<label class="pred-row">Charge / clue: <input type="text" aria-label="Q8 Charge / clue" placeholder="+ / − / root…"></label>
+<div class="mc-opts ">
+<label class="mc-opt"><input type="radio" name="vq8" value="A"><span class="bubble"></span><span>A) argue</span></label>
+<label class="mc-opt"><input type="radio" name="vq8" value="B"><span class="bubble"></span><span>B) shrink</span></label>
+<label class="mc-opt"><input type="radio" name="vq8" value="C"><span class="bubble"></span><span>C) predict</span></label>
+<label class="mc-opt"><input type="radio" name="vq8" value="D"><span class="bubble"></span><span>D) enlarge</span></label>
+</div>
+</article>
+<article class="mc-q" id="vq9">
+<div class="mc-q-text"><span class="qnum">Q9.</span> <strong>SCRUTINIZE</strong> <span class="lvl lvl-2">L2</span></div>
+<label class="pred-row">Charge / clue: <input type="text" aria-label="Q9 Charge / clue" placeholder="+ / − / root…"></label>
+<div class="mc-opts ">
+<label class="mc-opt"><input type="radio" name="vq9" value="A"><span class="bubble"></span><span>A) examine</span></label>
+<label class="mc-opt"><input type="radio" name="vq9" value="B"><span class="bubble"></span><span>B) scatter</span></label>
+<label class="mc-opt"><input type="radio" name="vq9" value="C"><span class="bubble"></span><span>C) scold</span></label>
+<label class="mc-opt"><input type="radio" name="vq9" value="D"><span class="bubble"></span><span>D) overlook</span></label>
+</div>
+</article>
+<article class="mc-q" id="vq10">
+<div class="mc-q-text"><span class="qnum">Q10.</span> <strong>BENEVOLENT</strong> <span class="lvl lvl-2">L2</span></div>
+<label class="pred-row">Charge / clue: <input type="text" aria-label="Q10 Charge / clue" placeholder="+ / − / root…"></label>
+<div class="mc-opts ">
+<label class="mc-opt"><input type="radio" name="vq10" value="A"><span class="bubble"></span><span>A) wealthy</span></label>
+<label class="mc-opt"><input type="radio" name="vq10" value="B"><span class="bubble"></span><span>B) spiteful</span></label>
+<label class="mc-opt"><input type="radio" name="vq10" value="C"><span class="bubble"></span><span>C) kindly</span></label>
+<label class="mc-opt"><input type="radio" name="vq10" value="D"><span class="bubble"></span><span>D) lively</span></label>
+</div>
+</article>
+<article class="mc-q" id="vq11">
+<div class="mc-q-text"><span class="qnum">Q11.</span> <strong>RETICENT</strong> <span class="lvl lvl-2">L2</span></div>
+<label class="pred-row">Charge / clue: <input type="text" aria-label="Q11 Charge / clue" placeholder="+ / − / root…"></label>
+<div class="mc-opts ">
+<label class="mc-opt"><input type="radio" name="vq11" value="A"><span class="bubble"></span><span>A) recent</span></label>
+<label class="mc-opt"><input type="radio" name="vq11" value="B"><span class="bubble"></span><span>B) talkative</span></label>
+<label class="mc-opt"><input type="radio" name="vq11" value="C"><span class="bubble"></span><span>C) reserved</span></label>
+<label class="mc-opt"><input type="radio" name="vq11" value="D"><span class="bubble"></span><span>D) stubborn</span></label>
+</div>
+</article>
+<article class="mc-q" id="vq12">
+<div class="mc-q-text"><span class="qnum">Q12.</span> <strong>INDOLENT</strong> <span class="lvl lvl-3">L3</span></div>
+<label class="pred-row">Charge / clue: <input type="text" aria-label="Q12 Charge / clue" placeholder="+ / − / root…"></label>
+<div class="mc-opts ">
+<label class="mc-opt"><input type="radio" name="vq12" value="A"><span class="bubble"></span><span>A) lazy</span></label>
+<label class="mc-opt"><input type="radio" name="vq12" value="B"><span class="bubble"></span><span>B) rude</span></label>
+<label class="mc-opt"><input type="radio" name="vq12" value="C"><span class="bubble"></span><span>C) penniless</span></label>
+<label class="mc-opt"><input type="radio" name="vq12" value="D"><span class="bubble"></span><span>D) energetic</span></label>
+</div>
+</article>
+<article class="mc-q" id="vq13">
+<div class="mc-q-text"><span class="qnum">Q13.</span> <strong>PRAGMATIC</strong> <span class="lvl lvl-3">L3</span></div>
+<label class="pred-row">Charge / clue: <input type="text" aria-label="Q13 Charge / clue" placeholder="+ / − / root…"></label>
+<div class="mc-opts ">
+<label class="mc-opt"><input type="radio" name="vq13" value="A"><span class="bubble"></span><span>A) dramatic</span></label>
+<label class="mc-opt"><input type="radio" name="vq13" value="B"><span class="bubble"></span><span>B) idealistic</span></label>
+<label class="mc-opt"><input type="radio" name="vq13" value="C"><span class="bubble"></span><span>C) gifted</span></label>
+<label class="mc-opt"><input type="radio" name="vq13" value="D"><span class="bubble"></span><span>D) practical</span></label>
+</div>
+</article>
+<article class="mc-q" id="vq14">
+<div class="mc-q-text"><span class="qnum">Q14.</span> <strong>CIRCUMSPECT</strong> <span class="lvl lvl-3">L3</span></div>
+<label class="pred-row">Charge / clue: <input type="text" aria-label="Q14 Charge / clue" placeholder="+ / − / root…"></label>
+<div class="mc-opts ">
+<label class="mc-opt"><input type="radio" name="vq14" value="A"><span class="bubble"></span><span>A) roundabout</span></label>
+<label class="mc-opt"><input type="radio" name="vq14" value="B"><span class="bubble"></span><span>B) cautious</span></label>
+<label class="mc-opt"><input type="radio" name="vq14" value="C"><span class="bubble"></span><span>C) reckless</span></label>
+<label class="mc-opt"><input type="radio" name="vq14" value="D"><span class="bubble"></span><span>D) visible</span></label>
+</div>
+</article>
+<article class="mc-q" id="vq15">
+<div class="mc-q-text"><span class="qnum">Q15.</span> <strong>PERNICIOUS</strong> <span class="lvl lvl-4">L4</span></div>
+<label class="pred-row">Charge / clue: <input type="text" aria-label="Q15 Charge / clue" placeholder="+ / − / root…"></label>
+<div class="mc-opts ">
+<label class="mc-opt"><input type="radio" name="vq15" value="A"><span class="bubble"></span><span>A) persistent</span></label>
+<label class="mc-opt"><input type="radio" name="vq15" value="B"><span class="bubble"></span><span>B) harmful</span></label>
+<label class="mc-opt"><input type="radio" name="vq15" value="C"><span class="bubble"></span><span>C) picky</span></label>
+<label class="mc-opt"><input type="radio" name="vq15" value="D"><span class="bubble"></span><span>D) harmless</span></label>
+</div>
+</article>
+<article class="mc-q" id="vq16">
+<div class="mc-q-text"><span class="qnum">Q16.</span> <strong>OBFUSCATE</strong> <span class="lvl lvl-4">L4</span></div>
+<label class="pred-row">Charge / clue: <input type="text" aria-label="Q16 Charge / clue" placeholder="+ / − / root…"></label>
+<div class="mc-opts ">
+<label class="mc-opt"><input type="radio" name="vq16" value="A"><span class="bubble"></span><span>A) clarify</span></label>
+<label class="mc-opt"><input type="radio" name="vq16" value="B"><span class="bubble"></span><span>B) obstruct</span></label>
+<label class="mc-opt"><input type="radio" name="vq16" value="C"><span class="bubble"></span><span>C) offend</span></label>
+<label class="mc-opt"><input type="radio" name="vq16" value="D"><span class="bubble"></span><span>D) muddle</span></label>
+</div>
+</article>
+<article class="mc-q" id="vq17">
+<div class="mc-q-text"><span class="qnum">Q17.</span> <strong>SANGUINE</strong> <span class="lvl lvl-5">L5</span></div>
+<label class="pred-row">Charge / clue: <input type="text" aria-label="Q17 Charge / clue" placeholder="+ / − / root…"></label>
+<div class="mc-opts ">
+<label class="mc-opt"><input type="radio" name="vq17" value="A"><span class="bubble"></span><span>A) hopeful</span></label>
+<label class="mc-opt"><input type="radio" name="vq17" value="B"><span class="bubble"></span><span>B) gloomy</span></label>
+<label class="mc-opt"><input type="radio" name="vq17" value="C"><span class="bubble"></span><span>C) bloodthirsty</span></label>
+<label class="mc-opt"><input type="radio" name="vq17" value="D"><span class="bubble"></span><span>D) sticky</span></label>
+</div>
+</article>
+<article class="mc-q" id="vq18">
+<div class="mc-q-text"><span class="qnum">Q18.</span> <strong>PUSILLANIMOUS</strong> <span class="lvl lvl-5">L5</span></div>
+<label class="pred-row">Charge / clue: <input type="text" aria-label="Q18 Charge / clue" placeholder="+ / − / root…"></label>
+<div class="mc-opts ">
+<label class="mc-opt"><input type="radio" name="vq18" value="A"><span class="bubble"></span><span>A) generous</span></label>
+<label class="mc-opt"><input type="radio" name="vq18" value="B"><span class="bubble"></span><span>B) quarrelsome</span></label>
+<label class="mc-opt"><input type="radio" name="vq18" value="C"><span class="bubble"></span><span>C) cowardly</span></label>
+<label class="mc-opt"><input type="radio" name="vq18" value="D"><span class="bubble"></span><span>D) tiny</span></label>
+</div>
+</article>
+</div>
+<div class="page-foot"><span>2026 Digital ISEE · Upper Level Session 7</span><span>Page 3 / 6</span></div>
+</section>
+<section class="sheet page-break read-page" aria-label="Worksheet page 4">
+<div class="section-hd">
+<h2>Part D — Section 3: Reading Comprehension, Passage 1</h2>
+<span class="badge badge-blue">6 Questions · <button type="button" class="section-timer" data-seconds="360" aria-label="Passage 1 timer, click to start or pause" aria-pressed="false">06:00</button></span>
+</div>
+<p class="instr">Note each paragraph, say the gist, predict, then prove. At about 60 seconds with no path to proof: guess, flag, go. Record your time left when you finish.</p>
+<div class="passage-box">
+<div class="passage-title">Science · Counting Every Step</div>
+<div class="passage-text">
+<p><span class="para-lbl">[¶1]</span> A Saharan desert ant leaves its nest to hunt for food across ground that is hot and nearly featureless. Its route out twists and doubles back. Yet once it finds a meal, it can head home in a nearly straight line. Scientists call this <em>path integration</em>: the ant keeps a running record of the directions it has taken and the distances it has covered, and from these it works out the way back. For direction, it can use the sky as a compass. Distance was harder to explain.</p>
+<p><span class="para-lbl">[¶2]</span> One long-standing idea was that the ant keeps track of its steps. In 2006, Matthias Wittlinger, Rüdiger Wehner, and Harald Wolf tested it. They trained ants to walk 10 meters from a nest to a feeder. At the feeder, they changed the legs of some ants. One group received “stilts” made of pig bristles glued to their legs. Another had its legs shortened into “stumps.” A longer leg takes a longer stride, so if ants judge distance by strides, the two groups should be wrong in opposite ways.</p>
+<p><span class="para-lbl">[¶3]</span> That is what happened. Placed in a separate test channel to walk home, ants on stilts marched about 15 meters before they began circling in search of the nest. Ants on stumps began searching after only about 6 meters. Each group behaved as though it had arrived.</p>
+<p><span class="para-lbl">[¶4]</span> The researchers added a check. They returned the altered ants to the nest and tested them on a later trip, when both the journey out and the journey back were made on the new legs. This time the ants began searching at close to 10 meters. Their way of measuring had not broken. It had been fooled only when the legs used to return did not match the legs used to set out.</p>
+</div>
+<div class="map-strip" aria-label="Paragraph notes">
+<label class="map-cell">¶1: <input type="text" placeholder="3–6 words…" aria-label="Passage 1 paragraph 1 note"></label>
+<label class="map-cell">¶2: <input type="text" placeholder="3–6 words…" aria-label="Passage 1 paragraph 2 note"></label>
+<label class="map-cell">¶3: <input type="text" placeholder="3–6 words…" aria-label="Passage 1 paragraph 3 note"></label>
+<label class="map-cell">¶4: <input type="text" placeholder="3–6 words…" aria-label="Passage 1 paragraph 4 note"></label>
+</div>
+<div class="map-strip gist">
+<label class="map-cell">Gist — About ___; the author's point is ___: <input type="text" aria-label="Passage 1 gist"></label>
+</div>
+</div>
+<article class="mc-q" id="rq19">
+<div class="mc-q-text"><span class="qnum">Q19.</span> Which statement best expresses the main idea of the passage? <span class="lvl lvl-1">L1</span></div>
+<div class="mc-opts ">
+<label class="mc-opt"><input type="radio" name="rq19" value="A"><span class="bubble"></span><span>A) Desert ants survive extreme heat by staying close to their nests</span></label>
+<label class="mc-opt"><input type="radio" name="rq19" value="B"><span class="bubble"></span><span>B) Changing ants’ leg lengths gave evidence that they judge distance by their strides</span></label>
+<label class="mc-opt"><input type="radio" name="rq19" value="C"><span class="bubble"></span><span>C) Desert ants rely on the sky to measure both direction and distance</span></label>
+<label class="mc-opt"><input type="radio" name="rq19" value="D"><span class="bubble"></span><span>D) Scientists have found a way to make ants travel farther for food</span></label>
+</div>
+</article>
+<article class="mc-q" id="rq20">
+<div class="mc-q-text"><span class="qnum">Q20.</span> According to [¶3], the ants on stilts <span class="lvl lvl-2">L2</span></div>
+<div class="mc-opts ">
+<label class="mc-opt"><input type="radio" name="rq20" value="A"><span class="bubble"></span><span>A) began searching sooner than the ants on stumps did</span></label>
+<label class="mc-opt"><input type="radio" name="rq20" value="B"><span class="bubble"></span><span>B) followed a twisting route back toward the feeder</span></label>
+<label class="mc-opt"><input type="radio" name="rq20" value="C"><span class="bubble"></span><span>C) walked past the usual distance before searching for the nest</span></label>
+<label class="mc-opt"><input type="radio" name="rq20" value="D"><span class="bubble"></span><span>D) could no longer use the sky to find their direction</span></label>
+</div>
+</article>
+<article class="mc-q" id="rq21">
+<div class="mc-q-text"><span class="qnum">Q21.</span> As used in [¶1], “featureless” most nearly means <span class="lvl lvl-2">L2</span></div>
+<div class="mc-opts ">
+<label class="mc-opt"><input type="radio" name="rq21" value="A"><span class="bubble"></span><span>A) having no face</span></label>
+<label class="mc-opt"><input type="radio" name="rq21" value="B"><span class="bubble"></span><span>B) of no importance</span></label>
+<label class="mc-opt"><input type="radio" name="rq21" value="C"><span class="bubble"></span><span>C) crowded with obstacles</span></label>
+<label class="mc-opt"><input type="radio" name="rq21" value="D"><span class="bubble"></span><span>D) lacking landmarks</span></label>
+</div>
+</article>
+<article class="mc-q" id="rq22">
+<div class="mc-q-text"><span class="qnum">Q22.</span> The main purpose of [¶4] is to <span class="lvl lvl-3">L3</span></div>
+<div class="mc-opts ">
+<label class="mc-opt"><input type="radio" name="rq22" value="A"><span class="bubble"></span><span>A) strengthen the explanation by showing what happens when the legs match both ways</span></label>
+<label class="mc-opt"><input type="radio" name="rq22" value="B"><span class="bubble"></span><span>B) describe how ants recover from injuries over time</span></label>
+<label class="mc-opt"><input type="radio" name="rq22" value="C"><span class="bubble"></span><span>C) admit that the first test produced unreliable results</span></label>
+<label class="mc-opt"><input type="radio" name="rq22" value="D"><span class="bubble"></span><span>D) introduce a second method that ants use to find direction</span></label>
+</div>
+</article>
+<article class="mc-q" id="rq23">
+<div class="mc-q-text"><span class="qnum">Q23.</span> Which result in the first test would most have weakened the stride explanation? <span class="lvl lvl-4">L4</span></div>
+<div class="mc-opts ">
+<label class="mc-opt"><input type="radio" name="rq23" value="A"><span class="bubble"></span><span>A) The ants on stilts walked more slowly than usual</span></label>
+<label class="mc-opt"><input type="radio" name="rq23" value="B"><span class="bubble"></span><span>B) The ants took twisting routes while looking for food</span></label>
+<label class="mc-opt"><input type="radio" name="rq23" value="C"><span class="bubble"></span><span>C) All the ants, whatever their leg length, began searching at about 10 meters</span></label>
+<label class="mc-opt"><input type="radio" name="rq23" value="D"><span class="bubble"></span><span>D) The ants on stumps began searching well before 10 meters</span></label>
+</div>
+</article>
+<article class="mc-q" id="rq24">
+<div class="mc-q-text"><span class="qnum">Q24.</span> Suppose an ant walked out on stilts but had normal legs for the trip home. It would most likely begin searching <span class="lvl lvl-5">L5</span></div>
+<label class="pred-row">Predict first: <input type="text" aria-label="Q24 Predict first" placeholder="Longer or shorter than 10 m? Why?"></label>
+<div class="mc-opts ">
+<label class="mc-opt"><input type="radio" name="rq24" value="A"><span class="bubble"></span><span>A) after traveling farther than the true distance to the nest</span></label>
+<label class="mc-opt"><input type="radio" name="rq24" value="B"><span class="bubble"></span><span>B) before traveling the true distance to the nest</span></label>
+<label class="mc-opt"><input type="radio" name="rq24" value="C"><span class="bubble"></span><span>C) almost exactly at the true distance to the nest</span></label>
+<label class="mc-opt"><input type="radio" name="rq24" value="D"><span class="bubble"></span><span>D) only after following its outward route in reverse</span></label>
+</div>
+</article>
+<div class="clock-strip">
+<label class="map-cell">Time left: <input type="text" aria-label="Passage 1 time left" placeholder="m:ss"></label>
+<label class="map-cell">Flagged questions: <input type="text" aria-label="Passage 1 flagged questions" placeholder="Q numbers to revisit…"></label>
+</div>
+<div class="page-foot"><span>2026 Digital ISEE · Upper Level Session 7</span><span>Page 4 / 6</span></div>
+</section>
+<section class="sheet page-break read-page" aria-label="Worksheet page 5">
+<div class="section-hd">
+<h2>Part D Continued — Reading Comprehension, Passage 2</h2>
+<span class="badge badge-green">6 Questions · <button type="button" class="section-timer" data-seconds="360" aria-label="Passage 2 timer, click to start or pause" aria-pressed="false">06:00</button></span>
+</div>
+<p class="instr">Narrative passage: track what each character wants and how that changes. Start a fresh 6:00 and work in order.</p>
+<div class="passage-box">
+<div class="passage-title">Contemporary Life · The Page Turner</div>
+<div class="passage-text">
+<p><span class="para-lbl">[¶1]</span> Theo had the smallest job on the program. He was to sit at Ms. Varga’s left elbow and turn her pages. All week he had rehearsed it as solemnly as if it were surgery: rise, reach with the left hand, wait for the nod, turn. In the recital hall, with nearly every folding chair taken, he repeated the steps to himself while she adjusted the bench.</p>
+<p><span class="para-lbl">[¶2]</span> The nod came and went twice without trouble. The third time, Theo caught two pages at once. By the time his fingers noticed the extra thickness, the music on the stand belonged to a part of the sonata she would not reach for a full minute. His stomach dropped like a stone down a well.</p>
+<p><span class="para-lbl">[¶3]</span> Ms. Varga did not stop. Her eyes flicked to the stand and away again, and her hands went on; for the moment, she was playing from memory. Theo’s fingers hovered. He wanted to whisper that the paper had stuck, to have one moment in which it could be settled that this was not really his fault. Instead he turned one page back, found her place by watching her left hand travel toward the low notes, and waited for the next nod.</p>
+<p><span class="para-lbl">[¶4]</span> Afterward, people holding flowers surrounded her. When he finally got close, he began the sentence he had been building since page three. “About the—” “You came back,” she said, buttoning her coat. “Some people turn one wrong page and spend the rest of the piece looking at it.” She handed him a program, which she had signed, and went to find her car.</p>
+</div>
+<div class="map-strip" aria-label="Paragraph notes">
+<label class="map-cell">¶1: <input type="text" placeholder="3–6 words…" aria-label="Passage 2 paragraph 1 note"></label>
+<label class="map-cell">¶2: <input type="text" placeholder="3–6 words…" aria-label="Passage 2 paragraph 2 note"></label>
+<label class="map-cell">¶3: <input type="text" placeholder="3–6 words…" aria-label="Passage 2 paragraph 3 note"></label>
+<label class="map-cell">¶4: <input type="text" placeholder="3–6 words…" aria-label="Passage 2 paragraph 4 note"></label>
+</div>
+<div class="map-strip gist">
+<label class="map-cell">Gist — About ___; the author's point is ___: <input type="text" aria-label="Passage 2 gist"></label>
+</div>
+</div>
+<article class="mc-q" id="rq25">
+<div class="mc-q-text"><span class="qnum">Q25.</span> At the recital, Theo’s job was to <span class="lvl lvl-1">L1</span></div>
+<div class="mc-opts ">
+<label class="mc-opt"><input type="radio" name="rq25" value="A"><span class="bubble"></span><span>A) turn pages for the pianist</span></label>
+<label class="mc-opt"><input type="radio" name="rq25" value="B"><span class="bubble"></span><span>B) hand flowers to the performer</span></label>
+<label class="mc-opt"><input type="radio" name="rq25" value="C"><span class="bubble"></span><span>C) set up the folding chairs</span></label>
+<label class="mc-opt"><input type="radio" name="rq25" value="D"><span class="bubble"></span><span>D) play the lower part of a sonata</span></label>
+</div>
+</article>
+<article class="mc-q" id="rq26">
+<div class="mc-q-text"><span class="qnum">Q26.</span> The phrase “His stomach dropped like a stone down a well” mainly conveys Theo’s <span class="lvl lvl-2">L2</span></div>
+<div class="mc-opts ">
+<label class="mc-opt"><input type="radio" name="rq26" value="A"><span class="bubble"></span><span>A) hunger after a long afternoon</span></label>
+<label class="mc-opt"><input type="radio" name="rq26" value="B"><span class="bubble"></span><span>B) boredom with a simple task</span></label>
+<label class="mc-opt"><input type="radio" name="rq26" value="C"><span class="bubble"></span><span>C) sudden feeling of dread</span></label>
+<label class="mc-opt"><input type="radio" name="rq26" value="D"><span class="bubble"></span><span>D) anger at the pianist</span></label>
+</div>
+</article>
+<article class="mc-q" id="rq27">
+<div class="mc-q-text"><span class="qnum">Q27.</span> As used in [¶3], “settled” most nearly means <span class="lvl lvl-3">L3</span></div>
+<div class="mc-opts ">
+<label class="mc-opt"><input type="radio" name="rq27" value="A"><span class="bubble"></span><span>A) made comfortable</span></label>
+<label class="mc-opt"><input type="radio" name="rq27" value="B"><span class="bubble"></span><span>B) paid in full</span></label>
+<label class="mc-opt"><input type="radio" name="rq27" value="C"><span class="bubble"></span><span>C) sunk to the bottom</span></label>
+<label class="mc-opt"><input type="radio" name="rq27" value="D"><span class="bubble"></span><span>D) established</span></label>
+</div>
+</article>
+<article class="mc-q" id="rq28">
+<div class="mc-q-text"><span class="qnum">Q28.</span> Theo wants to whisper to Ms. Varga mainly because he <span class="lvl lvl-3">L3</span></div>
+<div class="mc-opts ">
+<label class="mc-opt"><input type="radio" name="rq28" value="A"><span class="bubble"></span><span>A) thinks she has not seen the music</span></label>
+<label class="mc-opt"><input type="radio" name="rq28" value="B"><span class="bubble"></span><span>B) hopes to clear himself of blame</span></label>
+<label class="mc-opt"><input type="radio" name="rq28" value="C"><span class="bubble"></span><span>C) wants her to begin the piece again</span></label>
+<label class="mc-opt"><input type="radio" name="rq28" value="D"><span class="bubble"></span><span>D) needs her to tell him when to stand</span></label>
+</div>
+</article>
+<article class="mc-q" id="rq29">
+<div class="mc-q-text"><span class="qnum">Q29.</span> Ms. Varga’s words in [¶4] suggest that she <span class="lvl lvl-4">L4</span></div>
+<div class="mc-opts ">
+<label class="mc-opt"><input type="radio" name="rq29" value="A"><span class="bubble"></span><span>A) thought more of his recovery than of his error</span></label>
+<label class="mc-opt"><input type="radio" name="rq29" value="B"><span class="bubble"></span><span>B) did not realize that a page had been skipped</span></label>
+<label class="mc-opt"><input type="radio" name="rq29" value="C"><span class="bubble"></span><span>C) was annoyed that he interrupted her</span></label>
+<label class="mc-opt"><input type="radio" name="rq29" value="D"><span class="bubble"></span><span>D) plans to play without a page turner next time</span></label>
+</div>
+</article>
+<article class="mc-q" id="rq30">
+<div class="mc-q-text"><span class="qnum">Q30.</span> Which idea does the passage suggest without stating it directly? <span class="lvl lvl-5">L5</span></div>
+<label class="pred-row">Proof (¶ + first words): <input type="text" aria-label="Q30 Proof (¶ + first words)" placeholder="Point to the sentence…"></label>
+<div class="mc-opts ">
+<label class="mc-opt"><input type="radio" name="rq30" value="A"><span class="bubble"></span><span>A) Small jobs require little preparation</span></label>
+<label class="mc-opt"><input type="radio" name="rq30" value="B"><span class="bubble"></span><span>B) Performers should never depend on printed music</span></label>
+<label class="mc-opt"><input type="radio" name="rq30" value="C"><span class="bubble"></span><span>C) Explaining a mistake at once is the best way to fix it</span></label>
+<label class="mc-opt"><input type="radio" name="rq30" value="D"><span class="bubble"></span><span>D) Staying fixed on a mistake can cost more than the mistake itself</span></label>
+</div>
+</article>
+<div class="clock-strip">
+<label class="map-cell">Time left: <input type="text" aria-label="Passage 2 time left" placeholder="m:ss"></label>
+<label class="map-cell">Flagged questions: <input type="text" aria-label="Passage 2 flagged questions" placeholder="Q numbers to revisit…"></label>
+</div>
+<div class="page-foot"><span>2026 Digital ISEE · Upper Level Session 7</span><span>Page 5 / 6</span></div>
+</section>
+<section class="sheet page-break" aria-label="Worksheet page 6">
+<div class="section-hd">
+<h2>Part E — Test-Day Clock Check (Wednesday, December 30)</h2>
+<span class="badge badge-sand">Unscored</span>
+</div>
+<article class="prob" id="clockcheck">
+<p class="prob-q">Reading is <strong>36 questions in 35 minutes</strong>. From memory, write the minutes that should still be showing, at least, after each passage.</p>
+<div class="check-grid">
+<label class="map-cell">P1: <input type="text" aria-label="Minutes left after passage 1" placeholder="min"></label>
+<label class="map-cell">P2: <input type="text" aria-label="Minutes left after passage 2" placeholder="min"></label>
+<label class="map-cell">P3: <input type="text" aria-label="Minutes left after passage 3" placeholder="min"></label>
+<label class="map-cell">P4: <input type="text" aria-label="Minutes left after passage 4" placeholder="min"></label>
+<label class="map-cell">P5: <input type="text" aria-label="Minutes left after passage 5" placeholder="min"></label>
+<label class="map-cell">P6: <input type="text" aria-label="Minutes left after passage 6" placeholder="min"></label>
+</div>
+<div class="check-grid three">
+<label class="map-cell">Stuck in Reading: <input type="text" aria-label="Reading move-on seconds" placeholder="sec"></label>
+<label class="map-cell">Stuck in math: <input type="text" aria-label="Math move-on seconds" placeholder="sec"></label>
+<label class="map-cell">In the final minute: <input type="text" aria-label="Final minute rule" placeholder="I will…"></label>
+</div>
+<p class="prob-q" style="margin:0.45rem 0 0;">Miss clues on this sheet: <strong>V</strong> vocabulary · <strong>M</strong> misread · <strong>T</strong> trap · <strong>I</strong> over-reach · <strong>S</strong> speed</p>
+<div class="check-grid five">
+<label class="map-cell">V: <input type="text" aria-label="Vocabulary misses" placeholder="#"></label>
+<label class="map-cell">M: <input type="text" aria-label="Misread misses" placeholder="#"></label>
+<label class="map-cell">T: <input type="text" aria-label="Trap misses" placeholder="#"></label>
+<label class="map-cell">I: <input type="text" aria-label="Over-reach misses" placeholder="#"></label>
+<label class="map-cell">S: <input type="text" aria-label="Speed misses" placeholder="#"></label>
+</div>
+</article>
+<hr class="divider">
+<div class="section-hd">
+<h2>Part F — Error Log</h2>
+<span class="badge badge-coral">Required · Every Missed Problem</span>
+</div>
+<p class="instr">For every problem you missed, fill in a row honestly so we can separate quick pacing adjustments from genuine Upper-Level gaps in session.</p>
+  <div class="error-log">
+    <h3>My Errors This Week</h3>
+    <div class="error-type-pills">
+      <span style="font-weight:700;color:#92400e;margin-right:0.25rem;">Label each error:</span>
+      <span class="pill pill-cg">Content Gap — I didn't know how to do this</span>
+      <span class="pill pill-ce">Careless Error — I knew it but made a mistake</span>
+      <span class="pill pill-ru">Rushing — I didn't read carefully enough</span>
+    </div>
+    <table class="error-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Problem</th>
+          <th>What I Did Wrong</th>
+          <th>Error Type</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td contenteditable="true" role="textbox" aria-label="Error row 1 problem" style="outline:none;">&nbsp;</td><td contenteditable="true" role="textbox" aria-label="Error row 1 what went wrong" style="outline:none;">&nbsp;</td><td contenteditable="true" role="textbox" aria-label="Error row 1 error type" style="outline:none;">&nbsp;</td></tr>
+        <tr><td>2</td><td contenteditable="true" role="textbox" aria-label="Error row 2 problem" style="outline:none;">&nbsp;</td><td contenteditable="true" role="textbox" aria-label="Error row 2 what went wrong" style="outline:none;">&nbsp;</td><td contenteditable="true" role="textbox" aria-label="Error row 2 error type" style="outline:none;">&nbsp;</td></tr>
+        <tr><td>3</td><td contenteditable="true" role="textbox" aria-label="Error row 3 problem" style="outline:none;">&nbsp;</td><td contenteditable="true" role="textbox" aria-label="Error row 3 what went wrong" style="outline:none;">&nbsp;</td><td contenteditable="true" role="textbox" aria-label="Error row 3 error type" style="outline:none;">&nbsp;</td></tr>
+        <tr><td>4</td><td contenteditable="true" role="textbox" aria-label="Error row 4 problem" style="outline:none;">&nbsp;</td><td contenteditable="true" role="textbox" aria-label="Error row 4 what went wrong" style="outline:none;">&nbsp;</td><td contenteditable="true" role="textbox" aria-label="Error row 4 error type" style="outline:none;">&nbsp;</td></tr>
+        <tr><td>5</td><td contenteditable="true" role="textbox" aria-label="Error row 5 problem" style="outline:none;">&nbsp;</td><td contenteditable="true" role="textbox" aria-label="Error row 5 what went wrong" style="outline:none;">&nbsp;</td><td contenteditable="true" role="textbox" aria-label="Error row 5 error type" style="outline:none;">&nbsp;</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+<div class="reflect-box">
+<h3>Weekly Reflection (2–3 sentences)</h3>
+<p style="font-size:var(--text-xs);color:var(--slate);font-weight:600;margin-bottom:0.42rem;">After reviewing your work, complete these sentences before test day:</p>
+<div class="reflect-lines">
+<label class="reflect-line">The question that held me longest was <input type="text" aria-label="Longest question" placeholder="…"></label>
+<label class="reflect-line">My biggest mistake was a (Content Gap / Careless / Rushing) <input type="text" aria-label="Error category" placeholder="…"></label>
+<label class="reflect-line">When I am stuck, I will <input type="text" aria-label="Moving-on commitment" placeholder="…"> because <input type="text" aria-label="Moving-on reason" placeholder="…"></label>
+<label class="reflect-line">One question to ask my tutor before test day: <input type="text" aria-label="Question for tutor" placeholder="…"></label>
+</div>
+</div>
+<p class="sources-note">
+2026–2027 Upper Level ISEE (E3n): Verbal Reasoning (40 Q, 20 min), Quantitative Reasoning (37 Q, 35 min), Reading Comprehension (36 Q, 35 min), Mathematics Achievement (47 Q, 40 min) and a 30-minute essay, with no penalty for wrong answers (<a href="https://www.admission.org/assessments/isee/instructions/in-person-online" target="_blank" rel="noopener noreferrer">E3n test instructions</a>). Flag, cross-out and review-screen tools: <a href="https://5232910.fs1.hubspotusercontent-na1.net/hubfs/5232910/ISEE/ISEE%20At%20Home%20Family%20Guide.pdf" target="_blank" rel="noopener noreferrer">E3n At-Home Family Guide</a>. Passage 1 is an original summary of <a href="https://doi.org/10.1126/science.1126912" target="_blank" rel="noopener noreferrer">Wittlinger, Wehner &amp; Wolf, Science 312 (2006)</a>; Passage 2 is original fiction.
+</p>
+<div class="page-foot"><span>2026 Digital ISEE · Upper Level Session 7</span><span>Page 6 / 6</span></div>
+</section>
+</main>
+
+<dialog id="clearDialog" aria-labelledby="clearTitle">
+  <h2 id="clearTitle">Clear all work?</h2>
+  <p>This clears your answers, self-scores, passage notes, clock check, error log, and reflection, and resets all five timers.</p>
+  <div class="dialog-actions">
+    <button id="cancelClear" type="button">Cancel</button>
+    <button id="confirmClear" type="button" class="danger">Clear All</button>
+  </div>
+</dialog>
+
+<script>
+  // Render KaTeX expressions while keeping clean fallback markup
+  function renderTex() {
+    if (!window.katex) return;
+    document.querySelectorAll('.tex[data-tex]').forEach(el => {
+      try {
+        window.katex.render(el.dataset.tex, el, { throwOnError: false });
+        el.removeAttribute('data-tex');
+      } catch (_e) {}
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', renderTex);
+  } else {
+    renderTex();
+  }
+  window.addEventListener('load', renderTex);
+
+  // Radio button bubble selection
+  document.querySelectorAll('.mc-opt input[type="radio"]').forEach(input => {
+    input.addEventListener('change', () => {
+      document.querySelectorAll(`input[name="${input.name}"]`).forEach(r => {
+        const label = r.closest('.mc-opt');
+        label.classList.toggle('selected', r.checked);
+        label.querySelector('.bubble').textContent = r.checked ? '✓' : '';
+      });
+    });
+  });
+
+  // Auto-expanding textareas + live print mirrors
+  const syncMirror = ta => {
+    let mirror = ta.nextElementSibling;
+    if (!mirror || !mirror.classList.contains('print-mirror')) {
+      mirror = document.createElement('div');
+      mirror.className = 'print-mirror';
+      mirror.setAttribute('aria-hidden', 'true');
+      ta.insertAdjacentElement('afterend', mirror);
+    }
+    mirror.textContent = ta.value || ' ';
+  };
+  const resizeTextarea = ta => {
+    ta.style.height = 'auto';
+    ta.style.height = ta.scrollHeight + 'px';
+    syncMirror(ta);
+  };
+  document.querySelectorAll('textarea').forEach(ta => {
+    syncMirror(ta);
+    ta.addEventListener('input', () => resizeTextarea(ta));
+  });
+
+  // Independent section countdown timers
+  const resets = [];
+  document.querySelectorAll('.section-timer').forEach(timer => {
+    let remaining = Number(timer.dataset.seconds) * 1000;
+    let deadline = 0;
+    let interval = null;
+    const sectionName = timer.closest('.section-hd').querySelector('h2').textContent;
+
+    const render = () => {
+      const secs = Math.ceil(remaining / 1000);
+      const mm = String(Math.floor(secs / 60)).padStart(2, '0');
+      const ss = String(secs % 60).padStart(2, '0');
+      timer.textContent = `${mm}:${ss}`;
+      timer.setAttribute(
+        'aria-label',
+        `${sectionName} timer, ${timer.textContent} remaining; click to ${interval ? 'pause' : 'start'}`
+      );
+    };
+
+    const stop = () => {
+      clearInterval(interval);
+      interval = null;
+      timer.classList.remove('running');
+      timer.setAttribute('aria-pressed', 'false');
+    };
+
+    const tick = () => {
+      remaining = Math.max(0, deadline - Date.now());
+      render();
+      if (remaining === 0) {
+        stop();
+        timer.classList.add('expired');
+        timer.disabled = true;
+        timer.setAttribute('aria-label', `${sectionName} timer expired`);
+      }
+    };
+
+    timer.addEventListener('click', () => {
+      if (remaining <= 0) return;
+      if (interval !== null) {
+        tick();
+        stop();
+        render();
+      } else {
+        deadline = Date.now() + remaining;
+        interval = setInterval(tick, 100);
+        timer.classList.add('running');
+        timer.setAttribute('aria-pressed', 'true');
+        tick();
+      }
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && interval !== null) tick();
+    });
+
+    resets.push(() => {
+      stop();
+      remaining = Number(timer.dataset.seconds) * 1000;
+      timer.disabled = false;
+      timer.classList.remove('expired');
+      render();
+    });
+
+    render();
+  });
+
+  // Clear All modal dialog (avoids sandbox-blocked window.confirm)
+  const clearDialog = document.getElementById('clearDialog');
+  document.getElementById('clearAll').addEventListener('click', () => clearDialog.showModal());
+  document.getElementById('cancelClear').addEventListener('click', () => clearDialog.close());
+  document.getElementById('confirmClear').addEventListener('click', () => {
+    document.querySelectorAll('input[type="text"], input[type="number"], textarea').forEach(el => {
+      el.value = '';
+      if (el.tagName === 'TEXTAREA') {
+        el.style.height = '';
+        syncMirror(el);
+      }
+    });
+    document.querySelectorAll('input[type="radio"]').forEach(el => { el.checked = false; });
+    document.querySelectorAll('.mc-opt').forEach(el => {
+      el.classList.remove('selected');
+      el.querySelector('.bubble').textContent = '';
+    });
+    document.querySelectorAll('[contenteditable]').forEach(el => { el.textContent = '\u00a0'; });
+    resets.forEach(fn => fn());
+    clearDialog.close();
+  });
+
+  // Print mirror sync + sandbox print fallback
+  function preparePrint() {
+    document.querySelectorAll('textarea').forEach(ta => syncMirror(ta));
+  }
+  window.addEventListener('beforeprint', preparePrint);
+
+  document.getElementById('printSave').addEventListener('click', () => {
+    preparePrint();
+    window.print();
+    if (window.self !== window.top) {
+      const notice = document.getElementById('printNotice');
+      notice.hidden = false;
+      const clone = document.documentElement.cloneNode(true);
+      clone.querySelectorAll('input').forEach((el, i) => {
+        const orig = document.querySelectorAll('input')[i];
+        el.setAttribute('value', orig.value);
+        if (orig.checked) el.setAttribute('checked', '');
+        else el.removeAttribute('checked');
+      });
+      clone.querySelectorAll('textarea').forEach((el, i) => {
+        el.textContent = document.querySelectorAll('textarea')[i].value;
+      });
+      const cloneNotice = clone.querySelector('#printNotice');
+      if (cloneNotice) cloneNotice.remove();
+      const blob = new Blob(['<!DOCTYPE html>' + clone.outerHTML], { type: 'text/html' });
+      if (window.printViewURL) URL.revokeObjectURL(window.printViewURL);
+      window.printViewURL = URL.createObjectURL(blob);
+      document.getElementById('standalonePrint').href = window.printViewURL;
+      document.getElementById('saveWorksheet').href = window.printViewURL;
+    }
+  });
+</script>
+</body>
+</html>
