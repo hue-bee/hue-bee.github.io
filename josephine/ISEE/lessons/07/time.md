@@ -4,7 +4,7 @@
 
 **Goal:** Reach every question with time to think.
 
-Times below are **elapsed time** in each section. At the start of a section, copy that section's markers onto the scratch paper, then check the clock only at each marker.  Speed up if you are behind the marker, slow down if you are ahead.
+Times below are **elapsed time** in each section. At the start of a section, copy that section's markers onto the scratch paper, then check the clock only at each marker.  Speed up if you are behind the marker.
 
 ---
 
