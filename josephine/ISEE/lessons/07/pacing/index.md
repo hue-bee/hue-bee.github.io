@@ -1,4 +1,4 @@
-# ISEE Upper Level Marker Schedule: Josephine
+# ISEE Upper Level Marker Schedule
 
 **Test date:** Wednesday, December 30, 2026
 
