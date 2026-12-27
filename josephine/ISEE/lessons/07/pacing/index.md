@@ -6,7 +6,6 @@
 
 Times below are **elapsed time** in each section. At the start of a section, copy that section's markers onto the scratch paper, then check the clock only at each marker.
 
----
 
 ## Section markers
 
@@ -19,8 +18,6 @@ Times below are **elapsed time** in each section. At the start of a section, cop
 
 There is a 10-minute break after Quantitative Reasoning and another after Mathematics Achievement. The essay (1 prompt, 30 minutes) comes last.
 
----
-
 ## Average pace on the first pass
 
 | Section | Average per question |
@@ -30,8 +27,6 @@ There is a 10-minute break after Quantitative Reasoning and another after Mathem
 | Reading Comprehension | about 5:30 per passage |
 | Mathematics Achievement | about 46 seconds |
 
----
-
 ## Reading: per-passage budget
 
 | Step | Time |
@@ -40,7 +35,6 @@ There is a 10-minute break after Quantitative Reasoning and another after Mathem
 | Answer the 6 questions | 2:30 to 3:00 |
 | **Total per passage** | **about 5:30** |
 
----
 
 ## Move-on points
 
@@ -52,7 +46,6 @@ There is a 10-minute break after Quantitative Reasoning and another after Mathem
 
 The 90 seconds for math is a ceiling, not a pace. It is about double the average pace in both math sections, so only a handful of questions per section can use it, and each one needs to be balanced by quicker questions.
 
----
 
 ## Rules
 
