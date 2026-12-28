@@ -242,6 +242,27 @@
 @media(max-width:850px){.split.notes-open .passage-card{max-height:38vh}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<style>
+.mark-row{flex-basis:100%;display:flex;align-items:center;flex-wrap:wrap;gap:4px;border-top:1px solid var(--line);padding-top:4px}
+.mark-row .annot-btn{padding:3px 8px}
+.mark-row .annot-color-row{gap:6px;margin:0 3px}
+.mark-row .annot-color-swatch{padding:0;flex:none}
+.mark-row .annot-sep{height:18px}
+.split.marks .passage-card{max-height:calc(100vh - 350px);min-height:230px}
+.split.marks.notes-open .passage-card{max-height:calc(100vh - 424px);min-height:170px}
+.split .passage-card.annotatable-passage .line-no{-webkit-user-select:none;user-select:none}
+.passage-highlight,.passage-underline,.passage-outline{-webkit-box-decoration-break:clone;box-decoration-break:clone;animation:mark-in .3s ease}
+.passage-outline{margin:0 1px}
+@keyframes mark-in{from{background-color:transparent;outline-color:transparent;text-decoration-color:transparent}}
+.mark-input{display:inline-flex;align-items:center;gap:4px;background:#fff;border:1.5px solid #374151;border-radius:8px;padding:2px 6px;margin-left:4px;box-shadow:0 2px 8px rgba(0,0,0,.15);vertical-align:middle}
+.mark-input input{border:none;outline:none;font:.72rem var(--font-body);width:170px;color:#374151;background:transparent}
+.mark-input button{border:none;border-radius:4px;width:18px;height:18px;font-size:.7rem;line-height:1;cursor:pointer;padding:0;background:#e5e7eb;color:#374151}
+.mark-input button.ok{background:#374151;color:#fff}
+.passage-note{-webkit-user-select:none;user-select:none}
+.mark-tip{position:fixed;z-index:150;background:#1f2937;color:#fff;font:600 .72rem/1.4 var(--font-body);padding:5px 9px;border-radius:8px;width:max-content;max-width:240px;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .18s ease,visibility 0s linear .18s}
+.mark-tip.show{opacity:1;visibility:visible;transition:opacity .18s ease}
+@media(max-width:850px){.split.marks .passage-card,.split.marks.notes-open .passage-card{max-height:38vh}}
+</style>
 </head>
 <body>
 <div class="deck">
@@ -453,6 +474,99 @@ launch.onclick=open;document.getElementById('ix-close').onclick=close;veil.addEv
 window.addEventListener('keydown',e=>{if(veil.classList.contains('open')){if(e.key==='Escape')close();if(!veil.contains(e.target))e.stopPropagation()}},true);
 veil.addEventListener('keydown',e=>e.stopPropagation());
 ['touchstart','touchend'].forEach(t=>veil.addEventListener(t,e=>e.stopPropagation()));
+})();
+</script>
+<script>
+(()=>{
+const COLORS=[['Yellow','#fef08a'],['Green','#86efac'],['Blue','#93c5fd'],['Pink','#fca5a5'],['Purple','#c4b5fd']];
+const TOOLS=[['highlight','Highlight'],['underline','Underline'],['outline','Outline'],['note','Annotate']];
+const sets=[];
+const tip=document.createElement('div');tip.className='mark-tip';tip.setAttribute('role','tooltip');document.body.appendChild(tip);
+function showTip(m){tip.textContent='Note '+m.textContent+': '+m.dataset.note;tip.classList.add('show');const r=m.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.max(6,Math.min(window.innerWidth-w-6,r.left+r.width/2-w/2))+'px';tip.style.top=(r.top-h-6<6?r.bottom+6:r.top-h-6)+'px'}
+function hideTip(){tip.classList.remove('show')}
+function unwrap(el){const p=el.parentNode;if(!p)return;while(el.firstChild)p.insertBefore(el.firstChild,el);el.remove()}
+const hex=(c)=>c==='#fef08a'?'#374151':c;
+function style(span,tool,color){
+  if(tool==='underline'){span.className='passage-underline';span.style.textDecorationColor=hex(color)}
+  else if(tool==='outline'){span.className='passage-outline';span.style.outlineColor=hex(color)}
+  else if(tool==='highlight'){span.className='passage-highlight';span.style.backgroundColor=color;span.style.color='#1f2937'}
+  else{span.className='passage-highlight note-anchor';span.style.backgroundColor='rgba(251,191,36,.35)';span.style.borderBottom='2px dashed #f59e0b'}
+}
+/* one sub-range per paragraph, so a selection across paragraphs never breaks the layout */
+function pieces(card,range){
+  return [...card.querySelectorAll('p')].map(p=>{
+    const w=document.createTreeWalker(p,NodeFilter.SHOW_TEXT);let n,first=null,last=null,a=0,b=0;
+    while((n=w.nextNode())){
+      if(n.parentElement.closest('.line-no,.passage-note,.mark-input')||!range.intersectsNode(n))continue;
+      const s=n===range.startContainer?range.startOffset:0,e=n===range.endContainer?range.endOffset:n.length;
+      if(e<=s||!n.data.slice(s,e).trim())continue;
+      if(!first){first=n;a=s}last=n;b=e;
+    }
+    if(!first)return null;const r=document.createRange();r.setStart(first,a);r.setEnd(last,b);return r;
+  }).filter(Boolean);
+}
+function wrap(r,tool,color){
+  const span=document.createElement('span');style(span,tool,color);
+  span.appendChild(r.extractContents());r.insertNode(span);
+  if(tool!=='note')span.querySelectorAll('.passage-'+tool+':not(.note-anchor)').forEach(unwrap);
+  return span;
+}
+function tidy(card){card.querySelectorAll('.passage-highlight,.passage-underline,.passage-outline').forEach(s=>{if(!s.textContent)s.remove()});card.normalize()}
+function askNote(set,spans){
+  const box=document.createElement('span');box.className='mark-input';
+  box.innerHTML='<input type="text" placeholder="Type note..." aria-label="Note text"><button type="button" class="ok" aria-label="Save note">&#10003;</button><button type="button" aria-label="Cancel note">&#10005;</button>';
+  const inp=box.querySelector('input'),[ok,no]=box.querySelectorAll('button');
+  spans[spans.length-1].after(box);
+  const finish=(save)=>{
+    if(!set.pending)return;set.pending=null;const text=inp.value.trim();box.remove();
+    if(!save||!text){spans.forEach(unwrap);tidy(set.card);return}
+    spans.forEach(s=>{if(!s.isConnected)return;s.style.backgroundColor='#fef3c7';s.style.borderBottom=''});
+    const m=document.createElement('span');m.className='passage-note';m.textContent=++set.count;m.dataset.note=text;m.tabIndex=0;m.setAttribute('aria-label','Note '+set.count+': '+text);
+    m.onmouseenter=m.onfocus=m.onclick=()=>showTip(m);m.onmouseleave=m.onblur=hideTip;
+    m.onkeydown=e=>{if(e.key===' '){e.preventDefault();e.stopPropagation();showTip(m)}};
+    spans[spans.length-1].after(m);
+  };
+  set.pending=finish;ok.onclick=()=>finish(true);no.onclick=()=>finish(false);
+  inp.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();finish(true)}if(e.key==='Escape')finish(false)};
+  inp.focus({preventScroll:true});box.scrollIntoView({block:'nearest'});
+}
+function apply(){
+  const sel=window.getSelection();if(!sel||!sel.rangeCount||sel.isCollapsed)return;
+  const node=sel.anchorNode,el=node.nodeType===1?node:node.parentElement;
+  if(el.closest('.mark-input'))return;
+  const set=sets.find(s=>s.card.contains(node));if(!set)return;
+  const range=sel.getRangeAt(0).cloneRange();
+  if(set.pending)set.pending(true);
+  const parts=pieces(set.card,range);if(!parts.length)return;
+  const spans=parts.reverse().map(r=>wrap(r,set.tool,set.color)).reverse();
+  sel.removeAllRanges();
+  if(set.tool==='note')askNote(set,spans);else tidy(set.card);
+}
+function clear(set){
+  if(set.pending)set.pending(false);hideTip();
+  set.card.querySelectorAll('.passage-note').forEach(n=>n.remove());
+  set.card.querySelectorAll('.passage-highlight,.passage-underline,.passage-outline').forEach(unwrap);
+  set.card.normalize();set.count=0;
+}
+document.querySelectorAll('.split .passage-card').forEach(card=>{
+  const split=card.closest('.split'),bar=split.querySelector('.annotation-toolbar');
+  const set={card,tool:'highlight',color:COLORS[0][1],count:0,pending:null};sets.push(set);
+  split.classList.add('marks');card.classList.add('annotatable-passage');
+  const row=document.createElement('div');row.className='mark-row';
+  row.innerHTML='<span class="annot-label">Mark:</span>'+TOOLS.map(([k,n],i)=>`<button type="button" class="annot-btn${i?'':' active'}" data-tool="${k}" aria-pressed="${!i}">${n}</button>`).join('')+'<span class="annot-sep"></span><span class="annot-color-row">'+COLORS.map(([n,c],i)=>`<button type="button" class="annot-color-swatch${i?'':' active'}" style="background:${c}" data-color="${c}" title="${n}" aria-label="${n}" aria-pressed="${!i}"></button>`).join('')+'</span><button type="button" class="clear-annotations-btn">&#10005; Clear</button>';
+  bar.appendChild(row);
+  const pick=(sel,btn)=>row.querySelectorAll(sel).forEach(x=>{x.classList.toggle('active',x===btn);x.setAttribute('aria-pressed',x===btn)});
+  row.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{set.tool=b.dataset.tool;pick('[data-tool]',b)});
+  row.querySelectorAll('[data-color]').forEach(b=>b.onclick=()=>{set.color=b.dataset.color;pick('[data-color]',b)});
+  row.querySelector('.clear-annotations-btn').onclick=()=>clear(set);
+  card.addEventListener('scroll',hideTip,{passive:true});
+});
+/* mouse and pen mark on release; touch marks once the selection stops changing */
+let touch=false,timer;
+document.addEventListener('pointerdown',e=>{touch=e.pointerType==='touch';if(!e.target.closest('.passage-note'))hideTip()},true);
+document.addEventListener('mouseup',()=>{if(!touch)setTimeout(apply,0)});
+document.addEventListener('selectionchange',()=>{if(!touch)return;clearTimeout(timer);timer=setTimeout(apply,800)});
+document.addEventListener('keydown',hideTip,true);
 })();
 </script>
 </body></html>
